@@ -340,6 +340,13 @@
     }
   }
 
+  
+  /* Gráficos oficiales para los tres pasos de compra */
+  .step-title-image{display:block;width:min(100%,300px);height:auto;max-height:76px;object-fit:contain;object-position:left center;margin:0 0 12px}
+  @media(max-width:560px){
+    .step-title-image{width:min(100%,290px);max-height:72px;margin-bottom:12px}
+  }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -380,7 +387,7 @@
 
     <section class="shell section" id="como-pedir">
       <div class="section-head"><div><div class="eyebrow">Simple y rápido</div><h2>¿CÓMO PEDIR?</h2></div></div>
-      <div class="how"><article class="step"><b>01</b><h3>Elegí tus hamburguesas</h3><p>Explorá el menú y agregá tus favoritas. Podés personalizar cada producto.</p></article><article class="step"><b>02</b><h3>Completá la entrega</h3><p>Ingresá tus datos, dirección y marcá el punto exacto en el mapa. El envío cuesta $1.000.</p></article><article class="step"><b>03</b><h3>Seguí tu pedido</h3><p>Guardamos tu pedido y te damos un enlace privado para seguir cada cambio de estado.</p></article></div>
+      <div class="how"><article class="step"><b>01</b><img class="step-title-image" src="assets/Elegituspedidos.png" alt="Elegí tus pedidos"><p>Explorá el menú y agregá tus favoritas. Podés personalizar cada producto.</p></article><article class="step"><b>02</b><img class="step-title-image" src="assets/Completaentrega.png" alt="Completá la entrega"><p>Ingresá tus datos, dirección y marcá el punto exacto en el mapa. El envío cuesta $1.000.</p></article><article class="step"><b>03</b><img class="step-title-image" src="assets/Seguitupedido.png" alt="Seguí tu pedido"><p>Guardamos tu pedido y te damos un enlace privado para seguir cada cambio de estado.</p></article></div>
     </section>
   </main>
 
