@@ -347,6 +347,19 @@
     .step-title-image{width:min(100%,290px);max-height:72px;margin-bottom:12px}
   }
 
+  
+  /* Las imágenes oficiales ya contienen número, título y descripción completos */
+  .how{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px}
+  .step{padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+  .step-title-image{display:block;width:100%;max-width:none;height:auto;max-height:none;object-fit:contain;margin:0}
+  @media(max-width:850px){
+    .how{grid-template-columns:1fr;gap:16px}
+  }
+  @media(max-width:560px){
+    .how{gap:14px}
+    .step-title-image{width:100%;max-height:none;margin:0}
+  }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -387,7 +400,11 @@
 
     <section class="shell section" id="como-pedir">
       <div class="section-head"><div><div class="eyebrow">Simple y rápido</div><h2>¿CÓMO PEDIR?</h2></div></div>
-      <div class="how"><article class="step"><b>01</b><img class="step-title-image" src="assets/Elegituspedidos.png" alt="Elegí tus pedidos"><p>Explorá el menú y agregá tus favoritas. Podés personalizar cada producto.</p></article><article class="step"><b>02</b><img class="step-title-image" src="assets/Completaentrega.png" alt="Completá la entrega"><p>Ingresá tus datos, dirección y marcá el punto exacto en el mapa. El envío cuesta $1.000.</p></article><article class="step"><b>03</b><img class="step-title-image" src="assets/Seguitupedido.png" alt="Seguí tu pedido"><p>Guardamos tu pedido y te damos un enlace privado para seguir cada cambio de estado.</p></article></div>
+      <div class="how" aria-label="Pasos para realizar un pedido">
+        <article class="step"><img class="step-title-image" src="assets/Elegituspedidos.png" alt="Paso 1: Elegí tus hamburguesas. Explorá el menú y personalizá tus productos."></article>
+        <article class="step"><img class="step-title-image" src="assets/Completaentrega.png" alt="Paso 2: Completá los datos de entrega y marcá tu ubicación en el mapa. El envío cuesta 1.000 pesos."></article>
+        <article class="step"><img class="step-title-image" src="assets/Seguitupedido.png" alt="Paso 3: Seguí tu pedido mediante un enlace privado y consultá sus cambios de estado."></article>
+      </div>
     </section>
   </main>
 
