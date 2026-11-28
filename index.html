@@ -177,13 +177,28 @@
   .mobile-bottom-nav{height:70px;border-top:0;box-shadow:0 -4px 18px #000b}
   .mobile-nav-link.active:after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:3px;border-radius:3px;background:var(--green)}
  }
+  
+  /* Recursos gráficos oficiales subidos a /assets */
+  .brand-logo{display:block;width:clamp(118px,15vw,172px);height:68px;object-fit:contain;object-position:left center;flex:0 0 auto}
+  .hero-art .hero-burger-image{position:relative;z-index:1;display:block;width:100%;height:100%;max-height:440px;object-fit:contain;filter:drop-shadow(0 22px 15px #0009)}
+  .menu-title-image{display:block;width:min(100%,620px);height:auto;max-height:170px;object-fit:contain;margin:0}
+  .menu-intro{margin:6px 0 0;font-style:italic;font-size:15px;letter-spacing:.2px;text-transform:none}
+  @media(max-width:560px){
+    .brand-logo{width:104px;height:58px;object-position:left center}
+    .hero-art .hero-burger-image{position:absolute;inset:0;width:100%;height:100%;max-height:265px;object-fit:contain;padding:4px}
+    .menu-title-image{width:100%;max-width:100%;max-height:112px;margin:0 auto;object-fit:contain}
+    #menu .section-head>div{display:flex;flex-direction:column;align-items:center}
+    #menu .section-head .menu-title-image{order:1}
+    #menu .section-head .menu-intro{display:block;order:2}
+  }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
   <header class="topbar">
     <div class="shell nav">
-      <a class="brand" href="#inicio"><span class="brand-mark">♛</span><span class="brand-word">KING<br>BURGER<small>EL REINO DEL SABOR</small></span></a>
+      <a class="brand" href="#inicio"><img class="brand-logo" src="assets/logo-king-burger.png" alt="King Burger"></a>
       <nav class="nav-links" id="mainNav"><a href="#menu">Menú</a><a href="#como-pedir">Cómo pedir</a><a href="seguimiento.html">Seguir pedido</a></nav>
       <button class="cart-button" id="openCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Mi Pedido</span><span class="cart-count" id="cartCount">0</span></button>
       <button class="mobile-menu-button" id="mobileMenuToggle" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -201,14 +216,14 @@
         <div class="hero-delivery"><span class="delivery-icon">◉</span><span><b>381 348 6655</b></span></div>
       </div>
       <div class="hero-art" id="heroArt" aria-label="King Burger, hamburguesas con cheddar">
-        <div class="hero-crown">♛</div><div class="burger-emoji" id="heroBurgerArt"></div><img class="hero-burger-image hidden" id="heroBurgerImage" alt="Hamburguesa King Burger">
+        <div class="hero-crown">♛</div><img class="hero-burger-image" id="heroBurgerImage" src="assets/hamburguesa-principal.png" alt="Hamburguesa King Burger">
         <span class="art-label">KING SIZE · KING TASTE</span>
         <span class="hero-burst">100%<small>SABOR REAL</small></span>
       </div>
     </section>
 
     <section class="shell section" id="menu">
-      <div class="section-head"><div><div class="eyebrow">Elegí tu favorita</div><h2>NUESTRO <span>MENÚ</span></h2></div><p id="menuStatus" class="loading">Conectando con la cocina…</p></div>
+      <div class="section-head"><div><div class="eyebrow menu-intro">Elegí tu favorita</div><img class="menu-title-image" id="menuTitleImage" src="assets/titulo-menu.png" alt="Nuestro menú"></div><p id="menuStatus" class="loading">Conectando con la cocina…</p></div>
       <div class="chips" id="categoryChips"><button class="chip active" data-category="all">Todo</button></div>
       <div class="grid" id="productGrid"><div class="empty"><strong>Estamos preparando la carta.</strong>Los productos aparecerán acá cuando estén cargados por el local.</div></div>
     </section>
@@ -264,6 +279,54 @@
       const STORE_API = `${SUPABASE_URL}/functions/v1/store-api`;
       const $ = (selector) => document.querySelector(selector);
       const money = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Number(n || 0));
+
+      // Convierte el fondo blanco conectado a los bordes en transparencia.
+      // Así se conservan las letras blancas internas del título y los detalles de la hamburguesa.
+      function removeWhiteBackground(img, maxWidth = 1100) {
+        const process = () => {
+          if (!img.naturalWidth || !img.naturalHeight || img.dataset.backgroundProcessed === "true") return;
+          try {
+            const scale = Math.min(1, maxWidth / img.naturalWidth);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            if (!ctx) return;
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = frame.data, width = canvas.width, height = canvas.height, total = width * height;
+            const visited = new Uint8Array(total), queue = new Int32Array(total);
+            let head = 0, tail = 0;
+            const enqueue = (index) => {
+              if (visited[index]) return;
+              visited[index] = 1;
+              const p = index * 4, r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
+              if (Math.min(r, g, b) < 218 || Math.max(r, g, b) - Math.min(r, g, b) > 48) return;
+              queue[tail++] = index;
+            };
+            for (let x = 0; x < width; x++) { enqueue(x); enqueue((height - 1) * width + x); }
+            for (let y = 0; y < height; y++) { enqueue(y * width); enqueue(y * width + width - 1); }
+            while (head < tail) {
+              const index = queue[head++], p = index * 4;
+              const luminance = .2126 * pixels[p] + .7152 * pixels[p + 1] + .0722 * pixels[p + 2];
+              pixels[p + 3] = Math.max(0, Math.min(255, Math.round((250 - luminance) * 255 / 32)));
+              const x = index % width, y = Math.floor(index / width);
+              if (x > 0) enqueue(index - 1);
+              if (x + 1 < width) enqueue(index + 1);
+              if (y > 0) enqueue(index - width);
+              if (y + 1 < height) enqueue(index + width);
+            }
+            ctx.putImageData(frame, 0, 0);
+            img.dataset.backgroundProcessed = "true";
+            img.src = canvas.toDataURL("image/png");
+          } catch (error) {
+            console.warn("No se pudo quitar el fondo blanco de " + img.alt, error);
+          }
+        };
+        if (img.complete && img.naturalWidth) process();
+        else img.addEventListener("load", process, { once: true });
+      }
+
       function burgerIllustration(prefix="burger"){
         const id=String(prefix).replace(/[^a-z0-9_-]/gi,"");
         return `<svg class="burger-svg" viewBox="0 0 320 250" role="img" aria-label="Ilustración de hamburguesa" xmlns="http://www.w3.org/2000/svg">
@@ -330,9 +393,6 @@
         $("#cartLines").innerHTML = state.cart.map((item, i) => `<div class="cart-line"><div><strong>${safe(item.name)}</strong><small>${item.addonNames.length ? safe(item.addonNames.join(", ")) : "Sin adicionales"}${item.notes ? ` · ${safe(item.notes)}` : ""}</small><div class="qty"><button data-qty="${i}" data-delta="-1">−</button><b>${item.quantity}</b><button data-qty="${i}" data-delta="1">+</button><button data-remove="${i}" style="width:auto;padding:0 8px;color:#ff9292">Quitar</button></div></div><strong>${money(item.unitPrice * item.quantity)}</strong></div>`).join("");
       }
       function renderMenu() {
-         const heroProduct=(state.catalog?.products||[]).find(p=>p.image_url);
-         const heroImage=$("#heroBurgerImage");
-         if(heroProduct&&heroImage){heroImage.src=heroProduct.image_url;heroImage.alt=heroProduct.name;heroImage.classList.remove("hidden");$("#heroArt").classList.add("has-image");}
         const categories = state.catalog?.categories || [];
         $("#categoryChips").innerHTML = `<button class="chip ${state.category === "all" ? "active" : ""}" data-category="all">Todo</button>` + categories.map((c) => `<button class="chip ${state.category === c.id ? "active" : ""}" data-category="${c.id}">${safe(c.name)}</button>`).join("");
         const products = (state.catalog?.products || []).filter((p) => state.category === "all" || p.category_id === state.category);
@@ -488,7 +548,8 @@
       $("#clearDeliveryLocation").addEventListener("click", clearDeliveryPoint);
       $("#checkoutForm").addEventListener("submit", submitOrder);
       $("#finishOrder").addEventListener("click", () => { $("#checkoutModal").classList.remove("open"); $("#checkoutForm").reset(); });
-      $("#heroBurgerArt").innerHTML=burgerIllustration("hero-burger");
+      removeWhiteBackground($("#heroBurgerImage"));
+      removeWhiteBackground($("#menuTitleImage"), 1200);
       init();
     })();
   </script>
