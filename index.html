@@ -207,6 +207,68 @@
     .order-cta-fries{flex:0 0 34%;width:34%;max-width:none;max-height:125px;height:125px;object-position:center bottom}
   }
 
+  
+  /* Ajuste final de presentación: tarjetas y jerarquía visual */
+  .product{
+    background:linear-gradient(145deg,#101810,#050805);
+    color:#fff;border:2px solid #8eea19;border-radius:15px;
+    box-shadow:0 0 0 1px #a6ff0017,0 8px 22px #0009;
+    grid-template-columns:1fr 1fr;min-height:190px;
+  }
+  .product-art{
+    grid-column:1;grid-row:1;min-height:180px;height:100%;
+    background:radial-gradient(circle at 50% 55%,#526c2455,#0a1008 74%);
+  }
+  .product-art img{object-fit:contain;padding:5px}
+  .product-body{
+    grid-column:2;grid-row:1;padding:13px 11px;
+    justify-content:center;gap:7px;
+  }
+  .product h3{color:#fff;text-shadow:1px 2px #000;font-family:'Permanent Marker','Bangers',cursive}
+  .product p{color:#cbd4c6}
+  .price{color:var(--green);background:none;padding:0;transform:none;font-size:clamp(20px,2.4vw,29px)}
+  .add{width:100%;height:38px;border:0;border-radius:999px;background:var(--green);color:#071000;font:700 14px 'Oswald',sans-serif}
+  .add:hover{background:var(--gold);color:#111}
+  #menu .section-head{justify-content:center;text-align:center}
+  #menu .section-head>div{width:100%;display:flex;flex-direction:column;align-items:center}
+  .menu-title-image{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+  .menu-intro{color:#fff;font-family:'Permanent Marker',cursive;font-size:19px}
+  .trust-strip{box-shadow:0 0 18px #a6ff0022}
+  .order-cta{background:radial-gradient(ellipse at 85% 55%,#6e9d1238,transparent 42%),linear-gradient(110deg,#020402,#14210b 65%,#030503)}
+  @media(max-width:850px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:560px){
+    .hero{min-height:305px;padding:27px 22px 14px}
+    .hero-art{right:-12px;top:18px;width:59%;height:258px}
+    .hero-burger-image{object-fit:contain}
+    .hero h1{max-width:76%;font-size:clamp(65px,18vw,83px)}
+    #menu .section-head{margin-bottom:13px}
+    #menu .section-head>div{align-items:center}
+    .menu-title-image{width:100%;max-height:112px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+    .menu-intro{font-size:17px;margin-top:5px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .product{height:146px;min-height:146px;grid-template-columns:1fr 1fr;border-width:2px;border-radius:14px}
+    .product-art{grid-column:1;grid-row:1;min-height:142px;height:100%;padding:0}
+    .product-art img{object-fit:contain;padding:3px}
+    .product-body{grid-column:2;grid-row:1;padding:9px 7px;gap:6px}
+    .product h3{font-size:clamp(17px,4.8vw,22px);line-height:.95}
+    .product p{font-size:10px;line-height:1.2;margin:0;min-height:0}
+    .product-foot{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+    .price{font-size:clamp(17px,4.8vw,22px);white-space:nowrap}
+    .add{height:30px;font-size:12px}
+    .trust-strip{margin:12px auto 12px}
+    .order-cta{min-height:112px}
+    .order-cta-title-image{max-height:82px}
+    .order-cta-fries{height:125px;max-height:125px}
+  }
+  @media(max-width:370px){
+    .product{height:136px;min-height:136px}
+    .product h3{font-size:17px}
+    .product-body{padding:7px 5px}
+    .add{font-size:11px}
+  }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
