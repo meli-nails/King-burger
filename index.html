@@ -126,6 +126,57 @@
  .product{height:132px;min-height:132px}.product-body{padding:8px 5px}.product h3{font-size:18px}.add{font-size:11px}
  .trust-item b{font-size:8px}
 }
+
+ /* Ajustes de composición móvil para acercar la tienda a la referencia */
+ @media(max-width:560px){
+  body{background-color:#020302;background-image:radial-gradient(ellipse at 8% 23%,#42ff001c,transparent 36%),radial-gradient(ellipse at 95% 44%,#8bff0012,transparent 33%),repeating-linear-gradient(130deg,transparent 0 74px,#a6ff0008 75px 77px,transparent 78px 148px)}
+  .topbar{background:#020302f5;border-bottom:1px solid #a6ff0033;backdrop-filter:blur(10px)}
+  .nav{width:calc(100% - 38px);height:68px}
+  .cart-button{min-height:38px;padding:8px 13px;font-size:13px}
+  .hero{min-height:305px;padding:27px 22px 14px;background:radial-gradient(ellipse at 78% 48%,#355b0b 0,#112306 31%,#040704 74%);border:0}
+  .hero:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:6px;background:var(--green);clip-path:polygon(0 25%,100% 0,100% 100%,0 100%)}
+  .hero-kicker{font-size:14px;letter-spacing:1.6px}
+  .hero h1{font-size:clamp(65px,18vw,83px);margin:17px 0 10px;max-width:76%}
+  .hero-slogan{font-size:clamp(15px,4vw,20px);text-transform:none;max-width:75%;white-space:nowrap}
+  .hero-actions{margin-top:16px}
+  .hero-actions .primary{padding:12px 19px;font-size:15px}
+  .hero-delivery{margin-top:12px}
+  .hero-delivery b{font-size:18px;letter-spacing:.5px}
+  .delivery-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#0ca64a;color:#fff;font-size:16px}
+  .hero-art{top:15px;right:-17px;width:58%;height:265px}
+  .hero-art:before{width:215px;height:215px;border-color:#a6ff0033}
+  .hero-art:after{width:270px;height:270px;border-color:#ffdc1922}
+  .hero-crown{top:0;right:7%;font-size:48px}
+  .hero-burger-image{object-fit:contain}
+  #menu.section{width:calc(100% - 30px);padding:25px 0 18px}
+  #menu .section-head{margin-bottom:14px}
+  #menu .section-head>div{display:flex;flex-direction:column;align-items:center}
+  #menu .section-head h2{order:1;font-size:clamp(39px,11vw,49px)}
+  #menu .section-head .eyebrow{display:block;order:2;margin-top:5px;font:italic 600 16px 'Oswald',sans-serif;color:#fff;letter-spacing:0;text-transform:none}
+  #menu .section-head p{display:none}
+  .chips:has(.chip:only-child){display:none}
+  .chips{margin:12px 0 14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product{height:138px;min-height:138px;border-width:2px;border-radius:14px;grid-template-columns:1fr 1fr}
+  .product-art{padding:0;background:radial-gradient(circle at 50% 55%,#536c2055,#10170d 72%,transparent)}
+  .product-art img{object-fit:cover;mix-blend-mode:normal}
+  .product-body{padding:9px 7px;gap:5px}
+  .product h3{font-size:clamp(19px,5vw,24px);line-height:.94}
+  .product-foot{gap:5px}
+  .price{font-size:clamp(18px,5vw,23px)}
+  .add{height:31px;font-size:12px}
+  .trust-strip{min-height:56px;margin:11px auto 12px;padding:4px 3px;border-radius:14px}
+  .trust-item{min-height:44px;padding:2px;gap:4px}
+  .trust-item span{font-size:19px;filter:grayscale(1) brightness(1.2) sepia(1) saturate(6) hue-rotate(38deg)}
+  .trust-item b{font-size:clamp(8px,2.3vw,10px)}
+  .order-cta{min-height:112px;margin:8px auto 15px;padding:10px 17px;border-block:2px solid var(--green)}
+  .order-cta .eyebrow,.order-cta .primary{display:none}
+  .order-cta h2{font-size:clamp(42px,11vw,54px);margin:7px 0}
+  .order-cta p{font-size:13px;margin:7px 0}
+  .order-cta-art{font-size:90px}
+  .mobile-bottom-nav{height:70px;border-top:0;box-shadow:0 -4px 18px #000b}
+  .mobile-nav-link.active:after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:3px;border-radius:3px;background:var(--green)}
+ }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -144,10 +195,10 @@
       <div class="hero-copy">
         <div class="hero-kicker"><span>♛</span> EL REINO DEL SABOR</div>
         <h1><span class="king-word">KING</span><span class="burger-word">BURGER</span></h1>
-        <div class="hero-slogan">SABOR <b>·</b> CALIDAD <b>·</b> PASIÓN</div>
+        <div class="hero-slogan">Sabor, Calidad y Pasión</div>
         <p>Hamburguesas con doble medallón, cheddar y mucho sabor. Elegí tu favorita y pedila para disfrutarla en casa.</p>
-        <div class="hero-actions"><a class="primary" href="#menu" style="text-decoration:none">VER NUESTRAS HAMBURGUESAS ↗</a><a class="secondary" href="seguimiento.html" style="text-decoration:none">SEGUIR PEDIDO</a></div>
-        <div class="hero-delivery"><span class="delivery-icon">♨</span><span><b>DELIVERY</b><small>EL REINO LLEGA A TU CASA</small></span></div>
+        <div class="hero-actions"><a class="primary" href="#menu" style="text-decoration:none">HACÉ TU PEDIDO →</a><a class="secondary" href="seguimiento.html" style="text-decoration:none">SEGUIR PEDIDO</a></div>
+        <div class="hero-delivery"><span class="delivery-icon">◉</span><span><b>381 348 6655</b></span></div>
       </div>
       <div class="hero-art" id="heroArt" aria-label="King Burger, hamburguesas con cheddar">
         <div class="hero-crown">♛</div><div class="burger-emoji" id="heroBurgerArt"></div><img class="hero-burger-image hidden" id="heroBurgerImage" alt="Hamburguesa King Burger">
@@ -164,7 +215,7 @@
 
     <section class="shell trust-strip" aria-label="Beneficios de King Burger"><div class="trust-item"><span>🏍</span><b>Delivery<br>rápido</b></div><div class="trust-item"><span>✹</span><b>Productos<br>de calidad</b></div><div class="trust-item"><span>♜</span><b>Compra<br>segura</b></div><div class="trust-item"><span>◉</span><b>Atención<br>personalizada</b></div></section>
 
-<section class="shell order-cta"><div class="order-cta-copy"><div class="eyebrow">EL REINO DEL SABOR</div><h2>PEDÍ <span>AHORA</span></h2><p>Y disfrutá el mejor sabor en tu casa.</p><a class="primary" href="#menu" style="text-decoration:none">HACÉ TU PEDIDO →</a></div><div class="order-cta-art" aria-hidden="true">🍟</div></section>
+<section class="shell order-cta"><div class="order-cta-copy"><div class="eyebrow">EL REINO DEL SABOR</div><h2>PEDÍ <span>AHORA</span></h2><p>Y disfrutá el mejor sabor</p><a class="primary" href="#menu" style="text-decoration:none">HACÉ TU PEDIDO →</a></div><div class="order-cta-art" aria-hidden="true">🍟</div></section>
 
     <section class="shell section" id="como-pedir">
       <div class="section-head"><div><div class="eyebrow">Simple y rápido</div><h2>¿CÓMO PEDIR?</h2></div></div>
