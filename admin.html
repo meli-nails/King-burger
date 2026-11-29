@@ -40,7 +40,7 @@ main.shell{width:100%;max-width:none;margin:0}
 html{background:var(--bg);scroll-behavior:smooth}
 body{min-height:100vh;background:radial-gradient(ellipse at 76% 0%,#172110 0%,transparent 36%),linear-gradient(130deg,#060806,#090d09 58%,#060806);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
 .topbar{height:72px;width:100%;padding:0 28px 0 calc(var(--sidebar) + 28px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#080a08;border-bottom:1px solid #a6f20a42;position:sticky;top:0;z-index:30}
-.topbar-left{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:850;letter-spacing:.1px}.topbar-logo{width:42px;height:42px;object-fit:contain;display:block;filter:drop-shadow(0 3px 9px #0008)}
+.topbar-left{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:850;letter-spacing:.1px}.topbar-logo{width:58px;height:58px;object-fit:contain;display:block;filter:drop-shadow(0 3px 9px #0008)}
 .online-dot,.online-pill i,.live-label i{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--green);box-shadow:0 0 13px #a6f2a0}
 .topbar-right{display:flex;align-items:center;gap:12px}
 .online-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #a6f2444a;background:#172019;border-radius:999px;font-size:11px;color:#dfe9dc}
@@ -154,7 +154,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 76% 0%,#172110 0%,tr
 @media(max-width:1120px){:root{--sidebar:205px}.content{padding:23px 20px 45px}.stats{gap:10px}.stat{padding:14px}}
 @media(max-width:900px){.topbar{padding:0 18px}.layout{display:block;min-height:calc(100vh - 66px)}.sidebar{position:relative;top:auto;height:auto;min-height:0;overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:10px 12px;border-right:0;border-bottom:1px solid #a6f20a44}.sidebar-brand{grid-column:1/2;height:65px;place-items:center;margin:0;padding:2px}.sidebar-brand img{width:118px;max-height:62px}.sidebar-caption{grid-column:2/5;text-align:left;align-self:center;margin:0 0 0 5px;font-size:13px}.sidebar-caption span{margin-top:3px}.nav-caption{display:none}.nav-btn{justify-content:center;gap:7px;padding:10px 8px;font-size:10px;white-space:nowrap}.nav-icon{width:auto;flex:0 0 auto;font-size:16px}.sidebar-footer{display:none}.content{max-width:none;padding:22px 18px 38px}.bottom-grid{gap:12px}}
 @media(max-width:650px){.topbar{height:61px;padding:0 12px}.topbar-left{font-size:12px;gap:8px}.topbar-right{gap:7px}.online-pill{font-size:0;padding:9px}.online-pill i{width:8px;height:8px}.store-link{font-size:10px;padding:9px 10px}.logout-button{font-size:10px;padding:9px}.avatar-mark{width:30px;height:30px;font-size:12px}.sidebar{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px 9px;gap:4px}.sidebar-brand{height:54px}.sidebar-brand img{width:94px;max-height:52px}.sidebar-caption{font-size:11px}.sidebar-caption span{font-size:8px;letter-spacing:2px}.nav-btn{display:flex;flex-direction:column;gap:4px;padding:8px 3px 9px;font-size:9px;border-radius:9px;white-space:normal;min-height:54px}.nav-icon{font-size:16px;line-height:1.1}.content{padding:19px 12px 30px}.page-head{display:flex;align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:16px}.page-head h1{font-size:32px}.heading-copy>p{max-width:340px;line-height:1.5}.heading-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.heading-actions select{min-width:0;width:100%;padding:10px!important;font-size:10px}.heading-actions .btn{font-size:10px;padding:10px 11px;white-space:nowrap;min-height:42px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}.stat{min-height:103px;padding:12px;border-radius:14px}.stat-top{gap:7px}.stat-icon{width:27px;height:27px;font-size:15px;border-radius:8px}.stat-top small{font-size:9px}.stat b{font-size:22px;margin-top:9px}.stat-note{font-size:8px}.panel{padding:15px;border-radius:15px;margin-bottom:12px}.orders-panel{padding:14px 11px 9px}.panel-heading{align-items:flex-start;margin-bottom:13px}.panel-heading h2{font-size:15px}.live-label{font-size:8px;padding:6px 7px}.order{padding:13px 12px;margin-bottom:8px;border-radius:12px}.order-top{grid-template-columns:minmax(0,1fr);gap:8px}.order-top strong{font-size:12px}.order-status{justify-self:start}.order-detail{grid-template-columns:1fr;gap:7px;font-size:10px;padding-top:11px;margin-top:11px}.order-detail>div:first-child{grid-column:auto}.order-detail .order-total{font-size:20px}.order-products{grid-column:auto;padding:10px}.order-actions{display:grid;grid-template-columns:1fr}.order-actions .btn,.order-actions select{width:100%;min-width:0}.bottom-grid{grid-template-columns:1fr;gap:11px}.mini-product img,.mini-product-placeholder{width:54px;height:52px;flex-basis:54px}.sales-total{padding:15px 13px}.sales-total strong{font-size:23px}.sales-foot{align-items:flex-start;flex-direction:column;gap:5px}.run-builder{grid-template-columns:1fr;gap:10px;padding:14px}.run-builder .form-actions{display:grid;grid-template-columns:1fr}.run-builder .form-actions>*{width:100%}.run-builder>small{grid-column:auto}.workflow-panel{padding:12px 14px}.grid-2{grid-template-columns:1fr}.form-actions{gap:7px}.row-item{align-items:flex-start;flex-wrap:wrap}.row-item .form-actions{margin-left:auto}.login-wrap{min-height:calc(100vh - 61px)}}
-@media(max-width:390px){.topbar-left{font-size:11px}.store-link{padding:8px}.logout-button{padding:8px}.avatar-mark{display:none}.sidebar-brand img{width:82px}.sidebar-caption{font-size:10px}.content{padding-left:9px;padding-right:9px}.heading-actions{grid-template-columns:1fr}.heading-actions .btn{width:100%}.stat{padding:10px}.stat b{font-size:20px}}
+@media(max-width:390px){.topbar-left{font-size:11px}.topbar-logo{width:56px;height:56px}.store-link{padding:8px}.logout-button{padding:8px}.avatar-mark{display:none}.sidebar-brand img{width:82px}.sidebar-caption{font-size:10px}.content{padding-left:9px;padding-right:9px}.heading-actions{grid-template-columns:1fr}.heading-actions .btn{width:100%}.stat{padding:10px}.stat b{font-size:20px}}
 
 
 /* KING BURGER ADMIN — refinamiento de aplicación */
@@ -182,22 +182,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  :root{--sidebar:0px}
  .topbar{padding:0 20px}
  .layout{display:block;min-height:calc(100vh - 70px)}
- .sidebar{position:fixed;z-index:60;left:0;right:0;bottom:0;top:auto;width:100%;height:70px;min-height:0;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;gap:7px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid #a8f52a35;background:rgba(8,12,8,.97);backdrop-filter:blur(18px)}
+ .sidebar{position:fixed;z-index:100;left:0;right:0;bottom:0;top:auto;width:100%;height:70px;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid #29352b;background:rgba(12,17,12,.98);backdrop-filter:blur(16px)}
  .sidebar-brand,.sidebar-caption,.nav-caption,.sidebar-footer{display:none!important}
- .nav-btn{flex:0 0 58px;width:58px;min-height:52px;height:52px;justify-content:center;display:flex;padding:8px 4px;margin:0;font-size:0;border-radius:12px}
+ .nav-btn{flex:1 1 0;width:auto;max-width:130px;min-width:0;min-height:52px;height:52px;justify-content:center;display:flex;flex-direction:column;gap:3px;padding:6px 4px;margin:0;font-size:10px;border-radius:10px;white-space:nowrap}
  .nav-icon{font-size:19px;flex:0 0 auto;width:auto}
  .content{padding:24px 20px calc(96px + env(safe-area-inset-bottom))}
 }
 @media(max-width:650px){
  .topbar{height:62px;padding:0 13px}
- .topbar-left{font-size:12px}
+ .topbar-left{font-size:12px}.topbar-logo{width:62px;height:62px}
  .topbar-right{gap:6px}
  .online-pill{display:none}
  .store-link,.logout-button{font-size:10px;padding:9px 10px}
  .avatar-mark{width:30px;height:30px}
  .layout{min-height:calc(100vh - 62px)}
  .sidebar{height:66px;padding-left:8px;padding-right:8px}
- .nav-btn{flex-basis:53px;width:53px;height:50px;min-height:50px}
+ .nav-btn{flex:1 1 0;width:auto;height:50px;min-height:50px;font-size:9px}
  .content{padding:20px 13px calc(88px + env(safe-area-inset-bottom))}
  .page-head{align-items:flex-start;gap:12px}
  .page-head h1{font-size:29px}
@@ -215,7 +215,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-left"><img class="topbar-logo" src="assets/logo-king-burger.png" alt="King Burger"><strong>King Burger</strong></div><div class="topbar-right"><span class="online-pill"><i></i> En línea</span><a class="btn secondary store-link" href="index.html">Ver tienda ↗</a><button class="btn secondary logout-button hidden" id="logout">Cerrar sesión</button><span class="avatar-mark" aria-label="King Burger">K</span></div></header>
+<header class="topbar"><div class="topbar-left"><img class="topbar-logo" src="assets/logo-king-burger.png" alt="King Burger"></div><div class="topbar-right"><span class="online-pill"><i></i> En línea</span><a class="btn secondary store-link" href="index.html">Ver tienda ↗</a><button class="btn secondary logout-button hidden" id="logout">Cerrar sesión</button><span class="avatar-mark" aria-label="King Burger">K</span></div></header>
 <main class="shell">
 <section id="loginView" class="login-wrap"><div class="login-card"><div class="eyebrow">Acceso restringido</div><h1>ADMINISTRACIÓN.</h1><p class="muted" style="font-size:13px;line-height:1.6">Ingresá con la cuenta que tenga permisos activos en King Burger.</p><div class="error" id="loginError"></div><form id="loginForm"><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" id="loginButton" style="width:100%">Ingresar al panel</button></form><div class="notice"><b>¿Primera vez que entrás?</b> Ingresá con el correo y la contraseña que te proporcionaron para administrar King Burger. Una vez dentro, vas a encontrar los pedidos y las acciones necesarias para atenderlos paso a paso.</div></div></section>
 
