@@ -19,20 +19,100 @@ h1{font-size:clamp(30px,5vw,48px);letter-spacing:-2px;margin:8px 0}.panel{backgr
 .detail{font-size:12px;color:#d0d8d0;line-height:1.7;margin:13px 0}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions .btn{font-size:12px}.mapwrap{margin-top:16px}.map{height:390px;border-radius:17px;overflow:hidden;border:1px solid var(--line);background:#131a14}
 .gpsdot{width:15px;height:15px;border:3px solid #fff;background:var(--gold);border-radius:50%;box-shadow:0 0 0 7px #ffc94a35}
 @media(max-width:760px){.orders{grid-template-columns:1fr}.map{height:330px}.stats{grid-template-columns:1fr 1fr 1fr}.panel{padding:15px}.top{height:64px}}
+ 
+/* KING BURGER · Panel de Repartidor */
+:root{--green:#a6f20a;--green2:#baff20;--bg:#050705;--panel:#101410;--line:#283129}
+body{background:radial-gradient(ellipse at 76% 0%,#20351255,transparent 38%),#050705}
+.shell{width:min(1500px,calc(100% - 36px))}
+.driver-top{height:78px;border-bottom:1px solid #a6f20a33;gap:20px}
+.top-logo{width:58px;height:58px;object-fit:contain}
+.brand-copy{display:flex;flex-direction:column;font-size:16px;line-height:1.1}
+.brand-copy small{color:var(--green);font-size:10px;letter-spacing:2px;margin-top:5px}
+.top-user{display:flex;align-items:center;gap:14px}
+.online-pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #a6f20a55;border-radius:99px;padding:9px 14px;color:#e7f4df;font-size:12px;background:#a6f20a0c}
+.online-pill i,.toolbar-label i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #a6f20a;display:inline-block}
+.driver-layout{width:100%;max-width:1600px;margin:0 auto;grid-template-columns:235px minmax(0,1fr);gap:0;min-height:calc(100vh - 78px)}
+#appPanel:not(.hidden){display:grid}
+.driver-sidebar{position:sticky;top:0;height:calc(100vh - 0px);min-height:760px;padding:25px 14px 22px;border-right:1px solid #a6f20a55;background:linear-gradient(180deg,#0b100a,#070a07 70%,#10170c);display:flex;flex-direction:column}
+.sidebar-logo{height:150px;display:grid;place-items:start center;padding:0 8px 24px;border-bottom:1px solid #ffffff12}
+.sidebar-logo img{width:165px;height:130px;object-fit:contain}
+.driver-nav{display:grid;gap:8px;padding-top:25px}
+.driver-nav a{display:flex;align-items:center;gap:13px;padding:15px 13px;border-radius:13px;text-decoration:none;color:#e5e9e2;font-weight:750;font-size:14px;transition:.18s}
+.driver-nav a:hover,.driver-nav a.active{background:var(--green);color:#10160a;box-shadow:0 0 22px #a6f20a35}
+.sidebar-sign{margin-top:auto;padding:22px 8px 8px;display:grid;gap:8px;color:#fff}
+.sidebar-sign .crown{font-size:50px;color:var(--green);line-height:1}
+.sidebar-sign strong{font-size:20px}
+.sidebar-sign em{font-size:21px;font-weight:950;color:var(--green);font-style:italic}
+.sidebar-sign small{color:#9da79a;line-height:1.5;margin-top:8px}
+.driver-main{min-width:0}
+.driver-toolbar{height:58px;border-bottom:1px solid #a6f20a55;display:flex;justify-content:space-between;align-items:center;padding:0 28px;background:#070907}
+.toolbar-label{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800}
+.user-avatar{margin-left:10px;border-radius:50%;background:#d9ded8;color:#111;width:27px;height:27px;display:grid;place-items:center;font-size:12px}
+.driver-content{padding:28px 30px 12px;max-width:1500px;margin:0 auto}
+.driver-heading{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.heading-icon{font-size:55px;filter:drop-shadow(0 0 12px #a6f20a66)}
+.driver-heading h1{font-size:clamp(30px,4vw,42px);margin:2px 0;letter-spacing:-1.8px}
+.driver-heading .muted{margin:4px 0 0}
+.refresh-driver{margin-left:auto;min-width:135px;padding:13px 18px}
+.driver-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.driver-stats .stat{min-height:105px;display:flex;align-items:center;gap:17px;padding:20px 22px;background:linear-gradient(145deg,#111611,#0b0f0b);border:1px solid #293429;border-radius:17px}
+.stat-icon{font-size:36px;color:var(--green);font-weight:900}
+.driver-stats .stat b{font-size:30px;color:#f5f7f2;margin:0 0 4px}
+.driver-stats .stat small{font-size:12px}
+#driverNotice{border-radius:13px;padding:14px 18px;background:#172414;border-color:#4d692b;color:#dcebd2;font-size:13px;margin:0 0 26px}
+.driver-section{margin:26px 0 30px;scroll-margin-top:18px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.section-title h2{font-size:21px;letter-spacing:-.5px;margin:4px 0}
+.section-mark{font-size:28px;color:#a6f20a33;font-weight:950}
+.orders{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.order{background:linear-gradient(145deg,#111711,#0a0e0a);border:1px solid #303b30;border-radius:16px;padding:18px;box-shadow:0 8px 24px #0002}
+.order h3{font-size:17px}
+.order-head .pill{border:1px solid #a6f20a55}
+.order .detail{font-size:13px;line-height:1.8}
+.order .actions .btn{min-height:42px}
+.btn{border-radius:11px}
+.btn.secondary{background:#182118;border-color:#364636}
+.map-panel{margin:4px 30px 25px;padding:20px;background:#101510;border:1px solid #2c382c;border-radius:18px}
+.map-panel .section-title{align-items:center}
+.map-panel .map{height:430px;border-radius:13px}
+.driver-footer{border-top:1px solid #ffffff12;padding:18px 30px;color:#718071;font-size:10px;letter-spacing:1.5px;display:flex;justify-content:space-between}
+@media(max-width:900px){.driver-layout{grid-template-columns:1fr}.driver-sidebar{position:relative;height:auto;min-height:0;padding:12px 14px;border-right:0;border-bottom:1px solid #a6f20a55}.sidebar-logo{display:none}.driver-nav{display:flex;overflow-x:auto;padding:0;gap:7px}.driver-nav a{white-space:nowrap;padding:12px 14px}.sidebar-sign{display:none}.driver-content{padding:22px 20px 8px}.map-panel{margin:8px 20px 20px}.driver-toolbar{padding:0 20px}}
+@media(max-width:600px){.shell{width:100%}.driver-top{height:68px;padding:0 14px}.top-logo{width:43px;height:43px}.brand{gap:8px}.brand-copy{font-size:13px}.brand-copy small{font-size:9px}.top-user{gap:8px}.top-user .muted{max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.top-user .online-pill{display:none}.top-user #logoutButton{padding:9px 12px;font-size:12px}.driver-layout{width:100%}.driver-sidebar{padding:9px 10px}.driver-nav a{font-size:12px;padding:11px 12px;gap:7px}.driver-toolbar{height:48px;padding:0 16px}.driver-content{padding:19px 14px 4px}.driver-heading{gap:11px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}.heading-icon{font-size:38px}.driver-heading h1{font-size:30px}.driver-heading .muted{font-size:11px}.refresh-driver{margin-left:auto;min-width:0;padding:10px 12px;font-size:12px}.driver-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.driver-stats .stat{min-height:88px;padding:11px 8px;display:block;text-align:center}.stat-icon{font-size:22px;display:block}.driver-stats .stat b{font-size:23px}.driver-stats .stat small{font-size:9px;line-height:1.3;display:block}.orders{grid-template-columns:1fr}.section-title h2{font-size:18px}.driver-section{margin:22px 0}.order{padding:15px}.order .actions{display:grid;grid-template-columns:1fr 1fr}.order .actions .btn{font-size:11px;padding:10px 8px}.map-panel{margin:8px 14px 18px;padding:14px}.map-panel .section-title{align-items:flex-start;flex-direction:column}.map-panel .map{height:330px}.driver-footer{padding:16px 14px;font-size:8px}}
+
 </style>
 </head>
 <body>
-<header class="shell top"><a class="brand" href="index.html"><span class="mark">K</span>KING BURGER <span style="color:var(--green);font-size:10px;letter-spacing:1px">REPARTO</span></a><div><span id="driverIdentity" class="muted"></span> <button class="btn secondary hidden" id="logoutButton">Salir</button></div></header>
+<header class="shell top driver-top"><a class="brand" href="index.html"><img src="assets/logo-king-burger.png" alt="King Burger" class="top-logo"><span class="brand-copy">KING BURGER <small>REPARTO</small></span></a><div class="top-user"><span class="online-pill"><i></i> En línea</span><span id="driverIdentity" class="muted"></span><button class="btn secondary hidden" id="logoutButton">Salir</button></div></header>
 <main class="shell">
 <section class="panel login" id="loginPanel"><div class="eyebrow">Acceso de repartidores</div><h1>INICIAR SESIÓN</h1><p class="muted">Ingresá con la cuenta que te dio King Burger.</p><form id="loginForm"><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">Contraseña</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn" id="loginButton">Entrar al reparto</button></form><div id="loginNotice" class="notice hidden"></div></section>
-<section id="appPanel" class="hidden">
-<div class="panel"><div class="toolbar"><div><div class="eyebrow">Panel del repartidor</div><h1>Mis entregas</h1><p class="muted" id="gpsStatus">El GPS se activa al iniciar una entrega.</p></div><button class="btn secondary" id="refreshButton">Actualizar ↻</button></div>
-<div class="stats"><div class="stat"><b id="availableCount">0</b><small>Pedidos disponibles</small></div><div class="stat"><b id="activeCount">0</b><small>Mis entregas</small></div><div class="stat"><b id="gpsCount">—</b><small>GPS</small></div></div>
-<div id="driverNotice" class="notice">Los pedidos listos aparecen acá y se actualizan automáticamente. Tomá uno para comenzar.</div>
-<h2 style="font-size:17px">Pedidos disponibles</h2><div class="orders" id="availableOrders"></div>
-<h2 style="font-size:17px;margin-top:25px">Mis recorridos</h2><div class="orders" id="runOrders"></div><h2 style="font-size:17px;margin-top:25px">Pedidos asignados individualmente</h2><div class="orders" id="myOrders"></div>
+<section id="appPanel" class="hidden driver-layout">
+<aside class="driver-sidebar">
+  <a class="sidebar-logo" href="index.html"><img src="assets/logo-king-burger.png" alt="King Burger"></a>
+  <nav class="driver-nav">
+    <a class="active" href="#driverOverview">🛵 <span>Mis entregas</span></a>
+    <a href="#driverMap">📍 <span>Mi recorrido</span></a>
+    <a href="#driverProfile">👤 <span>Mi perfil</span></a>
+    <a href="#driverSettings">⚙ <span>Configuración</span></a>
+  </nav>
+  <div class="sidebar-sign"><span class="crown">♛</span><strong>King Burger</strong><em>Panel Repartidor</em><small>Rapidez y compromiso en cada entrega</small></div>
+</aside>
+<div class="driver-main">
+  <div class="driver-toolbar"><div class="toolbar-label"><i></i> Panel del Repartidor</div><div class="online-pill"><i></i> En línea <span class="user-avatar">●</span></div></div>
+  <section id="driverOverview" class="driver-content">
+    <div class="driver-heading"><div class="heading-icon">🛵</div><div><div class="eyebrow">Centro de entregas</div><h1>Mis entregas</h1><p class="muted" id="gpsStatus">El GPS se activa al iniciar una entrega.</p></div><button class="btn secondary refresh-driver" id="refreshButton">↻ <span>Actualizar</span></button></div>
+    <div class="stats driver-stats">
+      <div class="stat"><span class="stat-icon">▣</span><div><b id="availableCount">0</b><small>Pedidos disponibles</small></div></div>
+      <div class="stat"><span class="stat-icon">◷</span><div><b id="activeCount">0</b><small>Mis entregas</small></div></div>
+      <div class="stat"><span class="stat-icon">⌖</span><div><b id="gpsCount">—</b><small>GPS</small></div></div>
+    </div>
+    <div id="driverNotice" class="notice">Los pedidos listos aparecen acá y se actualizan automáticamente. Tomá uno para comenzar.</div>
+    <section class="driver-section" id="availableSection"><div class="section-title"><div><div class="eyebrow">Nuevos pedidos</div><h2>Pedidos disponibles</h2></div><span class="section-mark">01</span></div><div class="orders" id="availableOrders"></div></section>
+    <section class="driver-section" id="runsSection"><div class="section-title"><div><div class="eyebrow">Entregas agrupadas</div><h2>Mis recorridos</h2></div><span class="section-mark">02</span></div><div class="orders" id="runOrders"></div></section>
+    <section class="driver-section" id="individualSection"><div class="section-title"><div><div class="eyebrow">Asignaciones directas</div><h2>Pedidos individuales</h2></div><span class="section-mark">03</span></div><div class="orders" id="myOrders"></div></section>
+  </section>
+  <section class="driver-section map-panel" id="driverMap"><div class="section-title"><div><div class="eyebrow">Navegación GPS</div><h2 id="mapTitle">Elegí una entrega</h2><p class="muted" id="mapSubtitle">El recorrido aparecerá al seleccionar un pedido.</p></div><a id="externalNavigation" class="btn hidden" href="#" target="_blank" rel="noopener">➤ Ver ruta en Google Maps</a></div><div id="deliveryRouteMap" class="map"></div></section>
+  <div class="driver-footer" id="driverProfile">KING BURGER · PANEL DE REPARTO <span id="driverSettings">Gestión de entregas</span></div>
 </div>
-<div class="panel mapwrap"><div class="toolbar"><div><div class="eyebrow">Navegación</div><h2 id="mapTitle" style="margin:5px 0">Elegí una entrega</h2><p class="muted" id="mapSubtitle">El recorrido aparecerá al seleccionar un pedido.</p></div><a id="externalNavigation" class="btn secondary hidden" href="#" target="_blank" rel="noopener">Abrir Google Maps ↗</a></div><div id="deliveryRouteMap" class="map"></div></div>
 </section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
