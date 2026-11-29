@@ -151,6 +151,62 @@ body{min-height:100vh;background:radial-gradient(ellipse at 76% 0%,#172110 0%,tr
 @media(max-width:650px){.topbar{height:61px;padding:0 12px}.topbar-left{font-size:12px;gap:8px}.topbar-right{gap:7px}.online-pill{font-size:0;padding:9px}.online-pill i{width:8px;height:8px}.store-link{font-size:10px;padding:9px 10px}.logout-button{font-size:10px;padding:9px}.avatar-mark{width:30px;height:30px;font-size:12px}.sidebar{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px 9px;gap:4px}.sidebar-brand{height:54px}.sidebar-brand img{width:94px;max-height:52px}.sidebar-caption{font-size:11px}.sidebar-caption span{font-size:8px;letter-spacing:2px}.nav-btn{display:flex;flex-direction:column;gap:4px;padding:8px 3px 9px;font-size:9px;border-radius:9px;white-space:normal;min-height:54px}.nav-icon{font-size:16px;line-height:1.1}.content{padding:19px 12px 30px}.page-head{display:flex;align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:16px}.page-head h1{font-size:32px}.heading-copy>p{max-width:340px;line-height:1.5}.heading-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.heading-actions select{min-width:0;width:100%;padding:10px!important;font-size:10px}.heading-actions .btn{font-size:10px;padding:10px 11px;white-space:nowrap;min-height:42px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}.stat{min-height:103px;padding:12px;border-radius:14px}.stat-top{gap:7px}.stat-icon{width:27px;height:27px;font-size:15px;border-radius:8px}.stat-top small{font-size:9px}.stat b{font-size:22px;margin-top:9px}.stat-note{font-size:8px}.panel{padding:15px;border-radius:15px;margin-bottom:12px}.orders-panel{padding:14px 11px 9px}.panel-heading{align-items:flex-start;margin-bottom:13px}.panel-heading h2{font-size:15px}.live-label{font-size:8px;padding:6px 7px}.order{padding:13px 12px;margin-bottom:8px;border-radius:12px}.order-top{grid-template-columns:minmax(0,1fr);gap:8px}.order-top strong{font-size:12px}.order-status{justify-self:start}.order-detail{grid-template-columns:1fr;gap:7px;font-size:10px;padding-top:11px;margin-top:11px}.order-detail>div:first-child{grid-column:auto}.order-detail .order-total{font-size:20px}.order-products{grid-column:auto;padding:10px}.order-actions{display:grid;grid-template-columns:1fr}.order-actions .btn,.order-actions select{width:100%;min-width:0}.bottom-grid{grid-template-columns:1fr;gap:11px}.mini-product img,.mini-product-placeholder{width:54px;height:52px;flex-basis:54px}.sales-total{padding:15px 13px}.sales-total strong{font-size:23px}.sales-foot{align-items:flex-start;flex-direction:column;gap:5px}.run-builder{grid-template-columns:1fr;gap:10px;padding:14px}.run-builder .form-actions{display:grid;grid-template-columns:1fr}.run-builder .form-actions>*{width:100%}.run-builder>small{grid-column:auto}.workflow-panel{padding:12px 14px}.grid-2{grid-template-columns:1fr}.form-actions{gap:7px}.row-item{align-items:flex-start;flex-wrap:wrap}.row-item .form-actions{margin-left:auto}.login-wrap{min-height:calc(100vh - 61px)}}
 @media(max-width:390px){.topbar-left{font-size:11px}.store-link{padding:8px}.logout-button{padding:8px}.avatar-mark{display:none}.sidebar-brand img{width:82px}.sidebar-caption{font-size:10px}.content{padding-left:9px;padding-right:9px}.heading-actions{grid-template-columns:1fr}.heading-actions .btn{width:100%}.stat{padding:10px}.stat b{font-size:20px}}
 
+
+/* KING BURGER ADMIN — refinamiento de aplicación */
+:root{--sidebar:244px;--green:#a8f52a;--green2:#c2ff5a;--bg:#070907;--panel:#101510;--panel2:#151d16;--line:#29352b}
+body{background:radial-gradient(ellipse at 80% -10%,#24371955,transparent 38%),#070907;color:#f4f7f1}
+.topbar{height:70px;background:rgba(7,10,7,.94);backdrop-filter:blur(18px);border-bottom:1px solid #a8f52a25;padding-left:calc(var(--sidebar) + 30px)}
+.layout{grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:calc(100vh - 70px)}
+.sidebar{top:70px;height:calc(100vh - 70px);min-height:0;padding:20px 14px;background:linear-gradient(180deg,#0c110c,#080b08);border-right:1px solid #a8f52a25}
+.sidebar-brand{height:116px}.sidebar-brand img{max-width:164px;max-height:108px}
+.sidebar-caption{font-size:13px;margin-bottom:14px}
+.nav-caption{padding:17px 10px 7px;font-size:9px;letter-spacing:1.5px}
+.nav-btn{min-height:44px;padding:12px 13px;border-radius:11px;font-size:12px;gap:11px}
+.nav-btn.active{background:linear-gradient(100deg,#a8f52a,#c2ff5a);box-shadow:0 8px 22px #a8f52a20}
+.content{padding:30px clamp(20px,3vw,48px) 60px;max-width:1660px}
+.page-head{margin-bottom:24px}
+.page-head h1{font-size:clamp(29px,3vw,40px);letter-spacing:-1.5px}
+.stats{gap:14px}
+.stat{border-radius:16px;min-height:112px;padding:18px;background:linear-gradient(145deg,#151c15,#0e130f);border-color:#2b392d}
+.panel{border-radius:17px;padding:20px;background:linear-gradient(145deg,#121912,#0e130f);border-color:#2b392d}
+.order{border-radius:14px;background:#0d130e;border-color:#2a382c}
+.field input,.field textarea,.field select{min-height:44px}
+.btn{min-height:42px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:900px){
+ :root{--sidebar:0px}
+ .topbar{padding:0 20px}
+ .layout{display:block;min-height:calc(100vh - 70px)}
+ .sidebar{position:fixed;z-index:60;left:0;right:0;bottom:0;top:auto;width:100%;height:70px;min-height:0;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;gap:7px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid #a8f52a35;background:rgba(8,12,8,.97);backdrop-filter:blur(18px)}
+ .sidebar-brand,.sidebar-caption,.nav-caption,.sidebar-footer{display:none!important}
+ .nav-btn{flex:0 0 58px;width:58px;min-height:52px;height:52px;justify-content:center;display:flex;padding:8px 4px;margin:0;font-size:0;border-radius:12px}
+ .nav-icon{font-size:19px;flex:0 0 auto;width:auto}
+ .content{padding:24px 20px calc(96px + env(safe-area-inset-bottom))}
+}
+@media(max-width:650px){
+ .topbar{height:62px;padding:0 13px}
+ .topbar-left{font-size:12px}
+ .topbar-right{gap:6px}
+ .online-pill{display:none}
+ .store-link,.logout-button{font-size:10px;padding:9px 10px}
+ .avatar-mark{width:30px;height:30px}
+ .layout{min-height:calc(100vh - 62px)}
+ .sidebar{height:66px;padding-left:8px;padding-right:8px}
+ .nav-btn{flex-basis:53px;width:53px;height:50px;min-height:50px}
+ .content{padding:20px 13px calc(88px + env(safe-area-inset-bottom))}
+ .page-head{align-items:flex-start;gap:12px}
+ .page-head h1{font-size:29px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{min-height:100px;padding:13px}
+ .stat b{font-size:23px}
+ .panel{padding:15px;border-radius:15px}
+ .order{padding:14px}
+ .heading-actions{flex-wrap:wrap}
+ .heading-actions>*{max-width:100%}
+ .grid-2{grid-template-columns:1fr}
+}
+@media(max-width:380px){.content{padding-left:10px;padding-right:10px}.stat{padding:11px}.stat b{font-size:21px}}
+
 </style>
 </head>
 <body>
