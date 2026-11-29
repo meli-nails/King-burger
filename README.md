@@ -18,7 +18,7 @@ Proyecto independiente. Frontend estático en HTML, CSS y JavaScript embebidos; 
 - `delivery.html`: panel privado de repartidores, asignación de entregas, navegación y transmisión GPS.
 - `supabase/functions/store-api/index.ts`: catálogo, zonas, creación de pedidos, cálculo transaccional, rate limiting, seguimiento y notificación.
 - `supabase/functions/admin-api/index.ts`: autenticación administrativa, dashboard, pedidos, repartidores, asignaciones, productos, categorías, zonas y configuración.
-- `supabase/functions/delivery-api/index.ts`: autenticación de repartidores, toma de pedidos, estados de entrega y GPS en vivo.
+- `supabase/functions/delivery-api/index.ts`: autenticación de repartidores, asignaciones administrativas, OTP, control de intentos, incidencias y GPS en vivo.
 - `supabase/functions/addon-api/index.ts`: grupos y opciones de adicionales.
 - `supabase/config.toml`: configuración de Supabase CLI.
 - Supabase Storage bucket público `product-images`: el panel permite subir fotos JPG/PNG/WebP/AVIF hasta 5 MB; la lectura de imágenes es pública y las cargas requieren una sesión de administrador activo.
@@ -62,6 +62,16 @@ No se deben aceptar pedidos hasta que existan por lo menos un producto disponibl
 ## Imágenes de productos
 
 El panel sube las imágenes al bucket público `product-images` de Supabase Storage. El bucket limita el tamaño a 5 MB y acepta JPEG, PNG, WebP y AVIF. Las descargas públicas sirven las imágenes del catálogo; la política de Storage permite cargar archivos únicamente a usuarios autenticados con una fila activa en `public.admins`. El nombre del objeto es aleatorio y no depende del nombre del archivo original.
+
+## Entrega, intentos e incidencias
+
+- El repartidor registra su llegada; PostgreSQL mide cinco minutos desde esa marca y no confía en el reloj del navegador.
+- Se permiten dos intentos por ciclo. Cada intento guarda repartidor, motivo y marcas de tiempo.
+- Al segundo intento fallido se abre una incidencia. El pedido no se cancela automáticamente.
+- Solo administración puede autorizar otro ciclo, registrar retorno al local o cancelar.
+- El OTP de seis dígitos se genera mediante HMAC en Edge Functions y solo se entrega al titular del enlace privado de seguimiento. El backend lo valida antes de cerrar la entrega.
+- En efectivo, el repartidor confirma el cobro y el backend marca el pago como abonado al completar la entrega.
+- Los repartidores no pueden tomar pedidos por cuenta propia: la asignación la realiza administración.
 
 ## GPS y mapas
 
