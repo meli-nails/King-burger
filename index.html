@@ -446,6 +446,14 @@
     #como-pedir .how-title-head{margin-bottom:14px !important}
   }
 
+
+  /* Evitar selección y arrastre accidental de imágenes del sitio */
+  img{
+    -webkit-user-drag:none;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -810,6 +818,20 @@
       removeWhiteBackground($("#orderCtaFries"), 1100);
       init();
     })();
+
+    // Disuasión básica contra la copia casual de imágenes.
+    // No impide que alguien con conocimientos técnicos descargue los archivos.
+    document.addEventListener("contextmenu", (event) => {
+      if (event.target instanceof HTMLImageElement) event.preventDefault();
+    });
+    document.addEventListener("dragstart", (event) => {
+      if (event.target instanceof HTMLImageElement) event.preventDefault();
+    });
+    document.querySelectorAll("img").forEach((img) => {
+      img.draggable = false;
+      img.setAttribute(" oncontextmenu", "return false");
+    });
+
   </script>
 </body>
 </html>
