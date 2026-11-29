@@ -454,6 +454,35 @@
     -webkit-user-select:none;
   }
 
+
+  /* Carga visual de imágenes: placeholder animado hasta que cada archivo esté listo */
+  img.image-loading{
+    background:linear-gradient(105deg,#111812 20%,#263522 38%,#111812 56%);
+    background-size:220% 100%;
+    animation:kingImageShimmer 1.25s ease-in-out infinite;
+    color:transparent;
+  }
+  img.image-loading:not([src]),img.image-loading[src=""]{visibility:hidden}
+  img.image-loaded{
+    animation:none;
+    background:transparent;
+    opacity:1;
+    transition:opacity .28s ease;
+  }
+  img.image-error{
+    animation:none;
+    background:#151c16;
+    opacity:.35;
+  }
+  @keyframes kingImageShimmer{
+    0%{background-position:100% 0}
+    100%{background-position:-120% 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    img.image-loading{animation:none;background:#1b241b}
+    img.image-loaded{transition:none}
+  }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -664,7 +693,7 @@
           $("#productGrid").innerHTML = '<div class="empty"><strong>La carta está por llegar.</strong>El local todavía no cargó productos disponibles. Volvé a consultar pronto.</div>';
           return;
         }
-        $("#productGrid").innerHTML = products.map((p) => `<article class="product"><div class="product-art">${p.image_url ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}" loading="lazy">` : `<div class="burger-placeholder">${burgerIllustration("product-"+p.id.replace(/[^a-z0-9]/gi,""))}</div>`}${p.is_featured ? '<span class="tag">Favorito</span>' : ""}</div><div class="product-body"><h3>${safe(p.name)}</h3><p>${safe(p.description || "Preparada al momento. Personalizala a tu gusto.")}</p><div class="product-foot"><span class="price">${money(p.price)}</span><button class="add" data-product="${p.id}" aria-label="Agregar ${safe(p.name)}"><span aria-hidden="true">🛒</span> Agregar</button></div></div></article>`).join("");
+        $("#productGrid").innerHTML = products.map((p) => `<article class="product"><div class="product-art">${p.image_url ? `<img class="image-loading" src="${safe(p.image_url)}" alt="${safe(p.name)}" loading="lazy">` : `<div class="burger-placeholder">${burgerIllustration("product-"+p.id.replace(/[^a-z0-9]/gi,""))}</div>`}${p.is_featured ? '<span class="tag">Favorito</span>' : ""}</div><div class="product-body"><h3>${safe(p.name)}</h3><p>${safe(p.description || "Preparada al momento. Personalizala a tu gusto.")}</p><div class="product-foot"><span class="price">${money(p.price)}</span><button class="add" data-product="${p.id}" aria-label="Agregar ${safe(p.name)}"><span aria-hidden="true">🛒</span> Agregar</button></div></div></article>`).join("");
       }
       function openProduct(productId) {
         const product = state.catalog.products.find((p) => p.id === productId);
@@ -818,6 +847,30 @@
       removeWhiteBackground($("#orderCtaFries"), 1100);
       init();
     })();
+
+
+    // Estado de carga para imágenes estáticas y productos agregados dinámicamente.
+    const markImageLoaded = (img) => {
+      img.classList.remove("image-loading","image-error");
+      img.classList.add("image-loaded");
+    };
+    const markImageError = (img) => {
+      img.classList.remove("image-loading","image-loaded");
+      img.classList.add("image-error");
+    };
+    document.querySelectorAll("img").forEach((img) => {
+      img.classList.add("image-loading");
+      if (img.complete) {
+        if (img.naturalWidth > 0) markImageLoaded(img);
+        else if (img.currentSrc || img.src) markImageError(img);
+      }
+    });
+    document.addEventListener("load", (event) => {
+      if (event.target instanceof HTMLImageElement) markImageLoaded(event.target);
+    }, true);
+    document.addEventListener("error", (event) => {
+      if (event.target instanceof HTMLImageElement) markImageError(event.target);
+    }, true);
 
     // Disuasión básica contra la copia casual de imágenes.
     // No impide que alguien con conocimientos técnicos descargue los archivos.
