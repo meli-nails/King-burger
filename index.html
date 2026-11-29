@@ -528,6 +528,33 @@
   }
   #como-pedir{margin-top:0 !important}
 
+
+  /* Franja oficial de beneficios como una sola imagen */
+  .trust-image-section{
+    display:block;
+    width:100%;
+    max-width:none;
+    margin:8px auto 14px;
+    padding:0;
+    overflow:hidden;
+    line-height:0;
+  }
+  .trust-strip-image{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:none;
+    margin:0;
+    padding:0;
+    border:0;
+    object-fit:contain;
+    vertical-align:top;
+  }
+  @media(max-width:560px){
+    .trust-image-section{margin:8px auto 12px}
+    .trust-strip-image{width:100%;height:auto}
+  }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -562,7 +589,7 @@
       <div class="grid" id="productGrid"><div class="empty"><strong>Estamos preparando la carta.</strong>Los productos aparecerán acá cuando estén cargados por el local.</div></div>
     </section>
 
-    <section class="shell trust-strip" aria-label="Beneficios de King Burger"><div class="trust-item"><span>🏍</span><b>Delivery<br>rápido</b></div><div class="trust-item"><span>✹</span><b>Productos<br>de calidad</b></div><div class="trust-item"><span>♜</span><b>Compra<br>segura</b></div><div class="trust-item"><span>◉</span><b>Atención<br>personalizada</b></div></section>
+    <section class="trust-image-section" aria-label="Beneficios de King Burger"><img class="trust-strip-image" src="assets/BeneficiosKingBurger.png" alt="Delivery rápido, productos de calidad, compra segura y atención personalizada"></section>
 
 <section class="shell order-cta order-cta-single"><a class="order-cta-image-link" href="#menu" aria-label="Pedí ahora: ir al menú"><img class="order-cta-single-image" src="assets/PediAhora.png" alt="Pedí ahora y disfrutá el mejor sabor"></a></section>
 
