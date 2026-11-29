@@ -137,12 +137,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
     <a class="active" href="#driverOverview">🛵 <span>Mis entregas</span></a>
     <a href="#driverMap">📍 <span>Mi recorrido</span></a>
   </nav>
-  <div class="sidebar-sign"><span class="crown">♛</span><strong>King Burger</strong><em>Panel Repartidor</em><small>Rapidez y compromiso en cada entrega</small></div>
 </aside>
 <div class="driver-main">
   
   <section id="driverOverview" class="driver-content">
     <div class="driver-heading"><div class="heading-icon">🛵</div><div><div class="eyebrow">Centro de entregas</div><h1>Mis entregas</h1><p class="muted" id="gpsStatus">El GPS se activa al iniciar una entrega.</p></div><button class="btn secondary refresh-driver" id="refreshButton">↻ <span>Actualizar</span></button></div>
+    <span id="gpsCount" class="hidden" aria-hidden="true"></span>
     <div class="stats driver-stats">
       <div class="stat"><span class="stat-icon">▣</span><div><b id="availableCount">0</b><small>Pedidos disponibles</small></div></div>
       <div class="stat"><span class="stat-icon">◷</span><div><b id="activeCount">0</b><small>Mis entregas</small></div></div>
