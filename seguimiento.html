@@ -22,6 +22,14 @@
         <div id="trackingMap" style="height:300px;margin-top:13px;border:1px solid var(--line);border-radius:16px;overflow:hidden"></div>
         <p class="muted" style="font-size:11px;margin:9px 0 0">La ubicación se actualiza mientras el repartidor comparte su GPS. El tiempo estimado puede variar por el tránsito. El repartidor puede estar completando otras entregas antes de llegar a tu domicilio.</p>
       </section>
+      <section id="deliveryCodePanel" style="display:none;margin-top:18px;padding:16px;border:1px solid #a7f43266;background:#a7f43212;border-radius:15px">
+       <div style="font-size:10px;letter-spacing:1.5px;color:#a7f432;font-weight:900;text-transform:uppercase">Confirmación segura de entrega</div><h3 style="font-size:16px;margin:7px 0">Tu código de entrega</h3>
+       <strong id="deliveryCode" style="display:block;font-size:34px;letter-spacing:9px;color:#f4f7f2;font-variant-numeric:tabular-nums"></strong>
+       <p style="font-size:12px;color:#a4afa5;line-height:1.6;margin:8px 0 0">Mostrale este código al repartidor cuando tengas el pedido en tus manos. No lo compartas antes de recibirlo.</p>
+       <p id="cashDeliveryNotice" style="display:none;font-size:12px;color:#d8e8c8;margin:8px 0 0">Recordá abonar en efectivo al repartidor al recibir tu pedido.</p>
+      </section>
+      <div id="deliveryIncidentNotice" style="display:none;margin-top:18px;padding:15px;border:1px solid #d18a52;background:#4a2c1b;border-radius:14px;color:#ffead8;font-size:13px;line-height:1.6">El repartidor agotó los dos intentos de entrega. Administración recibió la incidencia y está coordinando una solución. Tu pedido no fue cancelado automáticamente.</div>
+      <div id="deliveryReturnNotice" style="display:none;margin-top:18px;padding:15px;border:1px solid #a7f43244;background:#a7f43210;border-radius:14px;color:#e5f5d6;font-size:13px;line-height:1.6">Tu pedido regresó al local. Administración está coordinando los próximos pasos.</div>
       <h3 style="font-size:14px;margin:28px 0 8px">Historial</h3><div class="timeline" id="history"></div></div></section></main>
 <footer class="footer">© <span id="year"></span> King Burger · <a href="index.html">Volver a la tienda</a></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -143,6 +151,10 @@
       const res = await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({action:"tracking",tracking_token:token})});
       const data = await res.json().catch(()=>({})); if(!res.ok) throw new Error(data.error || "No encontramos ese pedido.");
       const o=data.order; $("#orderNo").textContent = `#${o.order_number}`; $("#orderStatus").textContent = labels[o.order_status] || o.order_status;
+ const cp=$("#deliveryCodePanel"),ip=$("#deliveryIncidentNotice"),rp=$("#deliveryReturnNotice"),showCode=o.order_status==="on_the_way"&&o.delivery_incident_status!=="open"&&/^\d{6}$/.test(String(o.delivery_code||""));
+ cp.style.display=showCode?"block":"none";if(showCode){$("#deliveryCode").textContent=o.delivery_code;$("#cashDeliveryNotice").style.display=o.payment_method==="cash"?"block":"none";}
+ ip.style.display=o.delivery_incident_status==="open"?"block":"none";rp.style.display=o.delivery_returned_at?"block":"none";
+
       const position=sequence.indexOf(o.order_status); $("#progress").innerHTML = (o.order_status === "cancelled" ? sequence.slice(0,1) : sequence).map((s,i)=>`<span class="${position>=i && position>=0 ? "done" : ""}"></span>`).join("");
       $("#created").textContent = `Creado el ${new Date(o.created_at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}. Pago: ${o.payment_method === "transfer" ? "Transferencia" : "Efectivo"} · ${o.payment_status === "paid" ? "Pago acreditado" : "Pago pendiente"}.`;
       $("#items").innerHTML=(o.items||[]).map(i=>`<div class="item"><span><b>${Number(i.quantity)} × ${esc(i.product_name)}</b>${(i.order_item_addons||[]).length ? `<small style="display:block;color:#9faa9f;margin-top:4px">${i.order_item_addons.map(a=>esc(a.addon_name)).join(", ")}</small>`:""}</span><b>${money(i.subtotal)}</b></div>`).join("");
