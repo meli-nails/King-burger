@@ -159,6 +159,107 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  #loginPanel h1{font-size:26px}
 }
 
+
+/* ── KING BURGER DRIVER · UX móvil inspirada en Uber Driver ── */
+:root{--green:#b6f23b;--green-deep:#8dc928;--bg:#080b08;--surface:#111712;--surface-2:#192119;--stroke:#29352b;--muted:#9ca69c}
+html,body{width:100%;min-width:320px;max-width:100%;overflow-x:hidden}
+body{background:#080b08;color:#f5f7f4}
+button,a{-webkit-tap-highlight-color:transparent}
+.shell{width:100%;max-width:none;margin:0}
+.driver-top.shell{height:68px;padding:0 22px;background:#0b0f0b;border-bottom:1px solid #252e26;position:relative;z-index:5}
+.top-logo{width:47px;height:47px}
+.brand{gap:11px}
+.brand-copy{font-size:14px;letter-spacing:.2px}
+.brand-copy small{font-size:9px;letter-spacing:2.4px}
+.top-user{gap:12px}
+.top-user .muted{font-size:12px}
+.online-pill{border:1px solid #40513a;background:#182218;padding:8px 12px;font-size:11px}
+.btn{border-radius:999px;background:var(--green);color:#11170c;padding:12px 18px;font-weight:800}
+.btn.secondary{background:#1b241c;border:1px solid #344035;color:#f3f6f1}
+.driver-layout{width:100%;max-width:none;min-height:calc(100vh - 68px);grid-template-columns:225px minmax(0,1fr)}
+.driver-sidebar{background:#0d120e;border-right:1px solid #263027}
+.driver-nav a{border-radius:12px}
+.driver-nav a.active{background:#263322;color:#d8ff9a;box-shadow:inset 3px 0 var(--green)}
+.driver-main{width:100%;min-width:0}
+.driver-toolbar{height:50px;padding:0 30px;background:#0b0f0b;border-bottom:1px solid #222c23}
+.driver-content{width:100%;max-width:1100px;margin:0 auto;padding:28px 34px 30px}
+.driver-heading{align-items:center;margin-bottom:22px}
+.heading-icon{font-size:42px}
+.driver-heading h1{font-size:34px;letter-spacing:-1.2px}
+.driver-heading .eyebrow{font-size:10px;letter-spacing:1.7px}
+.driver-stats .stat{background:#111712;border:1px solid #283329;border-radius:14px;min-height:86px;padding:14px 17px}
+.driver-stats .stat b{font-size:26px}
+#driverNotice{border-radius:12px;background:#151e15;border:1px solid #34432f;color:#d7e4d1;padding:13px 16px}
+.driver-section{margin:28px 0}
+.section-title{margin-bottom:12px}
+.section-title h2{font-size:19px}
+.section-mark{font-size:19px;color:#78856f}
+.orders{grid-template-columns:repeat(2,minmax(0,1fr))}
+.order{background:#111712;border:1px solid #2b372d;border-radius:15px;padding:17px}
+.order .actions .btn{border-radius:999px}
+.map-panel{max-width:1032px;margin:0 auto 30px;background:#111712;border:1px solid #29352b;border-radius:16px}
+.map-panel .map{height:420px}
+.driver-footer{max-width:1100px;margin:auto}
+#loginPanel{width:min(440px,calc(100% - 32px));margin:8vh auto}
+@media(max-width:900px){
+ html,body{width:100%;overflow-x:hidden}
+ .driver-top.shell{height:64px;padding:0 15px;width:100%}
+ .driver-layout{display:block!important;width:100%;min-height:calc(100dvh - 64px)}
+ #appPanel:not(.hidden){display:block!important;width:100%!important;max-width:100%!important}
+ .driver-sidebar{position:fixed;z-index:100;left:0;right:0;bottom:0;top:auto;width:100%;height:70px;min-height:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid #29352b;background:rgba(12,17,12,.98);backdrop-filter:blur(18px)}
+ .sidebar-logo,.sidebar-sign{display:none!important}
+ .driver-nav{height:100%;width:100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;padding:0;margin:0}
+ .driver-nav a{width:100%;min-width:0;min-height:54px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;border:0;border-radius:11px;background:transparent;color:#aeb8ae;font-size:10px;line-height:1.1;white-space:normal;text-align:center}
+ .driver-nav a.active{background:#263322;color:#d9ff9d;box-shadow:none}
+ .driver-nav a span{display:block;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .driver-main{display:block!important;width:100%!important;max-width:100%!important;min-width:0}
+ .driver-toolbar{height:43px;padding:0 16px;width:100%;font-size:11px}
+ .driver-content{width:100%;max-width:720px;margin:0 auto;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
+ .driver-heading{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;margin-bottom:18px}
+ .heading-icon{font-size:32px;grid-row:1}
+ .driver-heading>div:nth-child(2){min-width:0}
+ .driver-heading h1{font-size:27px;letter-spacing:-.8px;margin:2px 0}
+ .driver-heading .eyebrow{font-size:9px;letter-spacing:1.4px}
+ .driver-heading .muted{font-size:11px;margin-top:3px}
+ .refresh-driver{grid-column:3;grid-row:1;min-width:0;margin:0;padding:10px 13px;font-size:11px;white-space:nowrap}
+ .driver-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+ .driver-stats .stat{min-width:0;min-height:78px;padding:11px 7px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center;border-radius:13px}
+ .stat-icon{font-size:19px;line-height:1.1}
+ .driver-stats .stat b{font-size:22px;line-height:1.1;margin:0}
+ .driver-stats .stat small{font-size:9px;line-height:1.2;text-align:center}
+ #driverNotice{margin:0 0 23px;padding:12px 14px;font-size:12px;line-height:1.5;border-radius:12px}
+ .driver-section{margin:24px 0}
+ .section-title h2{font-size:18px}
+ .section-title .eyebrow{font-size:9px}
+ .section-mark{font-size:16px}
+ .orders{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
+ .order{width:100%;min-width:0;padding:15px;border-radius:14px}
+ .order h3{font-size:16px}
+ .order .detail{font-size:12px;line-height:1.65}
+ .order .actions{display:flex;flex-wrap:wrap;gap:7px}
+ .order .actions .btn{min-height:42px;flex:1 1 auto;font-size:11px;padding:10px 13px}
+ .map-panel{width:calc(100% - 28px);max-width:720px;margin:0 auto 24px;padding:14px;border-radius:15px}
+ .map-panel .section-title{display:flex;align-items:flex-start;flex-direction:column}
+ .map-panel .map{width:100%;height:330px}
+ .driver-footer{width:calc(100% - 28px);padding:15px 0 95px;font-size:8px}
+}
+@media(max-width:420px){
+ .driver-top.shell{padding:0 11px}
+ .top-logo{width:41px;height:41px}
+ .brand{gap:8px}
+ .brand-copy{font-size:12px}
+ .top-user{gap:7px}
+ .top-user .muted{max-width:86px;font-size:10px}
+ .top-user #logoutButton{padding:9px 12px;font-size:11px}
+ .driver-content{padding-left:14px;padding-right:14px}
+ .driver-heading{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}
+ .heading-icon{font-size:27px}
+ .driver-heading h1{font-size:24px}
+ .refresh-driver{padding:9px 10px;font-size:10px}
+ .driver-stats .stat small{font-size:8px}
+ .driver-nav a{font-size:9px}
+}
+
 </style>
 </head>
 <body>
