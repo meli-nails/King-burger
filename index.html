@@ -648,6 +648,7 @@
       // Convierte el fondo blanco conectado a los bordes en transparencia.
       // Así se conservan las letras blancas internas del título y los detalles de la hamburguesa.
       function removeWhiteBackground(img, maxWidth = 1100) {
+        if (!img) return;
         const process = () => {
           if (!img.naturalWidth || !img.naturalHeight || img.dataset.backgroundProcessed === "true") return;
           try {
