@@ -493,6 +493,41 @@
     .order-cta-single-image{width:100%;height:auto}
   }
 
+
+  /* El banner es la sección completa: sin marco ni separación inferior */
+  .order-cta.order-cta-single{
+    display:block;
+    width:100%;
+    max-width:none;
+    min-height:0;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:none !important;
+    line-height:0;
+  }
+  .order-cta.order-cta-single::before{display:none !important;content:none !important}
+  .order-cta-single .order-cta-image-link{
+    display:block;
+    width:100%;
+    margin:0;
+    padding:0;
+    line-height:0;
+  }
+  .order-cta-single .order-cta-single-image{
+    display:block;
+    width:100%;
+    height:auto;
+    margin:0;
+    padding:0;
+    border:0;
+    vertical-align:top;
+    object-fit:contain;
+  }
+  #como-pedir{margin-top:0 !important}
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
