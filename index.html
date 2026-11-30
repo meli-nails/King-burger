@@ -615,7 +615,7 @@
 
   <div class="cart-drawer" id="cartDrawer" aria-hidden="true"><aside class="drawer"><div class="drawer-head"><h2>Tu pedido</h2><button class="close" id="closeCart" aria-label="Cerrar">×</button></div><div class="cart-lines" id="cartLines"><p class="loading">Todavía no agregaste productos.</p></div><div class="cart-total"><div class="total-row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div><div class="total-row"><span>Envío</span><span>$1.000 fijo</span></div><div class="total-row final"><span>Total con envío</span><strong id="cartTotal">$0</strong></div><button class="primary" id="checkoutButton">Continuar al checkout</button></div></aside></div>
 
-  <div class="modal" id="productModal"><div class="modal-card"><div class="modal-title"><div><span class="eyebrow">Personalizá tu pedido</span><h2 id="modalProductName">Producto</h2><p id="modalProductDescription" class="loading"></p></div><button class="close" data-close="productModal">×</button></div><div id="addonGroups"></div><div class="field"><label for="itemNotes">Notas para la cocina (opcional)</label><input id="itemNotes" maxlength="220" placeholder="Ej.: sin cebolla"></div><button class="primary" id="confirmAdd" style="width:100%">Agregar al pedido</button></div></div>
+  <div class="modal" id="productModal"><div class="modal-card"><div class="modal-title"><div><span class="eyebrow">Personalizá tu pedido</span><h2 id="modalProductName">Producto</h2><p id="modalProductDescription" class="loading"></p></div><button class="close" data-close="productModal">×</button></div><div id="addonGroups"></div><div class="field"><label for="itemNotes">Notas para la cocina (opcional)</label><input id="itemNotes" maxlength="220" placeholder="Ej.: sin cebolla"></div><button class="primary" id="confirmAdd" style="width:100%">Agregar al carrito</button></div></div>
 
   <div class="modal" id="checkoutModal"><div class="modal-card"><div class="modal-title"><div><span class="eyebrow">Último paso</span><h2>Datos de entrega</h2></div><button class="close" data-close="checkoutModal">×</button></div><div id="checkoutFormWrap"><div class="notice" id="checkoutNotice">Solo delivery. El envío cuesta $1.000 y el local revisará si puede llegar a tu dirección.</div><form id="checkoutForm">
     <div class="fields-2"><div class="field"><label for="customerName">Nombre y apellido *</label><input id="customerName" required maxlength="100" autocomplete="name"></div><div class="field"><label for="customerPhone">WhatsApp / Teléfono *</label><input id="customerPhone" required maxlength="30" autocomplete="tel" placeholder="381..." inputmode="tel"></div></div>
@@ -783,6 +783,21 @@
         $("#addonGroups").innerHTML = groups.length ? groups.map((group) => `<div class="addon-group"><h4>${safe(group.name)} ${group.is_required ? "· Obligatorio" : "· Opcional"}<small style="color:var(--muted);font-weight:500"> · Elegí ${group.min_select || 0} a ${group.max_select}</small></h4>${group.options.map((o) => `<label class="addon-option"><label><input type="checkbox" name="addon" value="${o.id}" data-addon-group="${group.id}"> ${safe(o.option_name)}</label><b>${Number(o.price) ? `+ ${money(o.price)}` : "Incluido"}</b></label>`).join("")}</div>`).join("") : '<p class="loading">Este producto no tiene adicionales disponibles.</p>';
         $("#productModal").classList.add("open");
       }
+      function showCartToast(message) {
+        let toast = $("#cartToast");
+        if (!toast) {
+          toast = document.createElement("div");
+          toast.id = "cartToast";
+          toast.setAttribute("role", "status");
+          toast.style.cssText = "position:fixed;z-index:100;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:13px 18px;background:#a6ff00;color:#101500;border:2px solid #101500;border-radius:6px;font-weight:900;text-align:center;box-shadow:0 8px 28px #0009;opacity:0;transition:opacity .2s;pointer-events:none";
+          document.body.appendChild(toast);
+        }
+        toast.textContent = "✓ " + message;
+        toast.style.opacity = "1";
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => { toast.style.opacity = "0"; }, 1800);
+      }
+
       function addSelectedProduct() {
         const product = state.selectedProduct;
         if (!product) return;
@@ -801,7 +816,7 @@
         const existing = state.cart.find((x) => x.key === key);
         if (existing) existing.quantity += 1;
         else state.cart.push({ key, productId: product.id, name: product.name, basePrice: Number(product.price), unitPrice: Number(product.price) + addonPrice, quantity: 1, addons: addonIds.map((id) => ({ option_id: id })), addonNames: selectedOptions.map((o) => o.option_name), notes });
-        saveCart(); $("#productModal").classList.remove("open"); $("#cartDrawer").classList.add("open");
+        saveCart(); $("#productModal").classList.remove("open"); showCartToast(`${product.name} agregado al carrito`);
       }
 
       function setDeliveryPoint(lat, lng, accuracy = null) {
