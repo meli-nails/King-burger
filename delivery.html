@@ -175,6 +175,46 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 
 /* El panel de trabajo debe permanecer oculto hasta autenticar al repartidor. */
 .driver-layout.hidden{display:none!important}
+
+/* Rediseño visual de Reparto inspirado en la identidad del seguimiento King Burger */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700;800&display=swap');
+:root{--bg:#030503;--panel:#090d09;--line:#a6ff0066;--text:#f7f8f3;--muted:#b4bdb0;--green:#a6ff00;--gold:#ffdf18}
+html,body{background-color:#030503;background-image:radial-gradient(ellipse at 7% 8%,#78ff001c,transparent 32%),radial-gradient(ellipse at 95% 44%,#80ff0012,transparent 34%),repeating-linear-gradient(132deg,transparent 0 70px,#a6ff0008 71px 73px,transparent 74px 145px);color:var(--text);font-family:'Oswald',Arial,sans-serif}
+.driver-top{height:76px;padding:0 max(20px,calc((100vw - 1120px)/2));background:#020302f5;border-bottom:1px solid #a6ff0040}
+.top-logo{width:58px;height:58px}.brand-copy{font-size:17px;font-weight:900}.brand-copy small{font-size:11px;letter-spacing:2.5px;color:var(--green)}
+.top-user .muted{font-size:12px}.top-user .btn{border-radius:999px}
+.login{width:min(680px,calc(100% - 38px));margin:clamp(42px,10vh,110px) auto 44px;padding:34px 38px;background:linear-gradient(145deg,#111711f5,#090d09f5);border:1px solid #ffffff20;border-radius:28px;box-shadow:0 22px 65px #0008}
+.login .eyebrow{font-size:13px;letter-spacing:2.4px}.login h1{font:clamp(34px,6vw,48px)/1 'Anton',sans-serif;letter-spacing:-.5px;margin:13px 0 14px}.login>p{font-size:17px;color:var(--muted)}
+.login form{gap:14px;margin-top:28px}.field{gap:9px;margin:3px 0}.field label{font-size:15px;font-weight:700;color:#e2e8df}.field input{min-height:62px;padding:14px 18px;background:#eaf0ff;color:#101510;border:1px solid #d9e0ee;border-radius:17px;font:18px Arial,sans-serif}.field input:focus{outline:3px solid #a6ff0055;border-color:var(--green)}
+.login .btn{min-height:64px;border-radius:17px;background:var(--green);color:#071000;font-size:19px;font-weight:900;box-shadow:0 5px 0 #568500;margin-top:3px}
+#loginNotice{font-family:Arial,sans-serif}
+#appPanel{background:transparent}
+#appPanel .driver-content{max-width:980px;padding-top:34px}
+.driver-heading{padding:12px 0 18px;border-bottom:1px solid #a6ff0033;gap:15px}
+.heading-icon{width:56px;height:56px;display:grid;place-items:center;border:1px solid #a6ff0055;border-radius:17px;background:#a6ff0014;font-size:30px}
+.driver-heading .eyebrow{font-size:12px;letter-spacing:2.3px}.driver-heading h1{font:clamp(32px,5vw,44px)/1 'Anton',sans-serif;letter-spacing:0}.driver-heading .muted{font-size:13px}
+.refresh-driver{width:54px;height:54px;border-radius:16px!important;font-size:25px!important;border:1px solid #a6ff0044!important;background:#142014!important;color:#fff!important}
+.driver-section{margin:27px 0}.section-title{margin-bottom:14px}.section-title .eyebrow{font-size:12px;letter-spacing:2px}.section-title h2{font:26px 'Anton',sans-serif;letter-spacing:.2px;margin:5px 0}.section-mark{font-size:19px;color:#c4d1be}
+.orders{grid-template-columns:1fr;gap:14px}.order{padding:19px;background:linear-gradient(140deg,#101510,#070a07);border:1px solid #a6ff0055;border-radius:20px;box-shadow:0 8px 25px #0005}.order-head{align-items:center}.order h3{font:22px 'Anton',sans-serif;letter-spacing:.2px}.order .muted{font-size:13px}.pill{padding:7px 11px;background:#a6ff001a;border:1px solid #a6ff0066;color:var(--green);font-size:11px}.order .detail{font-size:14px;line-height:1.7;color:#e1e8dd}.order .actions{gap:9px;margin-top:14px}.order .actions .btn{min-height:46px;padding:11px 17px;border-radius:13px;font-size:13px}.order .actions .btn:not(.secondary){background:var(--green);color:#071000}.order .actions .btn.secondary{background:#111a11;border:1px solid #a6ff0077;color:#e9f4e1}
+.notice{border-radius:13px;font-family:Arial,sans-serif}.map-panel{padding:17px;background:#090d09;border:1px solid #a6ff0066;border-radius:20px;box-shadow:0 8px 25px #0005}.map-panel .section-title h2{font:25px 'Anton',sans-serif}.map-panel .map{border:1px solid #a6ff0055;border-radius:15px}
+.empty-state{border:1px dashed #789b45;background:#a6ff0009;border-radius:16px;font-family:Arial,sans-serif}
+@media(max-width:760px){
+ .driver-top{height:68px;padding:0 14px}.top-logo{width:49px;height:49px}.brand-copy{font-size:14px}
+ .login{width:calc(100% - 28px);margin:54px auto 35px;padding:25px 20px;border-radius:23px}
+ .login .eyebrow{font-size:11px}.login h1{font-size:37px}.login>p{font-size:15px}
+ .field input{min-height:57px;font-size:16px}.login .btn{min-height:58px;font-size:17px}
+ #appPanel .driver-content{padding:24px 14px 35px}
+ .driver-heading{padding-bottom:15px}.heading-icon{width:47px;height:47px;font-size:26px}
+ .driver-heading h1{font-size:31px}.refresh-driver{width:46px;height:46px;min-height:46px}
+ .driver-section{margin:23px 0}.section-title h2{font-size:23px}
+ .order{padding:16px;border-radius:18px}.order h3{font-size:20px}
+ .order .actions .btn{min-height:45px}
+ .map-panel{width:calc(100% - 24px);margin:0 auto 30px;padding:12px;border-radius:18px}
+ .map-panel .map{height:300px}
+}
+@media(max-width:380px){.login{padding:22px 16px}.login h1{font-size:33px}.brand-copy{font-size:12px}}
+/* Regla de seguridad visual: nada del panel de trabajo se muestra sin autenticar. */
+#appPanel.hidden,.driver-layout.hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
 </head>
 <body>
