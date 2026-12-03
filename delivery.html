@@ -257,6 +257,16 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 .kb-loader-spark.s1{top:22%;left:19%}.kb-loader-spark.s2{top:29%;right:17%;animation-delay:.8s}.kb-loader-spark.s3{bottom:19%;left:27%;animation-delay:1.4s}.kb-loader-spark.s4{bottom:23%;right:24%;animation-delay:2s}
 @keyframes kb-orbit{to{transform:rotate(360deg)}}@keyframes kb-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.035)}}@keyframes kb-pulse{0%,100%{opacity:.45;transform:rotate(45deg) scale(.94)}50%{opacity:1;transform:rotate(45deg) scale(1.04)}}@keyframes kb-spark{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.5)}} 
 @media(prefers-reduced-motion:reduce){#kb-entry-loader:before,#kb-entry-loader:after,.kb-loader-emblem,.kb-loader-emblem:before,.kb-loader-emblem:after,.kb-loader-spark{animation:none!important}#kb-entry-loader{transition:opacity .2s}}
+@media (max-width: 760px) {
+
+.map-panel {
+  width: calc(100% - 4px);
+  margin: 0 auto 30px;
+  padding: 12px;
+  border-radius: 18px;
+}
+
+}
 </style>
 </head>
 <body>
