@@ -279,8 +279,8 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     if(phone&&digits.length>=8){call.href="tel:"+phone;call.classList.remove("hidden");wa.href="https://wa.me/"+digits;wa.classList.remove("hidden");}
     else{call.classList.add("hidden");wa.classList.add("hidden");}
   }
-  async function load(token, silent = false) {
-    currentToken = token;
+  async function load(token, silent = false, verifiedOrderId = "", verifiedSession = "") {
+    currentToken = token || ""; if(verifiedOrderId){currentPhoneOrderId=verifiedOrderId;currentPhoneSession=verifiedSession||currentPhoneSession;}
     if (!silent) { $("#error").classList.remove("show"); $("#result").classList.remove("show"); }
     const button = $("#trackButton"); if (!silent) { button.disabled = true; button.textContent = "Consultando…"; }
     try {
