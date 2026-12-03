@@ -416,6 +416,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .orders-heading .heading-copy{max-width:54%}
 @media(max-width:650px){.orders-heading .heading-copy{max-width:75%}}
 
+
+/* Los PNG ya incluyen su propio marco: no agregar otro contenedor visual */
+.hero-view-all{
+  min-width:0;min-height:0;padding:0;
+  border:0;border-radius:0;background:transparent;
+  box-shadow:none;overflow:visible;
+}
+.hero-view-all img{width:128px;max-width:none;height:auto;max-height:none;object-fit:contain}
+.dashboard-recent .text-link{
+  min-width:0;min-height:0;padding:0;
+  border:0;border-radius:0;background:transparent;
+  box-shadow:none;overflow:visible;
+}
+.dashboard-recent .text-link img{width:116px;max-width:none;height:auto;max-height:none;object-fit:contain}
+@media(max-width:650px){
+ .hero-view-all{min-width:0;min-height:0;padding:0}
+ .hero-view-all img{width:94px;max-height:none}
+ .dashboard-recent .text-link{min-width:0;min-height:0;padding:0}
+ .dashboard-recent .text-link img{width:88px;max-height:none}
+}
+
 </style>
 </head>
 <body>
