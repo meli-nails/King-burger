@@ -222,6 +222,41 @@ html,body{background-color:#030503;background-image:radial-gradient(ellipse at 7
 .driver-heading-art .delivery-art-image{width:26%;max-height:104px;object-position:center}
 @media(max-width:760px){.driver-heading-art{gap:5px;max-width:350px}.driver-heading-art img{max-height:98px}.driver-heading-art .tracking-title-image{width:73%}.driver-heading-art .delivery-art-image{width:27%;max-height:78px}}
 .driver-heading{gap:0!important}.driver-heading-art{margin-left:0!important}
+
+/* KING BURGER | Panta
+<script>document.documentElement.classList.add("kb-loading");</script>
+<div id="kb-entry-loader" role="status" aria-live="polite" aria-label="Cargando King Burger">
+  <div class="kb-loader-grid"></div><i class="kb-loader-spark s1"></i><i class="kb-loader-spark s2"></i><i class="kb-loader-spark s3"></i><i class="kb-loader-spark s4"></i>
+  <div class="kb-loader-content">
+    <div class="kb-loader-emblem"><svg class="kb-burger-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M9 26C9 15.5 19.3 8 32 8s23 7.5 23 18H9Z" fill="#A7F432" stroke="#D4FF8A" stroke-width="2"/><path d="M12 31h40l-3 5H15l-3-5Z" fill="#F6C44A"/><path d="M13 39h38c-1.5 8-9 14-19 14S14.5 47 13 39Z" fill="#C9782C" stroke="#F0A64B" stroke-width="2"/><path d="M17 36h30" stroke="#F7F5D8" stroke-width="3" stroke-linecap="round"/><path d="m22 17 1 1m9-4v2m9 2 1-1" stroke="#fff4c7" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <div class="kb-loader-title">KING <span>BURGER</span></div>
+    <div class="kb-loader-subtitle">Siempre más rico</div>
+    <div class="kb-loader-track"><div class="kb-loader-progress" id="kb-loader-progress"></div></div>
+    <div class="kb-loader-status" id="kb-loader-status">Preparando tu experiencia</div>
+  </div>
+</div>
+lla cinematográfica de entrada */
+html.kb-loading,body.kb-loading{overflow:hidden!important}
+#kb-entry-loader{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1b3214 0%,#0b100b 42%,#050705 100%);opacity:1;visibility:visible;transition:opacity .75s cubic-bezier(.2,.75,.2,1),visibility .75s}
+#kb-entry-loader.kb-exit{opacity:0;visibility:hidden;pointer-events:none}
+#kb-entry-loader:before,#kb-entry-loader:after{content:"";position:absolute;width:min(78vw,720px);aspect-ratio:1;border:1px solid #a7f43218;border-radius:50%;animation:kb-orbit 12s linear infinite}
+#kb-entry-loader:after{width:min(58vw,520px);border-color:#a7f43226;animation-duration:8s;animation-direction:reverse}
+.kb-loader-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(#a7f43212 1px,transparent 1px),linear-gradient(90deg,#a7f43212 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000,transparent 72%)}
+.kb-loader-content{position:relative;z-index:2;width:min(88vw,440px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kb-loader-emblem{width:112px;height:112px;display:grid;place-items:center;position:relative;margin-bottom:27px;filter:drop-shadow(0 0 24px #a7f43255);animation:kb-float 2.4s ease-in-out infinite}
+.kb-loader-emblem:before,.kb-loader-emblem:after{content:"";position:absolute;inset:0;border:1px solid #a7f43280;border-radius:31px;transform:rotate(45deg);animation:kb-pulse 2s ease-in-out infinite}
+.kb-loader-emblem:after{inset:10px;border-color:#a7f43240;animation-delay:.5s}
+.kb-burger-icon{width:63px;height:63px;position:relative;z-index:1}
+.kb-loader-title{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(43px,9vw,66px);line-height:.9;letter-spacing:1px;color:#f7f9f3;text-shadow:0 4px 25px #a7f43235}
+.kb-loader-title span{color:#a7f432}
+.kb-loader-subtitle{margin-top:13px;color:#aeb9a8;font:800 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:4px;text-transform:uppercase}
+.kb-loader-track{width:min(72vw,270px);height:4px;margin-top:35px;border-radius:99px;background:#ffffff18;overflow:hidden;box-shadow:0 0 18px #a7f43216}
+.kb-loader-progress{height:100%;width:4%;border-radius:99px;background:linear-gradient(90deg,#6dbb12,#c8ff66);box-shadow:0 0 14px #a7f432;transition:width .3s ease}
+.kb-loader-status{margin-top:13px;min-height:14px;color:#7f9078;font:700 9px/1.4 Inter,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.kb-loader-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#b8ff57;box-shadow:0 0 14px 3px #a7f432;animation:kb-spark 3s ease-in-out infinite}
+.kb-loader-spark.s1{top:22%;left:19%}.kb-loader-spark.s2{top:29%;right:17%;animation-delay:.8s}.kb-loader-spark.s3{bottom:19%;left:27%;animation-delay:1.4s}.kb-loader-spark.s4{bottom:23%;right:24%;animation-delay:2s}
+@keyframes kb-orbit{to{transform:rotate(360deg)}}@keyframes kb-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.035)}}@keyframes kb-pulse{0%,100%{opacity:.45;transform:rotate(45deg) scale(.94)}50%{opacity:1;transform:rotate(45deg) scale(1.04)}}@keyframes kb-spark{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.5)}} 
+@media(prefers-reduced-motion:reduce){#kb-entry-loader:before,#kb-entry-loader:after,.kb-loader-emblem,.kb-loader-emblem:before,.kb-loader-emblem:after,.kb-loader-spark{animation:none!important}#kb-entry-loader{transition:opacity .2s}}
 </style>
 </head>
 <body>
@@ -383,6 +418,14 @@ async function startRun(id){try{await api("start_run",{run_id:id});notice("Recor
 $("#loginForm").addEventListener("submit",login);$("#logoutButton").addEventListener("click",logout);$("#refreshButton").addEventListener("click",loadOrders);$("#assignedOrders").addEventListener("click",handleClick);
 $("#driverIdentity").textContent="";state.session=getSession();if(state.session){start().catch(e=>{sessionStorage.removeItem("kb_driver_session");state.session=null;$("#loginNotice").textContent=e.message;$("#loginNotice").classList.remove("hidden");});}
 setInterval(()=>{if(state.session)loadOrders();},30000);
+})();
+</script>
+<script>
+(()=>{const root=document.getElementById("kb-entry-loader");if(!root)return;const bar=document.getElementById("kb-loader-progress"),label=document.getElementById("kb-loader-status"),started=performance.now();let closed=false;
+const finish=()=>{if(closed)return;closed=true;bar.style.width="100%";label.textContent="Todo listo";setTimeout(()=>{root.classList.add("kb-exit");document.documentElement.classList.remove("kb-loading");document.body.classList.remove("kb-loading");setTimeout(()=>root.remove(),850)},260)};
+const waitForImages=async()=>{const images=[...document.images].filter(img=>img.loading!=="lazy"&&img.getAttribute("data-no-loader")!=="true");const total=images.length;let done=0;const update=()=>{const percent=total?Math.round(done/total*88):88;bar.style.width=Math.max(8,percent)+"%";label.textContent=total?"Cargando imágenes · "+done+" / "+total:"Preparando tu experiencia"};update();const tasks=images.map(img=>{if(img.complete){done++;update();return Promise.resolve()}return new Promise(resolve=>{const end=()=>{done++;update();resolve()};img.addEventListener("load",end,{once:true});img.addEventListener("error",end,{once:true})}).then(async()=>{if(img.naturalWidth&&img.decode)try{await img.decode()}catch(e){}})});await Promise.all(tasks);if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]);};
+const begin=async()=>{await Promise.race([waitForImages(),new Promise(r=>setTimeout(r,6200))]);const remain=1250-(performance.now()-started);if(remain>0)await new Promise(r=>setTimeout(r,remain));finish()};
+if(document.readyState==="complete")begin();else window.addEventListener("load",begin,{once:true});setTimeout(finish,7600);
 })();
 </script>
 </body></html>
