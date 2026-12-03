@@ -632,6 +632,26 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
 .kb-loader-spark.s1{top:22%;left:19%}.kb-loader-spark.s2{top:29%;right:17%;animation-delay:.8s}.kb-loader-spark.s3{bottom:19%;left:27%;animation-delay:1.4s}.kb-loader-spark.s4{bottom:23%;right:24%;animation-delay:2s}
 @keyframes kb-orbit{to{transform:rotate(360deg)}}@keyframes kb-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.035)}}@keyframes kb-pulse{0%,100%{opacity:.45;transform:rotate(45deg) scale(.94)}50%{opacity:1;transform:rotate(45deg) scale(1.04)}}@keyframes kb-spark{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.5)}} 
 @media(prefers-reduced-motion:reduce){#kb-entry-loader:before,#kb-entry-loader:after,.kb-loader-emblem,.kb-loader-emblem:before,.kb-loader-emblem:after,.kb-loader-spark{animation:none!important}#kb-entry-loader{transition:opacity .2s}}
+
+  /* KING BURGER — aparición progresiva al desplazarse */
+  @media (prefers-reduced-motion: no-preference) {
+    .kb-scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--kb-reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .kb-scroll-reveal.kb-is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kb-scroll-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -1058,5 +1078,48 @@ const begin=async()=>{await Promise.race([waitForImages(),new Promise(r=>setTime
 if(document.readyState==="complete")begin();else window.addEventListener("load",begin,{once:true});setTimeout(finish,7600);
 })();
 </script>
+
+<script>
+(() => {
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const selectors = ".hero-copy > *, .hero-art, .section-head, .product, .step, .trust-image-section, .order-cta-single";
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  const observed = new WeakSet();
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("kb-is-visible");
+      currentObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+  const reveal = (element, index = 0) => {
+    if (observed.has(element)) return;
+    observed.add(element);
+    element.classList.add("kb-scroll-reveal");
+    element.style.setProperty("--kb-reveal-delay", Math.min(index % 4, 3) * 85 + "ms");
+    observer.observe(element);
+  };
+
+  const scan = (root) => {
+    if (root.nodeType !== 1 && root !== document) return;
+    if (root.matches && root.matches(selectors)) reveal(root, root.parentElement ? [...root.parentElement.children].indexOf(root) : 0);
+    if (root.querySelectorAll) root.querySelectorAll(selectors).forEach((element) => {
+      reveal(element, element.parentElement ? [...element.parentElement.children].indexOf(element) : 0);
+    });
+  };
+
+  scan(document);
+  const main = document.querySelector("main");
+  if (main) {
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => scan(node)));
+    });
+    mutations.observe(main, { childList: true, subtree: true });
+  }
+})();
+</script>
+
 </body>
 </html>
