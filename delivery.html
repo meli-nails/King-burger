@@ -267,12 +267,12 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 }
 
 }
-</style>
 
 /* KING BURGER — aparición progresiva al desplazarse */
 .kb-scroll-reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--kb-reveal-delay,0ms);will-change:opacity,transform}
 .kb-scroll-reveal.kb-scroll-visible{opacity:1;transform:translate3d(0,0,0)}
 @media(prefers-reduced-motion:reduce){.kb-scroll-reveal{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}}
+</style>
 </head>
 <body>
 <header class="shell top driver-top"><a class="brand" href="index.html"><img src="assets/logo-king-burger.png" alt="King Burger" class="top-logo"><span class="brand-copy">KING BURGER <small>REPARTO</small></span></a><div class="top-user"><span id="driverIdentity" class="muted"></span><button class="btn secondary hidden" id="logoutButton">Salir</button></div></header>
