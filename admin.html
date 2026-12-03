@@ -620,6 +620,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .orders-heading:before{width:40%!important;right:-5px!important;top:16px!important}
 }
 
+
+/* Igualar Cerrar sesión al tamaño real del botón En línea */
+@media(max-width:650px){
+  .logout-button{
+    width:auto!important;min-width:0!important;max-width:none!important;
+    min-height:0!important;height:auto!important;
+    padding:0!important;margin:0!important;
+    border:0!important;background:transparent!important;
+    box-shadow:none!important;border-radius:0!important;
+    display:inline-flex!important;align-items:center!important;
+  }
+  .logout-button img{display:block!important;width:82px!important;height:auto!important;max-width:82px!important}
+  .orders-heading:before{
+    width:62%!important;height:88%!important;
+    right:-5px!important;top:8px!important;
+    background-position:right center!important;
+    background-size:contain!important;
+  }
+}
+@media(max-width:380px){
+  .logout-button img{width:82px!important;max-width:82px!important}
+  .orders-heading:before{width:59%!important;right:-5px!important;top:11px!important}
+}
+
 </style>
 </head>
 <body>
