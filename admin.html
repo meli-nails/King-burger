@@ -705,6 +705,13 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
   .sidebar .nav-icon{width:32px!important;height:32px!important;flex-basis:32px!important;border-radius:10px!important}
   .sidebar .nav-icon svg{width:21px!important;height:21px!important;stroke-width:2.3!important}
 }
+
+/* Tarjetas de resumen con imágenes propias y datos superpuestos */
+.order-stats .stat-image-card{min-height:0;height:155px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;position:relative;display:grid;place-items:center}
+.order-stats .stat-image-card:after{display:none}
+.order-stats .stat-card-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;z-index:0}
+.order-stats .stat-image-card>b{position:absolute;z-index:1;left:50%;top:58%;transform:translate(-50%,-50%);margin:0;color:#fff;font-size:clamp(25px,3vw,43px);line-height:1;font-weight:900;letter-spacing:-1px;text-shadow:0 2px 7px #000b;white-space:nowrap}
+@media(max-width:570px){.order-stats .stat-image-card{height:112px}.order-stats .stat-image-card>b{top:58%;font-size:clamp(22px,6vw,32px)}}
 </style>
 </head>
 <body>
@@ -724,10 +731,10 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
       </div>
 
       <div class="stats order-stats dashboard-stats">
-        <div class="stat"><div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><small>Pedidos de hoy</small></div><b id="orderStatToday">—</b><span class="stat-note"><i class="trend-up">↗</i> Actividad diaria</span><span class="stat-wave green-wave"></span></div>
-        <div class="stat"><div class="stat-top"><span class="stat-icon check-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><small>Pendientes</small></div><b id="orderStatPending">—</b><span class="stat-note"><i class="trend-gold">●</i> Esperan atención</span><span class="stat-wave gold-wave"></span></div>
-        <div class="stat"><div class="stat-top"><span class="stat-icon clock-icon">◷</span><small>En curso</small></div><b id="orderStatActive">—</b><span class="stat-note"><i class="trend-blue">●</i> Preparación y reparto</span><span class="stat-wave blue-wave"></span></div>
-        <div class="stat"><div class="stat-top"><span class="stat-icon money-icon">$</span><small>Ventas de hoy</small></div><b id="orderStatSales">—</b><span class="stat-note"><i class="trend-up">↗</i> Sin pedidos cancelados</span><span class="stat-wave green-wave"></span></div>
+        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/pedidosdehoy.png" alt="Pedidos de hoy"><b id="orderStatToday">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/pendiente.png" alt="Pendientes"><b id="orderStatPending">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/encurso.png" alt="En curso"><b id="orderStatActive">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/ventasdehoy.png" alt="Ventas de hoy"><b id="orderStatSales">—</b></div>
       </div>
 
       <div class="panel orders-panel dashboard-recent">
