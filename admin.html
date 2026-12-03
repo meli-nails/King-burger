@@ -231,7 +231,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     border-radius:9px;white-space:normal;text-align:center;
     font-size:10px;line-height:1.1;overflow:hidden;
   }
-  .sidebar .nav-icon{display:block;width:auto;flex:0 0 auto;font-size:18px;line-height:1}
+  .sidebar .nav-icon{display:block;width:20px;height:20px;flex:0 0 auto;font-size:0;line-height:1}.sidebar .nav-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .sidebar .nav-label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:1.15}
   .content{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
@@ -260,7 +260,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .dashboard-stats .stat-icon{width:48px;height:48px;border-radius:50%;font-size:25px;background:#a8f52a18;box-shadow:0 0 20px #a8f52a18}
 .dashboard-stats .stat-icon svg,.mini-product-placeholder svg,.product-placeholder-icon svg{width:62%;height:62%;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mini-product-placeholder,.product-placeholder-icon{display:grid;place-items:center}
-.dashboard-stats .check-icon{background:#a8f52a;color:#10160b;font-size:28px}
+.dashboard-stats .check-icon{background:#a8f52a;color:#10160b;font-size:0}
 .dashboard-stats .clock-icon{font-size:30px}
 .dashboard-stats .stat-top small{font-size:15px;font-weight:600;color:#d9dfd6}
 .dashboard-stats .stat b{position:relative;z-index:1;font-size:45px;margin:0 0 0 65px;color:#f7f9f5;letter-spacing:-1.5px}
@@ -308,7 +308,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .sidebar-footer{background:linear-gradient(180deg,transparent,#080b08d9 30%)}
 .sidebar-footer strong{font-family:Georgia,serif;font-size:23px;font-style:italic}
 .sidebar-footer>span{font-size:17px;color:#fff;font-family:Georgia,serif}
-.sidebar-footer .crown-mark{font-size:45px;color:#ffdf22}
+.sidebar-footer .crown-mark{width:45px;height:45px;color:#ffdf22}.sidebar-footer .crown-mark svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .topbar{background:#070907}
 .topbar-left:after{content:"";display:block;width:1px;height:35px;background:#a8f52a35;margin-left:15px}
 .topbar-right .avatar-mark{width:43px;height:43px;border-color:var(--green);color:white;font-size:17px}
@@ -501,7 +501,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <section id="loginView" class="login-wrap"><div class="login-card"><div class="eyebrow">Acceso restringido</div><h1>ADMINISTRACIÓN.</h1><p class="muted" style="font-size:13px;line-height:1.6">Ingresá con la cuenta que tenga permisos activos en King Burger.</p><div class="error" id="loginError"></div><form id="loginForm"><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" id="loginButton" style="width:100%">Ingresar al panel</button></form><div class="notice"><b>¿Primera vez que entrás?</b> Ingresá con el correo y la contraseña que te proporcionaron para administrar King Burger. Una vez dentro, vas a encontrar los pedidos y las acciones necesarias para atenderlos paso a paso.</div></div></section>
 
 <section id="adminView" class="layout hidden">
-  <aside class="sidebar"><div class="sidebar-brand"><img src="assets/logo-king-burger.png" alt="King Burger"></div><div class="sidebar-caption">King Burger <span>Panel Admin</span></div><div class="nav-caption">Principal</div><button class="nav-btn active" data-page="orders"><span class="nav-icon">▣</span><span class="nav-label">Pedidos</span></button><div class="nav-caption">Gestión del negocio</div><button class="nav-btn" data-page="products"><span class="nav-icon">▤</span><span class="nav-label">Menú</span></button><button class="nav-btn" data-page="drivers"><span class="nav-icon">♟</span><span class="nav-label">Repartidores</span></button><button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Configuración</span></button><div class="sidebar-footer"><div class="crown-mark">♛</div><strong>King Burger</strong><span>Siempre más rico</span><small id="adminIdentity"></small></div></aside>
+  <aside class="sidebar"><div class="sidebar-brand"><img src="assets/logo-king-burger.png" alt="King Burger"></div><div class="sidebar-caption">King Burger <span>Panel Admin</span></div><div class="nav-caption">Principal</div><button class="nav-btn active" data-page="orders"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><span class="nav-label">Pedidos</span></button><div class="nav-caption">Gestión del negocio</div><button class="nav-btn" data-page="products"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8"/></svg></span><span class="nav-label">Menú</span></button><button class="nav-btn" data-page="drivers"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2H6Z"/></svg></span><span class="nav-label">Repartidores</span></button><button class="nav-btn" data-page="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.4-.6a8 8 0 0 1-1.7 1l-.2 1.5h-3l-.2-1.5a8 8 0 0 1-1.7-1l-1.4.6-1.5-2.6 1.1-.9a7 7 0 0 1 0-2l-1.1-.9 1.5-2.6 1.4.6a8 8 0 0 1 1.7-1L12.8 7h3l.2 1.5a8 8 0 0 1 1.7 1l1.4-.6 1.5 2.6-1.1.9a7 7 0 0 1-.1 2Z"/></svg></span><span class="nav-label">Configuración</span></button><div class="sidebar-footer"><div class="crown-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 5 4 4-7 4 7 5-4-2 11H5L3 8Z"/><path d="M6 22h12"/></svg></div><strong>King Burger</strong><span>Siempre más rico</span><small id="adminIdentity"></small></div></aside>
   <div class="content">
     <section class="page hidden" id="page-dashboard"><div class="page-head"><div><div class="eyebrow">Hoy en King Burger</div><h1>Resumen de ventas</h1></div><button class="btn" id="refreshDashboard">Actualizar ↻</button></div><p class="admin-intro">Una vista rápida de cómo está trabajando el local hoy. Para atender compras nuevas, entrá en Pedidos.</p><div class="stats"><div class="stat"><small>Pedidos de hoy</small><b id="statToday">—</b></div><div class="stat"><small>Pendientes</small><b id="statPending">—</b></div><div class="stat"><small>En curso</small><b id="statActive">—</b></div><div class="stat"><small>Ventas del día</small><b id="statSales">—</b></div></div><div class="panel"><h2>Últimos pedidos</h2><div id="latestOrders" class="list"><span class="loading">Cargando…</span></div></div></section>
 
@@ -513,7 +513,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
       <div class="stats order-stats dashboard-stats">
         <div class="stat"><div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><small>Pedidos de hoy</small></div><b id="orderStatToday">—</b><span class="stat-note"><i class="trend-up">↗</i> Actividad diaria</span><span class="stat-wave green-wave"></span></div>
-        <div class="stat"><div class="stat-top"><span class="stat-icon check-icon">✓</span><small>Pendientes</small></div><b id="orderStatPending">—</b><span class="stat-note"><i class="trend-gold">●</i> Esperan atención</span><span class="stat-wave gold-wave"></span></div>
+        <div class="stat"><div class="stat-top"><span class="stat-icon check-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><small>Pendientes</small></div><b id="orderStatPending">—</b><span class="stat-note"><i class="trend-gold">●</i> Esperan atención</span><span class="stat-wave gold-wave"></span></div>
         <div class="stat"><div class="stat-top"><span class="stat-icon clock-icon">◷</span><small>En curso</small></div><b id="orderStatActive">—</b><span class="stat-note"><i class="trend-blue">●</i> Preparación y reparto</span><span class="stat-wave blue-wave"></span></div>
         <div class="stat"><div class="stat-top"><span class="stat-icon money-icon">$</span><small>Ventas de hoy</small></div><b id="orderStatSales">—</b><span class="stat-note"><i class="trend-up">↗</i> Sin pedidos cancelados</span><span class="stat-wave green-wave"></span></div>
       </div>
