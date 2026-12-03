@@ -667,6 +667,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .brand-banner>img{display:block;width:100%!important;max-width:none;height:auto!important;margin-left:0;transform:translateY(-2px)}
 }
 
+/* En móvil se oculta el círculo con la inicial del administrador */
+@media(max-width:650px){#adminAvatar{display:none!important}}
+
 /* Cerrar sesión solo existe visualmente cuando hay una sesión administrativa válida */
 body:not(.admin-authenticated) #logout,
 body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibility:hidden!important;pointer-events:none!important}
