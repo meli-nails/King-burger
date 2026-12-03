@@ -405,6 +405,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .dashboard-order-open img{width:18px;height:18px}
 }
 
+
+.hero-view-all{display:inline-flex;align-items:center;justify-content:center;min-width:145px;min-height:47px;padding:8px 18px;border:0;border-radius:16px;background:linear-gradient(135deg,#b5ff22,#8ed800);box-shadow:0 5px 18px #a6f20a2a}
+.hero-view-all img{display:block;width:100px;max-height:29px;object-fit:contain}
+.heading-actions #refreshOrders{width:45px;height:45px;padding:0;font-size:22px}
+@media(max-width:650px){.hero-view-all{min-width:108px;min-height:37px;padding:6px 11px;border-radius:12px}.hero-view-all img{width:74px;max-height:22px}.heading-actions #refreshOrders{width:37px;height:37px}}
+
 </style>
 </head>
 <body>
@@ -420,7 +426,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <section class="page" id="page-orders">
       <div class="page-head orders-heading">
         <div class="heading-copy"><div class="eyebrow attention-image"><img src="assets/atenciondiaria.png" alt="Atención diaria"></div><h1>Pedidos</h1><p>Gestioná tus compras y coordiná<br class="hero-break"> cada entrega desde un solo lugar.</p></div>
-        <div class="form-actions heading-actions"><select id="orderFilter" aria-label="Filtrar pedidos"><option value="">Ver todos</option><option value="pending">Nuevos por confirmar</option><option value="confirmed">Confirmados</option><option value="preparing">En preparación</option><option value="ready">Listos para entregar</option><option value="on_the_way">En camino</option><option value="delivered">Entregados</option><option value="cancelled">Cancelados</option></select><button class="btn" id="refreshOrders">Actualizar ↻</button></div>
+        <div class="form-actions heading-actions"><select id="orderFilter" aria-label="Filtrar pedidos"><option value="">Ver todos</option><option value="pending">Nuevos por confirmar</option><option value="confirmed">Confirmados</option><option value="preparing">En preparación</option><option value="ready">Listos para entregar</option><option value="on_the_way">En camino</option><option value="delivered">Entregados</option><option value="cancelled">Cancelados</option></select><button class="hero-view-all" type="button" data-show-orders aria-label="Ver todos los pedidos"><img src="assets/vertodososcuro.png" alt="Ver todos"></button><button class="btn" id="refreshOrders" aria-label="Actualizar pedidos">↻</button></div>
       </div>
 
       <div class="stats order-stats dashboard-stats">
