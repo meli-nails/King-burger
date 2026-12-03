@@ -275,8 +275,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .blue-wave{background:linear-gradient(0deg,#0877c7a8,#45b8ff08)}
 .dashboard-recent{padding:23px 27px 15px;border-radius:22px}
 .recent-title{display:flex;align-items:center;gap:16px}
-.recent-title h2{font-size:23px}
-.recent-icon{font-size:29px;color:var(--green)}
+.recent-title-image{display:block;width:min(100%,250px);height:auto;max-height:58px;object-fit:contain;object-position:left center}
 .dashboard-recent .panel-heading{margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid #ffffff19}
 .dashboard-recent .text-link{padding:10px 15px;border:1px solid #a8f52a55;border-radius:999px;background:#182315;color:#eff8e8;font-size:12px}
 .dashboard-recent .text-link span{font-size:18px;margin-left:5px}
@@ -347,7 +346,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .dashboard-stats .stat-note{font-size:8px;margin:2px 0 0 39px}
  .stat-wave{height:24px}
  .dashboard-recent{padding:15px 13px 9px;border-radius:16px}
- .recent-title{gap:9px}.recent-title h2{font-size:16px}.recent-icon{font-size:22px}
+ .recent-title{gap:9px}.recent-title-image{width:min(100%,205px);max-height:45px}
  .dashboard-recent .text-link{font-size:9px;padding:8px 9px}
  .dashboard-order-row{grid-template-columns:43px minmax(0,1fr) 34px;gap:9px;padding:12px 0}
  .dashboard-order-number{width:41px;height:43px;border-radius:13px;font-size:13px}
@@ -519,7 +518,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       </div>
 
       <div class="panel orders-panel dashboard-recent">
-        <div class="panel-heading"><div class="recent-title"><span class="recent-icon">▤</span><h2>Pedidos recientes</h2></div><button class="text-link" type="button" data-show-orders aria-label="Ver todos los pedidos"><img src="assets/vertodosclaros.png" alt="Ver todos"></button></div>
+        <div class="panel-heading"><div class="recent-title"><img class="recent-title-image" src="assets/pedidosrecientes.png" alt="Pedidos recientes"></div><button class="text-link" type="button" data-show-orders aria-label="Ver todos los pedidos"><img src="assets/vertodosclaros.png" alt="Ver todos"></button></div>
         <div id="dashboardRecentOrders" class="dashboard-recent-list"><span class="loading">Cargando pedidos…</span></div>
       </div>
 
