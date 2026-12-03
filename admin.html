@@ -709,9 +709,22 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
 /* Tarjetas de resumen: PNG de texto e icono en tamaño controlado */
 .order-stats .stat-image-card{min-height:118px;height:118px;padding:17px 18px;border:1px solid #303a31;border-radius:18px;background:linear-gradient(145deg,#151a15,#0e120f 82%);box-shadow:0 10px 25px #0002;overflow:hidden;position:relative;display:grid;place-items:center}
 .order-stats .stat-image-card:after{display:block}
-.order-stats .stat-card-image{position:absolute!important;top:19px!important;left:24%!important;right:auto!important;transform:translateX(-50%)!important;width:82%!important;height:34%!important;display:block!important;object-fit:contain!important;padding:0!important;z-index:1}
+.order-stats .stat-card-image{position:absolute!important;right:auto!important;transform:translateX(-50%)!important;display:block!important;object-fit:contain!important;padding:0!important;z-index:1}
+/* Posición independiente de cada imagen en escritorio */
+.order-stats .stat-card-image--today{top:19px!important;left:24%!important;width:82%!important;height:34%!important}
+.order-stats .stat-card-image--pending{top:19px!important;left:24%!important;width:82%!important;height:34%!important}
+.order-stats .stat-card-image--active{top:19px!important;left:24%!important;width:82%!important;height:34%!important}
+.order-stats .stat-card-image--sales{top:19px!important;left:24%!important;width:82%!important;height:34%!important}
 .order-stats .stat-image-card>b{position:absolute;z-index:2;left:50%;top:76%;transform:translate(-50%,-50%);margin:0;color:#fff;font-size:clamp(25px,3vw,43px);line-height:1;font-weight:900;letter-spacing:-1px;text-shadow:0 2px 7px #000b;white-space:nowrap}
-@media(max-width:570px){.order-stats .stat-image-card{min-height:103px;height:103px;padding:12px;border-radius:14px}.order-stats .stat-card-image{top:19px!important;left:24%!important;right:auto!important;transform:translateX(-50%)!important;width:76%!important;height:27%!important}.order-stats .stat-image-card>b{top:77%;font-size:clamp(22px,6vw,32px)}}
+/* Ajustes independientes para móvil */
+@media(max-width:570px){
+.order-stats .stat-image-card{min-height:103px;height:103px;padding:12px;border-radius:14px}
+.order-stats .stat-card-image--today{top:19px!important;left:24%!important;width:76%!important;height:27%!important}
+.order-stats .stat-card-image--pending{top:19px!important;left:24%!important;width:76%!important;height:27%!important}
+.order-stats .stat-card-image--active{top:19px!important;left:24%!important;width:76%!important;height:27%!important}
+.order-stats .stat-card-image--sales{top:19px!important;left:24%!important;width:76%!important;height:27%!important}
+.order-stats .stat-image-card>b{top:77%;font-size:clamp(22px,6vw,32px)}
+}
 
 /* KING BURGER | Panta
 <script>document.documentElement.classList.add("kb-loading");</script>
@@ -766,10 +779,10 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
       </div>
 
       <div class="stats order-stats dashboard-stats">
-        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/pedidosdehoy.png" alt="Pedidos de hoy"><b id="orderStatToday">—</b></div>
-        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/Pendiente.png" alt="Pendientes"><b id="orderStatPending">—</b></div>
-        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/encurso.png" alt="En curso"><b id="orderStatActive">—</b></div>
-        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/Ventasdehoy.png" alt="Ventas de hoy"><b id="orderStatSales">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image stat-card-image--today" src="assets/pedidosdehoy.png" alt="Pedidos de hoy"><b id="orderStatToday">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image stat-card-image--pending" src="assets/Pendiente.png" alt="Pendientes"><b id="orderStatPending">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image stat-card-image--active" src="assets/encurso.png" alt="En curso"><b id="orderStatActive">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image stat-card-image--sales" src="assets/Ventasdehoy.png" alt="Ventas de hoy"><b id="orderStatSales">—</b></div>
       </div>
 
       <div class="panel orders-panel dashboard-recent">
