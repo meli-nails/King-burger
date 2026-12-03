@@ -706,12 +706,12 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
   .sidebar .nav-icon svg{width:21px!important;height:21px!important;stroke-width:2.3!important}
 }
 
-/* Tarjetas de resumen: conservan el diseño original y usan PNG solo para texto e icono */
+/* Tarjetas de resumen: PNG de texto e icono en tamaño controlado */
 .order-stats .stat-image-card{min-height:118px;height:118px;padding:17px 18px;border:1px solid #303a31;border-radius:18px;background:linear-gradient(145deg,#151a15,#0e120f 82%);box-shadow:0 10px 25px #0002;overflow:hidden;position:relative;display:grid;place-items:center}
 .order-stats .stat-image-card:after{display:block}
-.order-stats .stat-card-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;padding:10px 12px;z-index:1}
-.order-stats .stat-image-card>b{position:absolute;z-index:2;left:50%;top:72%;transform:translate(-50%,-50%);margin:0;color:#fff;font-size:clamp(25px,3vw,43px);line-height:1;font-weight:900;letter-spacing:-1px;text-shadow:0 2px 7px #000b;white-space:nowrap}
-@media(max-width:570px){.order-stats .stat-image-card{min-height:103px;height:103px;padding:12px;border-radius:14px}.order-stats .stat-card-image{padding:7px 9px}.order-stats .stat-image-card>b{top:72%;font-size:clamp(22px,6vw,32px)}}
+.order-stats .stat-card-image{position:absolute;top:7px;left:9px;width:calc(100% - 18px);height:52%;display:block;object-fit:contain;padding:0;z-index:1}
+.order-stats .stat-image-card>b{position:absolute;z-index:2;left:50%;top:76%;transform:translate(-50%,-50%);margin:0;color:#fff;font-size:clamp(25px,3vw,43px);line-height:1;font-weight:900;letter-spacing:-1px;text-shadow:0 2px 7px #000b;white-space:nowrap}
+@media(max-width:570px){.order-stats .stat-image-card{min-height:103px;height:103px;padding:12px;border-radius:14px}.order-stats .stat-card-image{top:6px;left:8px;width:calc(100% - 16px);height:43%}.order-stats .stat-image-card>b{top:77%;font-size:clamp(22px,6vw,32px)}}
 
 /* KING BURGER | Panta
 <script>document.documentElement.classList.add("kb-loading");</script>
@@ -767,9 +767,9 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 
       <div class="stats order-stats dashboard-stats">
         <div class="stat stat-image-card"><img class="stat-card-image" src="assets/pedidosdehoy.png" alt="Pedidos de hoy"><b id="orderStatToday">—</b></div>
-        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/pendiente.png" alt="Pendientes"><b id="orderStatPending">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/Pendiente.png" alt="Pendientes"><b id="orderStatPending">—</b></div>
         <div class="stat stat-image-card"><img class="stat-card-image" src="assets/encurso.png" alt="En curso"><b id="orderStatActive">—</b></div>
-        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/ventasdehoy.png" alt="Ventas de hoy"><b id="orderStatSales">—</b></div>
+        <div class="stat stat-image-card"><img class="stat-card-image" src="assets/Ventasdehoy.png" alt="Ventas de hoy"><b id="orderStatSales">—</b></div>
       </div>
 
       <div class="panel orders-panel dashboard-recent">
