@@ -411,6 +411,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .heading-actions #refreshOrders{width:45px;height:45px;padding:0;font-size:22px}
 @media(max-width:650px){.hero-view-all{min-width:108px;min-height:37px;padding:6px 11px;border-radius:12px}.hero-view-all img{width:74px;max-height:22px}.heading-actions #refreshOrders{width:37px;height:37px}}
 
+
+/* La imagen del encabezado reemplaza el título y la descripción en texto */
+.orders-heading .heading-copy{max-width:54%}
+@media(max-width:650px){.orders-heading .heading-copy{max-width:75%}}
+
 </style>
 </head>
 <body>
@@ -425,7 +430,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
     <section class="page" id="page-orders">
       <div class="page-head orders-heading">
-        <div class="heading-copy"><div class="eyebrow attention-image"><img src="assets/atenciondiaria.png" alt="Atención diaria"></div><h1>Pedidos</h1><p>Gestioná tus compras y coordiná<br class="hero-break"> cada entrega desde un solo lugar.</p></div>
+        <div class="heading-copy"><div class="eyebrow attention-image"><img src="assets/atenciondiaria.png" alt="Atención diaria"></div></div>
         <div class="form-actions heading-actions"><select id="orderFilter" aria-label="Filtrar pedidos"><option value="">Ver todos</option><option value="pending">Nuevos por confirmar</option><option value="confirmed">Confirmados</option><option value="preparing">En preparación</option><option value="ready">Listos para entregar</option><option value="on_the_way">En camino</option><option value="delivered">Entregados</option><option value="cancelled">Cancelados</option></select><button class="hero-view-all" type="button" data-show-orders aria-label="Ver todos los pedidos"><img src="assets/vertodososcuro.png" alt="Ver todos"></button><button class="btn" id="refreshOrders" aria-label="Actualizar pedidos">↻</button></div>
       </div>
 
