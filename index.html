@@ -658,6 +658,21 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
   /* Mantener el desplazamiento aunque actúe la animación de aparición */
   .hero-brand-art.kb-scroll-reveal{transform:translate3d(-24px,24px,0)}
   .hero-brand-art.kb-scroll-reveal.kb-is-visible{transform:translate3d(-24px,0,0)}
+
+  /* Beneficios: tamaño contenido y centrado en escritorio */
+  @media (min-width: 851px){
+    .trust-image-section{
+      width: min(86%, 1080px);
+      max-width: 1080px;
+      margin: 18px auto 24px;
+    }
+    .trust-strip-image{
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+  }
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
