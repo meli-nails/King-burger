@@ -241,6 +241,126 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .sidebar .nav-label{font-size:9px}
 }
 
+
+/* Dashboard fiel a la referencia visual King Burger */
+.orders-heading{position:relative;isolation:isolate;min-height:300px;display:flex;align-items:center;padding:34px 36px;margin:0 0 28px;border:1px solid #a8f52a72;border-radius:27px;overflow:hidden;background:radial-gradient(ellipse at 85% 45%,#253b17 0%,transparent 42%),linear-gradient(115deg,#080b08 0%,#090d09 54%,#101b0b 100%);box-shadow:inset 0 0 35px #a8f52a0b,0 18px 50px #0005}
+.orders-heading:before{content:"";position:absolute;z-index:-1;right:-15px;top:-40px;width:54%;height:125%;background:url("assets/hamburguesa-principal.png") center right/contain no-repeat;filter:drop-shadow(0 14px 22px #000b)}
+.orders-heading:after{content:"♛";position:absolute;right:4%;top:12%;font-size:76px;line-height:1;color:#c5ff26;text-shadow:0 0 18px #b6ff2166;transform:rotate(10deg)}
+.orders-heading .heading-copy{max-width:54%;z-index:1}
+.orders-heading .eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:2px}
+.calendar-mark{font-size:28px;line-height:1}
+.orders-heading h1{font-size:clamp(48px,5vw,76px);letter-spacing:-3px;margin:9px 0 8px;font-weight:950}
+.orders-heading .heading-copy>p{font-size:18px;line-height:1.35;color:#d2d9cf;margin:0;max-width:410px}
+.orders-heading .heading-actions{position:absolute;left:36px;bottom:26px;margin:0;z-index:2}
+.orders-heading .heading-actions select{display:none}
+.orders-heading .heading-actions .btn{font-size:15px;padding:14px 27px;border-radius:18px}
+.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.dashboard-stats .stat{min-height:155px;padding:23px 27px;border-radius:22px;background:linear-gradient(145deg,#171b17,#0c100d 85%);border:1px solid #465044;position:relative;overflow:hidden}
+.dashboard-stats .stat-top{gap:15px;position:relative;z-index:1}
+.dashboard-stats .stat-icon{width:48px;height:48px;border-radius:50%;font-size:25px;background:#a8f52a18;box-shadow:0 0 20px #a8f52a18}
+.dashboard-stats .check-icon{background:#a8f52a;color:#10160b;font-size:28px}
+.dashboard-stats .clock-icon{font-size:30px}
+.dashboard-stats .stat-top small{font-size:15px;font-weight:600;color:#d9dfd6}
+.dashboard-stats .stat b{position:relative;z-index:1;font-size:45px;margin:0 0 0 65px;color:#f7f9f5;letter-spacing:-1.5px}
+.dashboard-stats .stat:nth-child(4) b{color:var(--green);font-size:38px;white-space:nowrap}
+.dashboard-stats .stat-note{position:relative;z-index:1;margin:3px 0 0 65px;font-size:11px;color:#a2ada0}
+.dashboard-stats .trend-up{color:var(--green);font-style:normal;font-weight:900}
+.dashboard-stats .trend-gold{color:#ffce28;font-style:normal}
+.dashboard-stats .trend-blue{color:#4eb8ff;font-style:normal}
+.stat-wave{position:absolute;left:0;right:0;bottom:0;height:34px;opacity:.95;clip-path:polygon(0 75%,12% 58%,22% 80%,35% 52%,46% 66%,59% 35%,72% 55%,83% 12%,93% 32%,100% 0,100% 100%,0 100%)}
+.green-wave{background:linear-gradient(0deg,#5cae05aa,#a8f52a08)}
+.gold-wave{background:linear-gradient(0deg,#c68b00a8,#ffc92808)}
+.blue-wave{background:linear-gradient(0deg,#0877c7a8,#45b8ff08)}
+.dashboard-recent{padding:23px 27px 15px;border-radius:22px}
+.recent-title{display:flex;align-items:center;gap:16px}
+.recent-title h2{font-size:23px}
+.recent-icon{font-size:29px;color:var(--green)}
+.dashboard-recent .panel-heading{margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid #ffffff19}
+.dashboard-recent .text-link{padding:10px 15px;border:1px solid #a8f52a55;border-radius:999px;background:#182315;color:#eff8e8;font-size:12px}
+.dashboard-recent .text-link span{font-size:18px;margin-left:5px}
+.dashboard-recent-list{display:grid}
+.dashboard-order-row{min-width:0;display:grid;grid-template-columns:62px minmax(0,1fr) minmax(115px,auto) 100px 38px;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #ffffff17}
+.dashboard-order-row:last-child{border-bottom:0}
+.dashboard-order-number{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#233e0b,#12210b);color:#f4ffe9;font-size:17px;font-weight:950}
+.dashboard-order-copy{min-width:0}
+.dashboard-order-copy b{display:block;font-size:15px}
+.dashboard-order-copy small{display:block;color:#a4aea2;font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dashboard-order-state{justify-self:start;border-radius:999px;padding:9px 13px;font-size:11px;font-weight:900;white-space:nowrap;background:#203514;color:#baff5b}
+.dashboard-order-state.pending{background:#4a3710;color:#ffda61}
+.dashboard-order-state.on_the_way{background:#102f48;color:#72c8ff}
+.dashboard-order-state.delivered{background:#1c3a22;color:#a8f5a7}
+.dashboard-order-time{font-size:12px;color:#b3bdb1;white-space:nowrap}
+.dashboard-order-open{width:38px;height:38px;border:0;border-radius:50%;background:#292d29;color:white;font-size:25px;line-height:1}
+.dashboard-order-open:hover{background:var(--green);color:#10160b}
+.all-orders-details{margin-top:15px;border:1px solid #2a352b;border-radius:16px;background:#0e130f;overflow:hidden}
+.all-orders-details>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:17px 20px;list-style:none}
+.all-orders-details>summary::-webkit-details-marker{display:none}
+.all-orders-details>summary b{display:block;font-size:13px}
+.all-orders-details>summary small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.details-arrow{font-size:22px;color:var(--green);transition:transform .2s}
+.all-orders-details[open] .details-arrow{transform:rotate(180deg)}
+.all-orders-panel{margin:0;border:0;border-top:1px solid #283329;border-radius:0;box-shadow:none}
+.sidebar{position:sticky}
+.sidebar:after{content:"";display:block;position:absolute;z-index:0;left:-28px;right:-25px;bottom:80px;height:300px;background:url("assets/hamburguesa-principal.png") center bottom/cover no-repeat;opacity:.82;pointer-events:none;mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 88%,transparent 100%)}
+.sidebar-brand,.sidebar-caption,.sidebar .nav-btn,.sidebar .nav-caption,.sidebar-footer{position:relative;z-index:1}
+.sidebar-footer{background:linear-gradient(180deg,transparent,#080b08d9 30%)}
+.sidebar-footer strong{font-family:Georgia,serif;font-size:23px;font-style:italic}
+.sidebar-footer>span{font-size:17px;color:#fff;font-family:Georgia,serif}
+.sidebar-footer .crown-mark{font-size:45px;color:#ffdf22}
+.topbar{background:#070907}
+.topbar-left:after{content:"";display:block;width:1px;height:35px;background:#a8f52a35;margin-left:15px}
+.topbar-right .avatar-mark{width:43px;height:43px;border-color:var(--green);color:white;font-size:17px}
+@media(max-width:1100px){
+ .orders-heading{min-height:270px;padding:26px}
+ .orders-heading .heading-copy{max-width:60%}
+ .orders-heading h1{font-size:56px}
+ .dashboard-stats .stat{padding:18px}
+ .dashboard-order-row{grid-template-columns:54px minmax(0,1fr) auto 34px;gap:10px}
+ .dashboard-order-time{display:none}
+}
+@media(max-width:900px){
+ .sidebar:after{display:none}
+ .orders-heading{margin-bottom:18px}
+ .orders-heading .heading-actions{left:26px;bottom:20px}
+}
+@media(max-width:650px){
+ .orders-heading{min-height:250px;padding:23px 20px;align-items:flex-start}
+ .orders-heading:before{width:70%;height:88%;right:-28px;top:25px;opacity:.72}
+ .orders-heading:after{font-size:48px;right:5%;top:9%}
+ .orders-heading .heading-copy{max-width:75%}
+ .orders-heading .eyebrow{font-size:9px;letter-spacing:1.5px}
+ .calendar-mark{font-size:21px}
+ .orders-heading h1{font-size:43px;letter-spacing:-2px;margin:11px 0 7px}
+ .orders-heading .heading-copy>p{font-size:13px;max-width:245px}
+ .hero-break{display:none}
+ .orders-heading .heading-actions{left:20px;bottom:18px}
+ .orders-heading .heading-actions .btn{font-size:12px;padding:11px 19px}
+ .dashboard-stats{gap:9px;margin-bottom:15px}
+ .dashboard-stats .stat{min-height:120px;padding:13px;border-radius:15px}
+ .dashboard-stats .stat-top{gap:8px}
+ .dashboard-stats .stat-icon{width:31px;height:31px;font-size:17px}
+ .dashboard-stats .stat-top small{font-size:10px}
+ .dashboard-stats .stat b{font-size:29px;margin:5px 0 0 39px}
+ .dashboard-stats .stat:nth-child(4) b{font-size:23px}
+ .dashboard-stats .stat-note{font-size:8px;margin:2px 0 0 39px}
+ .stat-wave{height:24px}
+ .dashboard-recent{padding:15px 13px 9px;border-radius:16px}
+ .recent-title{gap:9px}.recent-title h2{font-size:16px}.recent-icon{font-size:22px}
+ .dashboard-recent .text-link{font-size:9px;padding:8px 9px}
+ .dashboard-order-row{grid-template-columns:43px minmax(0,1fr) 34px;gap:9px;padding:12px 0}
+ .dashboard-order-number{width:41px;height:43px;border-radius:13px;font-size:13px}
+ .dashboard-order-copy b{font-size:11px}
+ .dashboard-order-copy small{font-size:9px}
+ .dashboard-order-state{grid-column:2;grid-row:2;padding:5px 8px;font-size:8px;margin-top:-5px}
+ .dashboard-order-open{grid-column:3;grid-row:1/3;width:32px;height:32px;font-size:21px}
+ .all-orders-details>summary{padding:14px}
+}
+@media(max-width:380px){
+ .orders-heading{min-height:235px}.orders-heading h1{font-size:38px}
+ .dashboard-stats .stat{padding:10px}.dashboard-stats .stat-top small{font-size:9px}
+ .dashboard-stats .stat b{font-size:26px}.dashboard-stats .stat:nth-child(4) b{font-size:20px}
+}
+
 </style>
 </head>
 <body>
@@ -255,24 +375,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
     <section class="page" id="page-orders">
       <div class="page-head orders-heading">
-        <div class="heading-copy"><div class="eyebrow">Atención diaria</div><h1>Pedidos</h1><p>Gestioná las compras y coordiná cada entrega desde un solo lugar.</p></div>
-        <div class="form-actions heading-actions"><select id="orderFilter" aria-label="Filtrar pedidos"><option value="">Ver todos</option><option value="pending">Nuevos por confirmar</option><option value="confirmed">Confirmados</option><option value="preparing">En preparación</option><option value="ready">Listos para entregar</option><option value="on_the_way">En camino</option><option value="delivered">Entregados</option><option value="cancelled">Cancelados</option></select><button class="btn" id="refreshOrders">⟳ Actualizar</button></div>
+        <div class="heading-copy"><div class="eyebrow"><span class="calendar-mark">▦</span> ATENCIÓN DIARIA</div><h1>Pedidos</h1><p>Gestioná tus compras y coordiná<br class="hero-break"> cada entrega desde un solo lugar.</p></div>
+        <div class="form-actions heading-actions"><select id="orderFilter" aria-label="Filtrar pedidos"><option value="">Ver todos</option><option value="pending">Nuevos por confirmar</option><option value="confirmed">Confirmados</option><option value="preparing">En preparación</option><option value="ready">Listos para entregar</option><option value="on_the_way">En camino</option><option value="delivered">Entregados</option><option value="cancelled">Cancelados</option></select><button class="btn" id="refreshOrders">Actualizar ↻</button></div>
       </div>
-      <div class="stats order-stats">
-        <div class="stat"><div class="stat-top"><span class="stat-icon">🛒</span><small>Pedidos de hoy</small></div><b id="orderStatToday">—</b><span class="stat-note">Registrados hoy</span></div>
-        <div class="stat"><div class="stat-top"><span class="stat-icon">✓</span><small>Pendientes</small></div><b id="orderStatPending">—</b><span class="stat-note">Esperan confirmación</span></div>
-        <div class="stat"><div class="stat-top"><span class="stat-icon">◷</span><small>En curso</small></div><b id="orderStatActive">—</b><span class="stat-note">En preparación o reparto</span></div>
-        <div class="stat"><div class="stat-top"><span class="stat-icon money-icon">$</span><small>Ventas de hoy</small></div><b id="orderStatSales">—</b><span class="stat-note">Sin pedidos cancelados</span></div>
+
+      <div class="stats order-stats dashboard-stats">
+        <div class="stat"><div class="stat-top"><span class="stat-icon">🛒</span><small>Pedidos de hoy</small></div><b id="orderStatToday">—</b><span class="stat-note"><i class="trend-up">↗</i> Actividad diaria</span><span class="stat-wave green-wave"></span></div>
+        <div class="stat"><div class="stat-top"><span class="stat-icon check-icon">✓</span><small>Pendientes</small></div><b id="orderStatPending">—</b><span class="stat-note"><i class="trend-gold">●</i> Esperan atención</span><span class="stat-wave gold-wave"></span></div>
+        <div class="stat"><div class="stat-top"><span class="stat-icon clock-icon">◷</span><small>En curso</small></div><b id="orderStatActive">—</b><span class="stat-note"><i class="trend-blue">●</i> Preparación y reparto</span><span class="stat-wave blue-wave"></span></div>
+        <div class="stat"><div class="stat-top"><span class="stat-icon money-icon">$</span><small>Ventas de hoy</small></div><b id="orderStatSales">—</b><span class="stat-note"><i class="trend-up">↗</i> Sin pedidos cancelados</span><span class="stat-wave green-wave"></span></div>
       </div>
-      <div class="panel orders-panel">
-        <div class="panel-heading"><div><span class="eyebrow">Actividad del local</span><h2>Pedidos recientes</h2></div><span class="live-label"><i></i> En vivo al actualizar</span></div>
-        <div id="ordersList" class="list"><span class="loading">Cargando pedidos…</span></div>
+
+      <div class="panel orders-panel dashboard-recent">
+        <div class="panel-heading"><div class="recent-title"><span class="recent-icon">▤</span><h2>Pedidos recientes</h2></div><button class="text-link" type="button" data-show-orders>Ver todos <span>→</span></button></div>
+        <div id="dashboardRecentOrders" class="dashboard-recent-list"><span class="loading">Cargando pedidos…</span></div>
       </div>
-      <details class="workflow-panel"><summary>Cómo se atiende un pedido</summary><p>1. Confirmar pedido → 2. Enviar a cocina → 3. Marcar como listo → 4. Elegir repartidor. El repartidor inicia la entrega desde su propio panel.</p></details>
-      <div class="panel run-builder hidden" id="runBuilder"><div><span class="eyebrow">Logística</span><h2>Preparar una salida con varios pedidos</h2><p class="muted">Marcá 2 o más pedidos listos, elegí un repartidor y creá un recorrido. El orden se organiza desde el panel de reparto.</p></div><div class="form-actions"><select id="runDriverSelect" aria-label="Repartidor"><option value="">Elegir repartidor…</option></select><button class="btn" id="createRunButton" type="button">Crear recorrido</button></div><small class="muted" id="runSelectionHint">Todavía no seleccionaste pedidos.</small></div>
+
+      <details class="all-orders-details" id="allOrdersDetails">
+        <summary><span><b>Gestión de pedidos</b><small>Ver, actualizar estados y asignar repartidores</small></span><span class="details-arrow">⌄</span></summary>
+        <div class="panel orders-panel all-orders-panel">
+          <div class="panel-heading"><div><span class="eyebrow">Actividad del local</span><h2>Todos los pedidos</h2></div><span class="live-label"><i></i> Actualización automática</span></div>
+          <div id="ordersList" class="list"><span class="loading">Cargando pedidos…</span></div>
+        </div>
+        <details class="workflow-panel"><summary>Cómo se atiende un pedido</summary><p>1. Confirmar pedido → 2. Enviar a cocina → 3. Marcar como listo → 4. Elegir repartidor. El repartidor inicia la entrega desde su propio panel.</p></details>
+        <div class="panel run-builder hidden" id="runBuilder"><div><span class="eyebrow">Logística</span><h2>Preparar una salida con varios pedidos</h2><p class="muted">Marcá 2 o más pedidos listos, elegí un repartidor y creá un recorrido. El orden se organiza desde el panel de reparto.</p></div><div class="form-actions"><select id="runDriverSelect" aria-label="Repartidor"><option value="">Elegir repartidor…</option></select><button class="btn" id="createRunButton" type="button">Crear recorrido</button></div><small class="muted" id="runSelectionHint">Todavía no seleccionaste pedidos.</small></div>
+      </details>
     </section>
 
-    
     <section class="page hidden" id="page-drivers">
       <div class="page-head"><div><div class="eyebrow">Cuentas y entregas</div><h1>Repartidores</h1></div><button class="btn secondary" id="refreshDrivers">Actualizar</button></div>
       <div class="panel"><h2>Crear cuenta de repartidor</h2><p class="muted">La cuenta podrá ingresar en delivery.html. Compartí la contraseña temporal de forma privada y pedile que la cambie después de entrar.</p>
@@ -371,7 +500,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
     const doneInfo=current==="delivered"?'<div class="order-next"><b>Pedido entregado.</b> Esta compra ya está finalizada.</div>':(current==="cancelled"?'<div class="order-next">Este pedido fue cancelado.</div>':"");
      const archiveAction=current==="delivered"?`<div class="order-actions"><button class="btn danger archive-order-btn" type="button" data-archive-order="${o.id}" aria-label="Quitar pedido entregado del panel" title="Quitar del panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-.8 14H5.8L5 6m4 4v6m6-6v6"/></svg><span>Eliminar del panel</span></button></div>`:"";
-    return `<article class="order">
+    return `<article class="order" id="order-${o.id}">
       ${runCheckbox}<div class="order-top"><div><strong>Pedido #${o.order_number} · ${esc(o.customer_name)}</strong><small>${new Date(o.created_at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})} · Teléfono: ${esc(o.customer_phone||"No informado")}</small></div><span class="order-status ${statusClass}">${labels[current]||current}</span></div>
       <div class="order-detail"><div class="order-total">${money(o.total)}</div><div><b>Dirección del cliente:</b> ${esc(o.delivery_address)}${o.address_reference?` · ${esc(o.address_reference)}`:""}</div>${Number.isFinite(Number(o.delivery_latitude))&&Number.isFinite(Number(o.delivery_longitude))?`<div><a class="btn secondary" style="display:inline-flex;text-decoration:none;margin-top:8px" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${encodeURIComponent(o.delivery_latitude+","+o.delivery_longitude)}">Ver ubicación del cliente en el mapa ↗</a></div>`:"<div class=\"muted\">El cliente no compartió un punto exacto en el mapa.</div>"}<div><b>Forma de pago:</b> ${o.payment_method==="transfer"?"Transferencia":"Efectivo"}</div><div class="order-products"><b>Lo que pidió:</b>${products||"<div>Sin detalle de productos</div>"}${o.customer_notes?`<div><b>Nota del cliente:</b> ${esc(o.customer_notes)}</div>`:""}</div></div>
       ${nextStatus?'<div class="order-next"><b>Próximo paso:</b> '+nextLabel+'. Tocá el botón verde cuando quieras avanzar.</div>':""}
@@ -393,7 +522,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   function renderRunDriverOptions(){const el=$("#runDriverSelect");if(!el)return;const current=el.value;el.innerHTML='<option value="">Elegir repartidor…</option>'+state.drivers.filter(d=>d.is_active).map(d=>'<option value="'+d.user_id+'">'+esc(d.display_name)+'</option>').join("");if(current)el.value=current;}
   async function createDeliveryRun(){const ids=[...document.querySelectorAll("[data-run-order]:checked")].map(x=>x.dataset.runOrder);const driverId=$("#runDriverSelect").value;if(ids.length<2){toast("Seleccioná al menos dos pedidos listos.");return;}if(!driverId){toast("Elegí quién hará el recorrido.");return;}const btn=$("#createRunButton");btn.disabled=true;btn.textContent="Creando recorrido…";try{const result=await adminApi("create_delivery_run",{driver_id:driverId,order_ids:ids});if(!result.run||!result.run.id)throw new Error("No se confirmó la creación del recorrido.");toast("Recorrido creado con "+ids.length+" pedidos. El repartidor ya puede verlo.");await loadOrders();await loadDashboard();}catch(err){toast(err.message);}finally{btn.disabled=false;btn.textContent="Crear recorrido";}}
   document.addEventListener("change",e=>{if(e.target.matches("[data-run-order]")){const count=document.querySelectorAll("[data-run-order]:checked").length;const hint=$("#runSelectionHint");if(hint)hint.textContent=count?count+" pedidos seleccionados.":"Todavía no seleccionaste pedidos.";const builder=$("#runBuilder");if(builder)builder.classList.toggle("hidden",count<2);}});$("#createRunButton")?.addEventListener("click",createDeliveryRun);
-  async function loadDashboard(){try{const d=await adminApi("dashboard");$("#statToday").textContent=d.total_today;$("#statPending").textContent=d.pending;$("#statActive").textContent=d.active;$("#statSales").textContent=money(d.sales_today);if($("#orderStatToday"))$("#orderStatToday").textContent=d.total_today;if($("#orderStatPending"))$("#orderStatPending").textContent=d.pending;if($("#orderStatActive"))$("#orderStatActive").textContent=d.active;if($("#orderStatSales"))$("#orderStatSales").textContent=money(d.sales_today);if($("#salesSummaryToday"))$("#salesSummaryToday").textContent=money(d.sales_today);if($("#salesSummaryOrders"))$("#salesSummaryOrders").textContent=`${d.total_today} pedidos registrados hoy`;$("#latestOrders").innerHTML=d.latest.length?d.latest.map(orderCard).join(""):'<p class="muted">Todavía no hay pedidos registrados.</p>';}catch(e){toast(e.message);}}
+  function renderDashboardRecent(orders){
+    const host=$("#dashboardRecentOrders");if(!host)return;
+    const rows=(orders||[]).slice(0,4);
+    if(!rows.length){host.innerHTML='<p class="muted" style="padding:18px 0">Todavía no hay pedidos registrados.</p>';return;}
+    host.innerHTML=rows.map(o=>{
+      const status=o.order_status||"pending";
+      const productSummary=(o.order_items||[]).map(i=>`${i.quantity} ${i.product_name}`).join(" + ")||"Pedido recibido";
+      const time=o.created_at?new Date(o.created_at).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"}):"";
+      const stateClass=["pending","on_the_way","delivered"].includes(status)?status:"";
+      return `<div class="dashboard-order-row"><span class="dashboard-order-number">#${esc(o.order_number)}</span><div class="dashboard-order-copy"><b>Pedido #${esc(o.order_number)}</b><small>${esc(productSummary)}</small></div><span class="dashboard-order-state ${stateClass}">${esc(labels[status]||status)}</span><span class="dashboard-order-time">◷ &nbsp;${esc(time)} hs</span><button class="dashboard-order-open" type="button" data-show-orders aria-label="Ver todos los pedidos">›</button></div>`;
+    }).join("");
+  }
+  async function loadDashboard(){try{const d=await adminApi("dashboard");$("#statToday").textContent=d.total_today;$("#statPending").textContent=d.pending;$("#statActive").textContent=d.active;$("#statSales").textContent=money(d.sales_today);if($("#orderStatToday"))$("#orderStatToday").textContent=d.total_today;if($("#orderStatPending"))$("#orderStatPending").textContent=d.pending;if($("#orderStatActive"))$("#orderStatActive").textContent=d.active;if($("#orderStatSales"))$("#orderStatSales").textContent=money(d.sales_today);if($("#salesSummaryToday"))$("#salesSummaryToday").textContent=money(d.sales_today);if($("#salesSummaryOrders"))$("#salesSummaryOrders").textContent=`${d.total_today} pedidos registrados hoy`;$("#latestOrders").innerHTML=d.latest.length?d.latest.map(orderCard).join(""):'<p class="muted">Todavía no hay pedidos registrados.</p>';renderDashboardRecent(d.latest||[]);}catch(e){toast(e.message);}}
   async function loadOrders(){const status=$("#orderFilter").value;$("#ordersList").innerHTML='<span class="loading">Cargando…</span>';try{const [d,dr]=await Promise.all([adminApi("orders",{status,limit:100}),adminApi("drivers")]);state.drivers=dr.drivers||[];renderRunDriverOptions();const openIncidents=(d.orders||[]).flatMap(o=>(o.delivery_incidents||[]).filter(i=>i.status==="open").map(i=>({id:i.id,order:o.order_number})));if(state.incidentWatchInitialized){for(const v of openIncidents){if(!state.seenDeliveryIncidents.has(v.id))toast("Nueva incidencia en pedido #"+v.order+" · requiere resolución administrativa.");}}state.seenDeliveryIncidents=new Set(openIncidents.map(v=>v.id));state.incidentWatchInitialized=true;$("#ordersList").innerHTML=d.orders.length?d.orders.map(orderCard).join(""):'<div class="panel muted">No hay pedidos para mostrar.</div>';}catch(e){$("#ordersList").innerHTML=`<div class="error show">${esc(e.message)}</div>`;}}
   async function loadProducts(){try{const d=await adminApi("products");state.products=d.products;state.categories=d.categories;state.addons=d.addons||[];state.options=d.options||[];renderProducts();renderAdminProductPreview();renderCategories();$("#productCategory").innerHTML='<option value="">Sin categoría</option>'+state.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");if($("#addonProductSelect"))$("#addonProductSelect").innerHTML='<option value="">Seleccioná un producto</option>'+state.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");if($("#addonGroupSelect"))$("#addonGroupSelect").innerHTML='<option value="">Seleccioná un grupo</option>'+state.addons.filter(a=>a.is_active).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");renderExtras();}catch(e){toast(e.message);}}
   function renderAdminProductPreview(){const el=$("#adminProductsPreview");if(!el)return;const visible=state.products.filter(p=>p.is_available).slice(0,3);el.innerHTML=visible.length?visible.map(p=>`<div class="mini-product">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="mini-product-placeholder">🍔</div>'}<div class="mini-product-copy"><b>${esc(p.name)}</b><small>${money(p.price)}</small></div><span class="mini-product-state">Disponible</span></div>`).join(""):'<p class="muted" style="font-size:11px">Todavía no hay productos disponibles.</p>';}
@@ -427,6 +568,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   async function loadSettings(){try{const d=await adminApi("settings");state.settings=d.settings;const s=d.settings||{};$("#settingName").value=s.business_name||"King Burger";$("#settingWhatsapp").value=(s.whatsapp_phone||"").replace(/^549/,"");$("#settingEmail").value=s.contact_email||"";$("#settingMinimum").value=s.minimum_order||0;$("#settingAlias").value=s.transfer_alias||"";$("#settingHolder").value=s.transfer_holder||"";$("#settingCbu").value=s.transfer_cbu||"";$("#settingOpen").checked=!!s.is_open;$("#settingDeliveryOnly").checked=s.delivery_only!==false;}catch(e){toast(e.message);}}
   async function saveSettings(e){e.preventDefault();try{await adminApi("save_settings",{business_name:$("#settingName").value,whatsapp_phone:$("#settingWhatsapp").value,contact_email:$("#settingEmail").value,minimum_order:$("#settingMinimum").value,transfer_alias:$("#settingAlias").value,transfer_holder:$("#settingHolder").value,transfer_cbu:$("#settingCbu").value,is_open:$("#settingOpen").checked,delivery_only:$("#settingDeliveryOnly").checked});toast("Configuración guardada.");}catch(err){toast(err.message);}}
   $("#driverForm").addEventListener("submit",createDriver);$("#refreshDrivers").addEventListener("click",loadDrivers);$("#driversList").addEventListener("click",e=>{const b=e.target.closest("[data-toggle-driver]");if(b)toggleDriver(b.dataset.toggleDriver,b.dataset.active==="true");});$("#ordersList").addEventListener("click",e=>{const b=e.target.closest("[data-assign-driver]");if(b)assignDriver(b);});$("#latestOrders").addEventListener("click",e=>{const b=e.target.closest("[data-assign-driver]");if(b)assignDriver(b);});
+  document.body.addEventListener("click",e=>{const jump=e.target.closest("[data-show-orders]");if(jump){const details=$("#allOrdersDetails");if(details)details.open=true;setTimeout(()=>details?.scrollIntoView({behavior:"smooth",block:"start"}),30);}});
   $("#loginForm").addEventListener("submit",login);$("#logout").addEventListener("click",logout);
   document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
   document.querySelectorAll("[data-go-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goPage)));
