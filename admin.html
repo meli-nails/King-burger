@@ -679,6 +679,32 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
   .logout-button{height:36px!important;min-height:36px!important;align-items:center!important}
   .logout-button img{height:36px!important;width:91px!important;max-width:91px!important;object-fit:contain!important}
 }
+
+/* Iconografía Admin alineada con la identidad visual de Inicio */
+.sidebar .nav-icon{
+  width:38px!important;height:38px!important;flex:0 0 38px!important;
+  display:grid!important;place-items:center!important;
+  border:1px solid #a7f43245!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#a7f43220,#a7f43208)!important;
+  color:#a7f432!important;filter:drop-shadow(0 0 8px #a7f43222);
+}
+.sidebar .nav-icon svg{
+  display:block!important;width:23px!important;height:23px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:2.25!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.sidebar .nav-btn.active .nav-icon,
+.sidebar .nav-btn:hover .nav-icon{
+  color:#a7f432!important;background:#10170b!important;
+  border-color:#c2ff5a!important;filter:drop-shadow(0 0 10px #a7f43255);
+}
+@media(max-width:900px){
+  .sidebar .nav-icon{width:36px!important;height:36px!important;flex-basis:36px!important}
+}
+@media(max-width:650px){
+  .sidebar .nav-icon{width:32px!important;height:32px!important;flex-basis:32px!important;border-radius:10px!important}
+  .sidebar .nav-icon svg{width:21px!important;height:21px!important;stroke-width:2.3!important}
+}
 </style>
 </head>
 <body>
