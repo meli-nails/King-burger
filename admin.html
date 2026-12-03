@@ -492,6 +492,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .dashboard-recent .text-link img{width:100px!important}
 }
 
+
+/* Corrección definitiva de ancho para móviles: evita desplazamientos y recortes horizontales */
+@media(max-width:650px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  main.shell,.layout,.content,.page{width:100%;max-width:100%;min-width:0}
+  .topbar{width:100%;min-width:0;padding-left:12px;padding-right:10px;gap:8px;overflow:hidden}
+  .topbar-left{flex:1 1 auto;min-width:0;max-width:calc(100% - 150px);overflow:hidden}
+  .welcome-copy{min-width:0;max-width:100%;overflow:hidden}
+  .welcome-copy b,.welcome-copy span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar-right{flex:0 0 auto;min-width:0;gap:6px}
+  .logout-button{white-space:nowrap;padding:9px 10px;font-size:10px}
+  .avatar-mark{flex:0 0 30px}
+  .content{padding-left:12px;padding-right:12px}
+  .orders-heading,.dashboard-stats,.dashboard-recent,.bottom-grid,.panel{width:100%;min-width:0;max-width:100%}
+  .orders-heading{padding-left:18px;padding-right:18px}
+  .orders-heading .heading-copy{min-width:0;max-width:72%}
+  .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashboard-stats>.stat{min-width:0;width:100%}
+  .dashboard-recent{padding-left:12px;padding-right:12px}
+  .dashboard-recent .panel-heading{min-width:0;gap:8px}
+  .recent-title{min-width:0;flex:1 1 auto}
+  .recent-title-image{max-width:100%;width:min(100%,180px)}
+  .dashboard-recent .text-link{flex:0 0 auto;white-space:nowrap}
+  .dashboard-order-row{min-width:0;grid-template-columns:38px minmax(0,1fr) 30px;gap:7px}
+  .dashboard-order-copy{min-width:0;overflow:hidden}
+  .dashboard-order-open{width:30px;height:30px}
+}
+@media(max-width:380px){
+  .topbar-left{max-width:calc(100% - 132px)}
+  .welcome-copy b{font-size:14px}
+  .logout-button{padding:8px;font-size:9px}
+  .content{padding-left:9px;padding-right:9px}
+  .orders-heading .heading-copy{max-width:78%}
+  .orders-heading h1{font-size:35px}
+  .dashboard-recent .panel-heading{flex-wrap:wrap}
+}
+
 </style>
 </head>
 <body>
