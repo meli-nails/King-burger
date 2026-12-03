@@ -560,6 +560,43 @@
     .trust-strip-image{width:100%;height:auto}
   }
 
+  
+  /* Ajuste de escritorio y portátiles: proporciones estables sin tocar el diseño móvil */
+  @media (min-width:851px){
+    .hero{
+      grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+      gap:clamp(24px,3vw,42px);
+      align-items:center;
+    }
+    .hero-copy{min-width:0;max-width:100%}
+    .hero-brand-art{width:min(100%,560px);max-width:100%;height:auto;max-height:clamp(230px,28vw,330px)}
+    .hero-copy>p{max-width:440px;font-size:clamp(15px,1.35vw,18px);line-height:1.55}
+    .hero-art{min-width:0;min-height:clamp(340px,38vw,455px)}
+    .hero-art .hero-burger-image{width:100%;max-width:100%;height:100%;max-height:clamp(310px,35vw,430px);object-fit:contain}
+    .section{padding-top:clamp(42px,5vw,64px);padding-bottom:clamp(42px,5vw,64px)}
+    .grid{align-items:stretch}
+    .product{min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .product-art,.product-body{min-width:0}
+    .product-art{min-height:190px}
+    .product-body{padding:clamp(13px,1.5vw,20px)}
+    .product h3{font-size:clamp(23px,2.2vw,32px);overflow-wrap:anywhere}
+    .product p{font-size:clamp(12px,1.1vw,14px)}
+    .trust-strip{width:min(100%,1180px)}
+    .how{align-items:stretch}
+    .step{min-width:0}
+  }
+  @media (min-width:851px) and (max-width:1100px){
+    .hero{padding-left:32px;padding-right:32px;min-height:480px}
+    .hero-art{min-height:340px}
+    .hero-brand-art{max-height:250px}
+    .product{min-height:185px}
+    .product-art{min-height:175px}
+  }
+  @media (min-width:1400px){
+    .hero{padding-top:68px;padding-bottom:62px}
+    .hero-art{min-height:470px}
+  }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
