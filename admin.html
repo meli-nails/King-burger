@@ -529,6 +529,56 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .dashboard-recent .panel-heading{flex-wrap:wrap}
 }
 
+
+/* Acciones juntas a la izquierda y títulos legibles en móvil */
+@media(max-width:650px){
+  .orders-heading .heading-actions{
+    left:18px!important;
+    right:auto!important;
+    bottom:16px!important;
+    width:auto!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:12px!important;
+  }
+  .orders-heading .heading-actions .hero-view-all,
+  .orders-heading .heading-actions #refreshOrders{
+    position:static!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+  }
+  .orders-heading .heading-actions .hero-view-all img{width:132px!important;height:auto!important}
+  .orders-heading .heading-actions #refreshOrders{
+    display:grid!important;
+    place-items:center!important;
+    width:42px!important;height:42px!important;
+    min-height:42px!important;padding:0!important;
+    border-radius:50%!important;font-size:25px!important;
+  }
+  .orders-heading .heading-copy{max-width:82%!important}
+  .orders-heading .heading-copy img{max-width:100%;height:auto}
+  .dashboard-stats .stat-top small{font-size:12px!important;line-height:1.25}
+  .dashboard-stats .stat b{font-size:32px!important}
+  .dashboard-stats .stat:nth-child(4) b{font-size:27px!important}
+  .dashboard-stats .stat-note{font-size:10px!important}
+  .recent-title-image{width:min(100%,220px)!important;max-height:52px!important}
+  .dashboard-recent .panel-heading{align-items:center!important}
+  .dashboard-recent .text-link img{width:112px!important;height:auto!important}
+  .dashboard-order-copy b{font-size:13px!important}
+  .dashboard-order-copy small{font-size:10px!important}
+  .dashboard-order-state{font-size:9px!important}
+}
+@media(max-width:380px){
+  .orders-heading .heading-actions{gap:9px!important}
+  .orders-heading .heading-actions .hero-view-all img{width:118px!important}
+  .orders-heading .heading-actions #refreshOrders{width:39px!important;height:39px!important;min-height:39px!important}
+  .dashboard-stats .stat-top small{font-size:11px!important}
+  .recent-title-image{width:min(100%,195px)!important}
+  .dashboard-recent .text-link img{width:100px!important}
+}
+
 </style>
 </head>
 <body>
