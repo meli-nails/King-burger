@@ -673,6 +673,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Cerrar sesión solo existe visualmente cuando hay una sesión administrativa válida */
 body:not(.admin-authenticated) #logout,
 body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+/* Altura del botón Cerrar sesión en móvil */
+@media(max-width:650px){
+  .logout-button{height:36px!important;min-height:36px!important;align-items:center!important}
+  .logout-button img{height:36px!important;width:91px!important;max-width:91px!important;object-fit:contain!important}
+}
 </style>
 </head>
 <body>
@@ -893,10 +899,3 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
 })();
 </script>
 </body></html>
-
-
-/* Aumentar 6px la altura del botón Cerrar sesión en móvil */
-@media(max-width:650px){
-  .logout-button{height:36px!important;min-height:36px!important;align-items:center!important}
-  .logout-button img{height:36px!important;width:91px!important;max-width:91px!important;object-fit:contain!important}
-}
