@@ -30,6 +30,73 @@ button,input{font:inherit}a{color:inherit}.topbar{position:sticky;top:0;z-index:
 @media(min-width:800px){.page{width:min(100% - 64px,1080px)}.tracking-hero{min-height:300px;padding:30px 28px 18px}.hero-copy{max-width:64%}.hero-title-image{max-height:235px}.hero-bike{width:34%;max-width:300px;max-height:245px}.map-card #trackingMap{height:460px}.order-layout{grid-template-columns:minmax(280px,38%) 1fr;gap:30px}.burger-photo{height:210px}.item{font-size:19px;padding:13px 0}.totals div{font-size:18px}.totals .total{font-size:28px}.totals .total strong{font-size:34px}.mobile-bottom-nav{display:none}body{padding-bottom:20px}}
 @media(max-width:560px){body{padding-bottom:82px}.nav{width:calc(100% - 26px);height:66px;gap:5px}.brand-logo{width:125px;height:58px}.nav-actions{gap:7px}.cart-button{padding:10px 12px;gap:6px;font-size:14px;white-space:nowrap}.cart-button svg{width:21px;height:21px}.menu-toggle{width:38px;height:42px}.menu-toggle svg{width:31px;height:31px}.nav-menu{top:66px}.page{width:calc(100% - 22px)}.lookup{margin:16px auto;padding:15px}.form{flex-direction:column}.form button{width:100%}.tracking-hero{min-height:210px;padding:18px 6px 8px}.hero-copy{max-width:68%}.hero-kicker{font-size:10px;letter-spacing:1.6px}.hero-title-image{max-height:175px}.hero-bike{width:36%;max-height:175px}.status-track{margin:7px 0 18px;gap:1px}.status-step:not(:last-child):after{top:17px;height:4px}.status-dot{width:36px;height:36px;border-width:3px;font-size:19px;margin-bottom:6px}.status-label{font-size:clamp(10px,2.8vw,13px);line-height:1.05}.map-card{padding:4px;border-radius:19px;margin-bottom:15px}.map-card #trackingMap{height:345px;border-radius:14px}.eta-box{left:12px;top:12px;padding:8px 10px;gap:8px;border-radius:10px}.eta-icon{width:36px;height:36px;font-size:22px}.eta-caption{font-size:12px}.eta-value{font-size:26px}.courier-card{grid-template-columns:74px minmax(0,1fr) auto;gap:11px;padding:12px;border-radius:18px;margin:15px 0;min-height:0}.courier-avatar{width:70px;height:70px;border:0;font-size:30px}.courier-title{font-size:14px}.courier-name{font-size:clamp(22px,6vw,30px);margin:4px 0 7px}.courier-sub{font-size:12px;gap:5px;flex-wrap:wrap}.courier-actions{gap:7px}.round-action{width:48px;height:48px;border-width:2px}.round-action svg{width:25px;height:25px}.order-card{padding:13px 13px 10px;border-radius:18px;margin:15px 0}.order-heading{font-size:19px;margin-bottom:6px}.order-heading-image{height:22px;max-width:min(48%,145px)}.burger-symbol{font-size:25px}.order-layout{grid-template-columns:43% 1fr;gap:8px}.burger-photo{height:138px}.item{font-size:15px;padding:8px 0}.totals div{font-size:14px}.totals .total{font-size:21px}.totals .total strong{font-size:25px}.realtime-cta{font-size:17px;padding:14px 9px;margin:17px 0 24px}.history-wrap{margin:17px 0 24px}.mobile-bottom-nav{height:74px}.mobile-nav-link{font-size:12px}.mobile-nav-link svg{width:26px;height:26px}}
 @media(max-width:370px){.brand-logo{width:108px}.cart-button{padding:9px 9px;font-size:12px}.hero-title-image{max-height:140px}.hero-bike{width:33%}.status-label{font-size:9px}.courier-card{grid-template-columns:54px minmax(0,1fr) auto;gap:8px;padding:10px}.courier-avatar{width:52px;height:52px;border:0;font-size:24px}.courier-title{font-size:12px}.courier-name{font-size:21px}.courier-sub{font-size:10px}.courier-actions{gap:5px}.round-action{width:38px;height:38px}.burger-photo{height:118px}.item{font-size:13px}}
+
+/* Presentación de escritorio: navegación horizontal y contenido con ancho controlado */
+@media (min-width:1050px){
+  .nav{position:relative}
+  .menu-toggle{display:none}
+  .nav-menu{
+    display:flex !important;
+    position:absolute;
+    top:0;
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    width:min(48%,620px);
+    height:76px;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(14px,2vw,28px);
+    padding:0;
+    background:transparent;
+    border:0;
+    pointer-events:none;
+  }
+  .nav-menu a{
+    pointer-events:auto;
+    padding:10px 4px;
+    border:0;
+    font-size:15px;
+    font-weight:600;
+    white-space:nowrap;
+    color:#e8eee4;
+    transition:color .18s ease;
+  }
+  .nav-menu a:hover{color:var(--green)}
+}
+@media (min-width:800px){
+  .page{width:min(calc(100% - 64px),1120px)}
+  .lookup{max-width:960px;padding:22px 26px}
+  .tracking-hero{min-height:310px;padding:32px clamp(28px,4vw,52px) 22px;gap:28px}
+  .hero-copy{max-width:66%}
+  .hero-title-image{max-height:245px;width:min(100%,620px)}
+  .hero-bike{width:34%;max-width:320px;max-height:255px}
+  .status-track{max-width:1000px;margin:18px auto 30px;gap:12px}
+  .status-dot{width:48px;height:48px;font-size:25px}
+  .status-step:not(:last-child):after{top:22px;height:6px}
+  .status-label{font-size:16px}
+  .map-card{margin:0 auto 24px;max-width:1120px}
+  .map-card #trackingMap{height:clamp(420px,43vw,540px)}
+  .courier-card{max-width:1060px;margin:22px auto;padding:22px 30px}
+  .order-card{max-width:1000px;padding:26px 34px}
+  .order-layout{grid-template-columns:minmax(300px,38%) minmax(0,1fr);gap:36px}
+  .burger-photo{height:230px}
+  .history-wrap{max-width:1000px;margin:24px auto 38px;padding:22px 26px}
+  .realtime-cta{max-width:1000px;margin:24px auto 32px}
+}
+@media (min-width:800px) and (max-width:1049px){
+  .nav{width:calc(100% - 48px)}
+  .nav-actions{gap:10px}
+  .cart-button{padding:11px 16px;font-size:15px}
+  .menu-toggle{width:40px;height:40px}
+  .tracking-hero{gap:16px}
+  .hero-copy{max-width:65%}
+  .hero-title-image{max-height:210px}
+  .hero-bike{width:32%;max-height:220px}
+  .courier-card{grid-template-columns:clamp(110px,16vw,155px) minmax(0,1fr) auto;gap:16px;padding:16px}
+  .round-action{width:76px;height:76px}
+}
+
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
