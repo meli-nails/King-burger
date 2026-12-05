@@ -816,6 +816,16 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     .product p{display:block!important;margin:0!important;line-height:1.15}
     .product-foot{gap:2px!important}
   }
+  
+  /* Espaciado equilibrado entre título, descripción y precio */
+  .product-body{gap:5px!important}
+  .product p{margin:1px 0 2px!important}
+  .product-foot{margin-top:0!important;gap:4px!important}
+  @media(max-width:560px){
+    .product-body{justify-content:center!important;gap:5px!important}
+    .product p{display:block!important;margin:1px 0 2px!important;line-height:1.2}
+    .product-foot{gap:4px!important}
+  }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
