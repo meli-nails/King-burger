@@ -220,7 +220,7 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
         $("#courierLiveBadge").textContent = o.driver_location_updated_at ? "GPS actualizado" : "GPS activo";
       } else {
         map.setView(dest,15);
-        if(o.order_status === "delivered"){$("#courierEta").textContent="Entrega completada.";}else{$("#courierEta").innerHTML="<img src=\"assets/Yapodesvertudestino.png\" alt=\"Ya podés ver tu destino\" loading=\"eager\">";}
+        if(o.order_status === "delivered"){$("#courierEta").textContent="Entrega completada.";}else{$("#courierEta").innerHTML="<img src=\"assets/hamburguesa-principal.png\" alt=\"Hamburguesa King Burger\" loading=\"eager\">";}
         $("#courierLiveBadge").textContent = "Esperando repartidor";
       }
     } else {
