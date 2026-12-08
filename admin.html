@@ -1025,9 +1025,18 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
       if(contact.dataset.contactAssigned==="true"){
         const result=await adminApi("create_tracking_link",{order_id:contact.dataset.contactOrder});
         if(!result.tracking_token)throw new Error(result.error||"No se pudo preparar el seguimiento.");
-        const url=new URL("seguimiento.html",window.location.href);url.searchParams.set("token",result.tracking_token);trackingUrl=url.toString();
+        const url=new URL("/seguimiento.html",window.location.origin);url.searchParams.set("token",result.tracking_token);trackingUrl=url.toString();
       }
-      const message=`Hola ${contact.dataset.contactName}, te contactamos por tu pedido #${contact.dataset.contactNumber} de King Burger.${trackingUrl?"\\n\\n📍 Podés seguir tu pedido en tiempo real desde este enlace:\\n"+trackingUrl:""}`;
+      const message=`¡Hola ${contact.dataset.contactName}! 👋
+
+Te escribimos de *King Burger* por tu pedido #${contact.dataset.contactNumber}.
+
+${trackingUrl?"📍 *Seguí tu pedido en tiempo real:*
+"+trackingUrl+"
+
+Desde ese enlace vas a poder consultar el estado de tu pedido y ver el recorrido del repartidor.":"¡Gracias por elegirnos! Si necesitás ayuda, respondé este mensaje y te asistimos."}
+
+¡Muchas gracias por tu compra! 🍔`;
       const phone=String(contact.dataset.contactPhone||"").replace(/\\D/g,"");if(!phone)throw new Error("El teléfono del cliente no es válido.");
       window.location.href="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
     }catch(err){toast(err.message||"No se pudo abrir WhatsApp.");}
