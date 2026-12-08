@@ -35,7 +35,7 @@ Los estilos y scripts de las páginas permanecen embebidos en sus HTML.
 - Política pública: `privacidad.html` (datos tratados, finalidades, proveedores, derechos y canal para solicitudes de acceso/rectificación/supresión).
 - Condiciones de compra: `terminos.html`.
 - El checkout exige una casilla de aceptación y la API la valida en servidor. Cada pedido guarda fecha y versiones de los textos aceptados.
-- En Administración → Configuración, el titular debe completar su nombre/razón social, domicilio, CUIT, correo de privacidad (o mantener operativo el WhatsApp) y horario de atención. Esos datos se muestran en las páginas legales.
+- En Administración → Configuración, el titular debe completar su nombre/razón social, domicilio, CUIT de 11 dígitos y horario de atención. La API rechaza guardar la configuración legal si faltan esos datos o si no existe un canal de contacto (WhatsApp o correo). El correo específico de privacidad es opcional si el WhatsApp del local permanece operativo. Esos datos se muestran en las páginas legales.
 - El formulario de privacidad prepara un correo o WhatsApp; no elimina registros automáticamente. El responsable debe verificar identidad, responder y ejecutar la supresión cuando proceda, respetando obligaciones legales de conservación.
 - La base de Supabase está en São Paulo, Brasil. Antes de producción, el responsable debe verificar y documentar el mecanismo jurídico apropiado para transferencias internacionales conforme a los criterios de la AAIP (por ejemplo, cláusulas contractuales modelo, según corresponda).
 - El registro ante la AAIP no se realiza desde este sitio. El responsable debe determinar si la base queda alcanzada y completar el trámite registral que corresponda.
