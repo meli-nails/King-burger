@@ -1252,7 +1252,7 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
         const categories = state.catalog?.categories || [];
         $("#categoryChips").innerHTML = "";
         let products = (state.catalog?.products || []).filter((p) => p.is_available !== false && p.available !== false);
-        if (!document.body.classList.contains("menu-page")) products = [...products].sort((a,b) => Number(Boolean(b.is_featured))-Number(Boolean(a.is_featured))).slice(0,4);
+        if (!document.body.classList.contains("menu-page")) products = [...products].sort((a,b) => Number(Boolean(b.is_featured))-Number(Boolean(a.is_featured))).slice(0,6);
         if (!products.length) {
           $("#productGrid").innerHTML = '<div class="empty"><strong>La carta está por llegar.</strong>El local todavía no cargó productos disponibles. Volvé a consultar pronto.</div>';
           return;
