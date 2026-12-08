@@ -31,7 +31,7 @@ form{display:grid;gap:12px;margin-top:15px}.field{display:grid;gap:6px}.field la
 <div class="contact-cell"><small>Titular / razón social</small><b id="legalResponsible">Cargando datos del responsable…</b></div>
 <div class="contact-cell"><small>Domicilio legal</small><b id="legalAddress">Cargando domicilio…</b></div>
 <div class="contact-cell"><small>Correo de privacidad</small><b id="privacyEmail">No informado</b></div>
-<div class="contact-cell"><small>WhatsApp del local</small><b id="privacyPhone">No informado</b></div>
+<div class="contact-cell"><small>WhatsApp del local</small><b id="privacyPhone">No informado</b></div><div class="contact-cell"><small>CUIT</small><b id="legalTaxId">No informado</b></div><div class="contact-cell"><small>Horario de atención</small><b id="supportHours">No informado</b></div>
 </div>
 <p id="controllerWarning" class="muted" style="font-size:12px">Si estos datos no aparecen, el titular debe completarlos desde Administración → Configuración antes de operar comercialmente.</p>
 <h2>2. Qué datos recopilamos</h2>
@@ -84,7 +84,7 @@ form{display:grid;gap:12px;margin-top:15px}.field{display:grid;gap:6px}.field la
 <h2>10. Autoridad de control</h2>
 <p>Si considerás que tus derechos no fueron atendidos, podés presentar una denuncia ante la Agencia de Acceso a la Información Pública (AAIP), autoridad de aplicación de la Ley 25.326. Más información en <a href="https://www.argentina.gob.ar/aaip/datospersonales/derechos" target="_blank" rel="noopener">tus derechos sobre datos personales</a>.</p>
 <h2>11. Registro de la base de datos</h2>
-<p>La inscripción registral que corresponda debe ser gestionada por el responsable de la base de datos ante la AAIP. Esta política no sustituye el trámite ni acredita que la inscripción se haya completado. El responsable debe revisar el alcance de la obligación y mantener actualizada la información registral. <a href="https://www.argentina.gob.ar/aaip/datospersonales/tramites" target="_blank" rel="noopener">Consultar los trámites del Registro Nacional de Bases de Datos Personales</a>.</p>
+<p>El artículo 21 de la Ley 25.326 contempla la inscripción de archivos, registros y bases de datos públicos y de bases privadas destinadas a proporcionar informes. La AAIP publica un procedimiento específico y explica que primero se registra al responsable y luego la base de datos. El titular debe verificar con la AAIP si la base operativa de pedidos de este comercio queda alcanzada por la obligación y, si corresponde, completar ambas instancias. Esta política no sustituye el trámite ni acredita que la inscripción se haya completado. <a href="https://www.argentina.gob.ar/aaip/datospersonales/tramites" target="_blank" rel="noopener">Consultar los trámites del Registro Nacional de Bases de Datos Personales</a>.</p>
 <h2>12. Cambios</h2>
 <p>Esta política puede actualizarse si cambian las funciones, proveedores o finalidades del tratamiento. La versión vigente y su fecha de actualización se muestran al comienzo de esta página.</p>
 <div class="links"><a href="terminos.html">Términos y Condiciones</a><a href="index.html">Volver a King Burger</a></div>
@@ -106,7 +106,7 @@ form{display:grid;gap:12px;margin-top:15px}.field{display:grid;gap:6px}.field la
    $("legalAddress").textContent=settings.legal_address||"Pendiente de completar por el titular";
    const email=settings.privacy_contact_email||settings.contact_email||"";
    $("privacyEmail").textContent=email||"No informado";
-   $("privacyPhone").textContent=settings.whatsapp_phone||"No informado";
+   $("privacyPhone").textContent=settings.whatsapp_phone||"No informado";$("legalTaxId").textContent=settings.legal_tax_id||"Pendiente de informar";$("supportHours").textContent=settings.customer_service_hours||"Pendiente de informar";
    $("controllerWarning").style.display=settings.legal_responsible_name&&settings.legal_address?"none":"block";
   }catch(error){
    $("legalResponsible").textContent="No se pudo cargar";
