@@ -875,6 +875,41 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     }
   }
 
+
+  
+  /* Refinado móvil: reducir el aire vertical del contenido de cada producto */
+  @media (max-width: 560px) {
+    #productGrid .product-body {
+      padding: 4px 6px !important;
+      justify-content: space-between !important;
+      gap: 2px !important;
+    }
+    #productGrid .product h3 {
+      margin: 0 !important;
+      line-height: .98 !important;
+    }
+    #productGrid .product p {
+      margin: 0 !important;
+      line-height: 1.08 !important;
+    }
+    #productGrid .product-foot {
+      margin: 0 !important;
+      gap: 2px !important;
+    }
+    #productGrid .price {
+      line-height: 1 !important;
+    }
+    #productGrid .add {
+      height: 27px !important;
+      min-height: 27px !important;
+    }
+  }
+  @media (max-width: 370px) {
+    #productGrid .product-body {
+      padding: 3px 5px !important;
+    }
+  }
+
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
