@@ -40,6 +40,9 @@ Los estilos y scripts de las páginas permanecen embebidos en sus HTML.
 - La base de Supabase está en São Paulo, Brasil. Antes de producción, el responsable debe verificar y documentar el mecanismo jurídico apropiado para transferencias internacionales conforme a los criterios de la AAIP (por ejemplo, cláusulas contractuales modelo, según corresponda).
 - El registro ante la AAIP no se realiza desde este sitio. El responsable debe determinar si la base queda alcanzada y completar el trámite registral que corresponda.
 - La clave Supabase `sb_publishable_...` expuesta en el navegador es una clave pública; no debe incluirse jamás una clave `service_role` ni una clave secreta en HTML. Los secretos se configuran en Edge Functions.
+- Auditoría del código actual: no se encontraron valores literales con patrones de claves secretas Supabase, Stripe, webhooks ni Google Maps. Las funciones leen los secretos de variables de entorno de Supabase. Esto no equivale a un análisis exhaustivo de todo el historial Git ni de credenciales que hayan sido publicadas y luego borradas.
+- La página de seguimiento usa un token público de CARTO para cargar mapas. Debe restringirse desde CARTO por HTTP Referer al dominio `meli-nails.github.io` y a las APIs necesarias para mapas base; no se debe copiar a un frontend una clave de servidor.
+- Supabase Security Advisor advierte que la protección de contraseñas filtradas está desactivada. Activarla en Auth → Attack Protection antes de operar con cuentas reales.
 
 ## Proyecto Supabase conectado
 
