@@ -107,7 +107,7 @@ form{display:grid;gap:12px;margin-top:15px}.field{display:grid;gap:6px}.field la
    const email=settings.privacy_contact_email||settings.contact_email||"";
    $("privacyEmail").textContent=email||"No informado";
    $("privacyPhone").textContent=settings.whatsapp_phone||"No informado";$("legalTaxId").textContent=settings.legal_tax_id||"Pendiente de informar";$("supportHours").textContent=settings.customer_service_hours||"Pendiente de informar";
-   $("controllerWarning").style.display=settings.legal_responsible_name&&settings.legal_address?"none":"block";
+   $("controllerWarning").style.display=settings.legal_responsible_name&&settings.legal_address&&settings.legal_tax_id&&settings.customer_service_hours?"none":"block";
   }catch(error){
    $("legalResponsible").textContent="No se pudo cargar";
    $("legalAddress").textContent="No se pudo cargar";
