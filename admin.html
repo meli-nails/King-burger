@@ -1031,13 +1031,10 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 
 Te escribimos de *King Burger* por tu pedido #${contact.dataset.contactNumber}.
 
-${trackingUrl?"📍 *Seguí tu pedido en tiempo real:*
-"+trackingUrl+"
-
-Desde ese enlace vas a poder consultar el estado de tu pedido y ver el recorrido del repartidor.":"¡Gracias por elegirnos! Si necesitás ayuda, respondé este mensaje y te asistimos."}
+${trackingUrl?"📍 *Seguí tu pedido en tiempo real:*\n"+trackingUrl+"\n\nDesde ese enlace vas a poder consultar el estado de tu pedido y ver el recorrido del repartidor.":"¡Gracias por elegirnos! Si necesitás ayuda, respondé este mensaje y te asistimos."}
 
 ¡Muchas gracias por tu compra! 🍔`;
-      const phone=String(contact.dataset.contactPhone||"").replace(/\\D/g,"");if(!phone)throw new Error("El teléfono del cliente no es válido.");
+      const phone=String(contact.dataset.contactPhone||"").replace(/\D/g,"");if(!phone)throw new Error("El teléfono del cliente no es válido.");
       window.location.href="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
     }catch(err){toast(err.message||"No se pudo abrir WhatsApp.");}
     finally{contact.disabled=false;contact.textContent=old;}
