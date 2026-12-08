@@ -7,6 +7,8 @@ Proyecto independiente. Frontend estático en HTML, CSS y JavaScript embebidos; 
 - Tienda: https://meli-nails.github.io/King-burger/
 - Panel: https://meli-nails.github.io/King-burger/admin.html
 - Seguimiento: https://meli-nails.github.io/King-burger/seguimiento.html
+- Privacidad: https://meli-nails.github.io/King-burger/privacidad.html
+- Términos: https://meli-nails.github.io/King-burger/terminos.html
 - Repartidores: https://meli-nails.github.io/King-burger/delivery.html
 - Repositorio: https://github.com/meli-nails/King-burger
 
@@ -27,6 +29,17 @@ Proyecto independiente. Frontend estático en HTML, CSS y JavaScript embebidos; 
 - `scripts/check-syntax.mjs`: validación de sintaxis JavaScript de las cuatro páginas HTML.
 
 Los estilos y scripts de las páginas permanecen embebidos en sus HTML.
+
+## Privacidad, condiciones y protección de datos
+
+- Política pública: `privacidad.html` (datos tratados, finalidades, proveedores, derechos y canal para solicitudes de acceso/rectificación/supresión).
+- Condiciones de compra: `terminos.html`.
+- El checkout exige una casilla de aceptación y la API la valida en servidor. Cada pedido guarda fecha y versiones de los textos aceptados.
+- En Administración → Configuración, el titular debe completar su nombre/razón social, domicilio, CUIT, correo de privacidad (o mantener operativo el WhatsApp) y horario de atención. Esos datos se muestran en las páginas legales.
+- El formulario de privacidad prepara un correo o WhatsApp; no elimina registros automáticamente. El responsable debe verificar identidad, responder y ejecutar la supresión cuando proceda, respetando obligaciones legales de conservación.
+- La base de Supabase está en São Paulo, Brasil. Antes de producción, el responsable debe verificar y documentar el mecanismo jurídico apropiado para transferencias internacionales conforme a los criterios de la AAIP (por ejemplo, cláusulas contractuales modelo, según corresponda).
+- El registro ante la AAIP no se realiza desde este sitio. El responsable debe determinar si la base queda alcanzada y completar el trámite registral que corresponda.
+- La clave Supabase `sb_publishable_...` expuesta en el navegador es una clave pública; no debe incluirse jamás una clave `service_role` ni una clave secreta en HTML. Los secretos se configuran en Edge Functions.
 
 ## Proyecto Supabase conectado
 
