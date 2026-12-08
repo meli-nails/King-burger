@@ -1023,6 +1023,19 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
 
 
 #categoryChips{display:none!important}.add{width:auto;min-width:112px;height:36px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}.add-cart-icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.home-menu-more{display:flex;justify-content:center;margin:20px 0 0}.home-menu-more a{display:inline-flex;align-items:center;gap:10px;padding:11px 24px;border-radius:999px;background:var(--green);color:#11170b;font-weight:900;text-decoration:none}@media(max-width:560px){#productGrid .product{height:132px!important;min-height:132px!important;max-height:132px!important}#productGrid .product-art{overflow:visible!important}#productGrid .product-art img{width:136%!important;height:136%!important;max-width:none!important;object-fit:contain!important;transform:scale(1.04)!important}#productGrid .product-body{padding:15px 6px 7px!important;justify-content:flex-start!important;gap:8px!important}#productGrid .product h3{font-family:'Bangers',cursive!important;font-size:clamp(16px,4.6vw,20px)!important;font-weight:400!important;line-height:1.02!important;letter-spacing:.25px!important;text-transform:uppercase;-webkit-line-clamp:2!important;line-clamp:2!important}#productGrid .product-foot{margin-top:auto!important;gap:7px!important}#productGrid .price{font-family:'Bangers',cursive!important;font-size:clamp(17px,4.8vw,21px)!important;line-height:1!important}#productGrid .add{width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;padding:0 5px!important;font-size:12px!important;gap:5px!important}#productGrid .add-cart-icon{width:17px!important;height:17px!important}}@media(max-width:370px){#productGrid .product{height:124px!important;min-height:124px!important;max-height:124px!important}#productGrid .product h3{font-size:15px!important}#productGrid .product-body{padding:12px 4px 6px!important}}
+
+/* Capas de las tarjetas: la información siempre queda delante de la foto */
+@media(max-width:560px){
+  #productGrid .product{position:relative!important;display:block!important;isolation:isolate!important;overflow:hidden!important}
+  #productGrid .product-art{position:absolute!important;inset:0 auto 0 0!important;width:66%!important;height:100%!important;z-index:1!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;padding:0!important;background:transparent!important;pointer-events:none!important}
+  #productGrid .product-art img{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:left center!important;transform:scale(1.12)!important}
+  #productGrid .product-body{position:absolute!important;z-index:3!important;top:0!important;right:0!important;bottom:0!important;width:52%!important;height:100%!important;box-sizing:border-box!important;padding:12px 7px 7px 3px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:7px!important;background:linear-gradient(90deg,rgba(8,15,8,.12),rgba(8,15,8,.88) 20%,rgba(8,15,8,.96))!important;overflow:hidden!important}
+  #productGrid .product h3,#productGrid .price,#productGrid .add{position:relative!important;z-index:4!important}
+  #productGrid .product h3{margin:0!important;line-height:1.02!important}
+  #productGrid .product-foot{margin-top:auto!important;display:flex!important;flex-direction:column!important;gap:7px!important}
+  #productGrid .price{white-space:nowrap!important}
+}
+
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
