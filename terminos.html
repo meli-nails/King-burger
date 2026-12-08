@@ -22,7 +22,9 @@ main{padding:42px 0 70px}.eyebrow{color:var(--green);font-size:10px;font-weight:
 <p class="updated">Última actualización: 8 de diciembre de 2026 · Versión 2026-12-08</p>
 <div class="panel notice"><strong>Importante</strong><p>Enviar un pedido desde la web significa que estás realizando una solicitud de compra. El pedido queda confirmado cuando King Burger lo acepta y te comunica la confirmación por el canal de contacto informado.</p></div>
 <h2>1. Identificación del comercio y aceptación</h2>
-<p>La tienda online es operada por King Burger. Al navegar, realizar un pedido o utilizar sus funciones, aceptás estas condiciones y la <a href="privacidad.html">Política de Privacidad</a>. Antes de enviar un pedido deberás aceptar expresamente ambos documentos.</p>
+<p>La tienda online es operada comercialmente por King Burger. Los datos del proveedor responsable, domicilio, CUIT y canales de atención son los informados por el titular en la configuración del negocio y se publican a continuación.</p>
+<div class="panel"><p><strong>Titular / razón social:</strong> <span id="sellerName">Pendiente de completar</span></p><p><strong>Domicilio:</strong> <span id="sellerAddress">Pendiente de completar</span></p><p><strong>CUIT:</strong> <span id="sellerTaxId">Pendiente de completar</span></p><p><strong>WhatsApp:</strong> <span id="sellerPhone">Pendiente de completar</span></p><p><strong>Correo de atención:</strong> <span id="sellerEmail">No informado</span></p><p><strong>Horario de atención:</strong> <span id="sellerHours">Pendiente de completar</span></p></div>
+<p>Al navegar, realizar un pedido o utilizar sus funciones, aceptás estas condiciones y la <a href="privacidad.html">Política de Privacidad</a>. Antes de enviar un pedido deberás aceptar expresamente ambos documentos.</p>
 <h2>2. Cómo se realiza y confirma un pedido</h2>
 <ol>
 <li>Seleccionás productos y adicionales disponibles, revisás el carrito y completás los datos de entrega.</li>
@@ -31,7 +33,7 @@ main{padding:42px 0 70px}.eyebrow{color:var(--green);font-size:10px;font-weight:
 <li>Si algún producto no está disponible, hay un dato incorrecto o no se puede cubrir la dirección, el local podrá contactarte para ofrecer una alternativa o rechazar la solicitud. No se sustituirá un producto sin tu aceptación.</li>
 </ol>
 <h2>3. Productos, precios y total</h2>
-<p>Los productos, descripciones, opciones y precios publicados son los que se muestran en la tienda al momento de armar y enviar la solicitud. Antes de confirmar, revisá el subtotal, el costo de envío y el total. El comercio respetará el importe informado al aceptar el pedido. Si se detecta un error manifiesto de publicación o una modificación necesaria antes de la aceptación, se te informará y se solicitará tu conformidad; no se aplicará un precio distinto sin comunicarlo.</p>
+<p>Los productos, características, opciones y precios exhibidos forman parte de la oferta y la publicidad del comercio en los términos de los artículos 7 y 8 de la Ley 24.240 y normas aplicables. El resumen previo al envío muestra subtotal, costo de envío y total. El comercio no aplicará silenciosamente un precio distinto ni sustituirá productos sin informarte y obtener tu conformidad cuando corresponda. La revisión de disponibilidad y cobertura antes de la aceptación del pedido no autoriza a desconocer las obligaciones legales sobre ofertas y precios publicados.</p>
 <p>Las fotografías son ilustrativas. La presentación puede variar sin modificar la composición esencial del producto anunciado.</p>
 <h2>4. Entrega, cobertura y tiempos estimados</h2>
 <p>La tienda opera bajo modalidad de delivery, salvo que el sitio indique expresamente otra opción. El costo de envío se informa en el carrito y en el resumen del pedido; actualmente la web muestra un importe fijo de $1.000 ARS. El local revisará si puede realizar la entrega en la dirección y ubicación marcadas.</p>
@@ -55,11 +57,14 @@ main{padding:42px 0 70px}.eyebrow{color:var(--green);font-size:10px;font-weight:
 <h2>10. Datos personales</h2>
 <p>Los datos que ingreses se utilizan para gestionar el pedido y sus etapas, de acuerdo con la <a href="privacidad.html">Política de Privacidad</a>. No se venden ni se destinan a publicidad propia. Allí se explican los datos solicitados, los proveedores que intervienen y cómo ejercer tus derechos.</p>
 <h2>11. Atención al cliente</h2>
-<p>Para consultas sobre un pedido, utilizá el WhatsApp de contacto publicado por King Burger o el canal indicado al momento de la compra. Incluí el número de pedido para facilitar su localización.</p>
+<p>Para consultas sobre un pedido, utilizá el WhatsApp o correo de contacto publicados en esta página. Incluí el número de pedido para facilitar su localización. El horario de atención informado por el comercio debe mantenerse actualizado y cubrir, como mínimo, los días y horarios de operación comercial que correspondan según la normativa aplicable.</p>
 <h2>12. Cambios de estas condiciones</h2>
 <p>Estas condiciones podrán actualizarse cuando cambien los servicios, precios, procesos o requisitos legales. La versión y fecha vigentes se publican al inicio de esta página. Los pedidos ya aceptados se regirán por las condiciones informadas al momento de su aceptación, sin perjuicio de normas obligatorias aplicables.</p>
 <div class="links"><a href="privacidad.html">Política de Privacidad</a><a href="index.html">Volver a King Burger</a></div>
 </main>
 <footer class="footer"><div class="shell">King Burger · Términos y Condiciones · 2026</div></footer>
+<script>
+(()=>{const API="https://fruuhaoszcdrknrmrpgh.supabase.co/functions/v1/store-api";const KEY="sb_publishable_366PKsbArc-MrcTqVL-n-w_CwDqOSBz";fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({action:"catalog"})}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const s=d.settings||{};const values={sellerName:s.legal_responsible_name||"Pendiente de completar",sellerAddress:s.legal_address||"Pendiente de completar",sellerTaxId:s.legal_tax_id||"Pendiente de completar",sellerPhone:s.whatsapp_phone||"Pendiente de completar",sellerEmail:s.privacy_contact_email||s.contact_email||"No informado",sellerHours:s.customer_service_hours||"Pendiente de completar"};Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});}).catch(()=>{});})();
+</script>
 </body>
 </html>
