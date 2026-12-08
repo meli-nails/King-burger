@@ -910,6 +910,117 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     }
   }
 
+
+  
+  /* KING BURGER — tarjetas móviles siguiendo el diseño de referencia */
+  @media (max-width: 560px) {
+    #productGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 9px !important;
+    }
+    #productGrid .product {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      grid-template-rows: 1fr !important;
+      height: 120px !important;
+      min-height: 120px !important;
+      max-height: 120px !important;
+      border-radius: 15px !important;
+      overflow: hidden !important;
+    }
+    #productGrid .product-art {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      padding: 3px !important;
+      display: grid !important;
+      place-items: center !important;
+      background: radial-gradient(circle at 50% 55%, #26391d 0%, #101510 78%) !important;
+    }
+    #productGrid .product-art img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+    }
+    #productGrid .product-body {
+      grid-column: 2 !important;
+      grid-row: 1 !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      height: 100% !important;
+      padding: 7px 6px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: stretch !important;
+      gap: 5px !important;
+      overflow: hidden !important;
+    }
+    #productGrid .product h3 {
+      margin: 0 !important;
+      width: 100% !important;
+      font-size: clamp(13px, 3.8vw, 16px) !important;
+      line-height: 1.02 !important;
+      letter-spacing: 0 !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical !important;
+      -webkit-line-clamp: 2 !important;
+      line-clamp: 2 !important;
+      overflow: hidden !important;
+    }
+    #productGrid .product p {
+      display: none !important;
+    }
+    #productGrid .product-foot {
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 5px !important;
+    }
+    #productGrid .price {
+      display: block !important;
+      font-size: clamp(14px, 4vw, 17px) !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+    }
+    #productGrid .add {
+      width: 100% !important;
+      min-width: 0 !important;
+      height: 28px !important;
+      min-height: 28px !important;
+      padding: 0 4px !important;
+      border-radius: 999px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 3px !important;
+      font-size: 11px !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+    }
+  }
+  @media (max-width: 370px) {
+    #productGrid .product {
+      height: 112px !important;
+      min-height: 112px !important;
+      max-height: 112px !important;
+    }
+    #productGrid .product-body {
+      padding: 5px 4px !important;
+      gap: 4px !important;
+    }
+    #productGrid .product h3 { font-size: 12px !important; }
+    #productGrid .price { font-size: 14px !important; }
+    #productGrid .add { font-size: 10px !important; height: 26px !important; min-height: 26px !important; }
+  }
+
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
