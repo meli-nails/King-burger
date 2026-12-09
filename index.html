@@ -1156,6 +1156,31 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
   .hero-art .hero-burger-image{transform:rotate(-0.3deg) scale(1.15) translate(-32px,-14px)!important}
   @media(min-width:561px){.hero-delivery .hero-phone-image{width:170px!important;max-height:30px!important}}
 </style>
+
+<style id="ajuste-compacto-inicio">
+  /* Ajustes solicitados: CTA, teléfono, título del menú y separación vertical */
+  @media(max-width:560px){
+    .hero-order-image-link{width:min(158px,58vw)!important}
+    .hero-order-image{max-height:44px!important}
+    .hero-delivery{margin-top:7px!important}
+    .hero-delivery .hero-phone-image{
+      width:min(128px,38vw)!important;
+      max-height:23px!important;
+      transform:translate(12px,2px)!important;
+    }
+    .hero{min-height:0!important;padding-bottom:5px!important}
+    #menu.section{padding-top:0!important;padding-bottom:12px!important}
+    #menu .section-head .menu-intro-image{
+      width:220px!important;
+      max-width:76vw!important;
+      max-height:52px!important;
+      margin-top:0!important;
+    }
+    #menu .section-head{margin-bottom:10px!important}
+    #menu .section-head h2{font-size:clamp(35px,9.5vw,43px)!important}
+  }
+</style>
+
 </head>
 <body>
   <header class="topbar">
