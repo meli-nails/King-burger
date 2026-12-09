@@ -1201,6 +1201,37 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
   .hero-art .hero-burger-image{
     transform:rotate(-0.3deg) scale(1.16) translate(-32px,-14px)!important;
   }
+
+  /* King Burger — ajuste fino de tarjetas móviles según referencia */
+  @media(max-width:560px){
+    #menu.section{padding-top:22px;padding-bottom:16px}
+    #menu .section-head{margin-bottom:12px}
+    #menu .section-head .menu-title-image{max-height:96px}
+    #menu .section-head .menu-intro{font-size:14px;margin-top:3px}
+    #menu .grid{gap:9px}
+    #menu .product{
+      height:126px;
+      min-height:126px;
+      grid-template-columns:1fr 1fr;
+      border-width:2px;
+      border-radius:13px;
+    }
+    #menu .product-art{min-height:0;padding:2px}
+    #menu .product-art img{object-fit:cover}
+    #menu .product-body{padding:8px 6px;gap:4px;justify-content:space-evenly}
+    #menu .product h3{font-size:clamp(17px,4.7vw,21px);line-height:.94;letter-spacing:.2px}
+    #menu .product-foot{gap:4px}
+    #menu .price{font-size:clamp(17px,4.8vw,21px)}
+    #menu .add{height:29px;font-size:11px;padding:0 5px}
+    #menu .tag{font-size:7px;padding:3px 4px}
+  }
+  @media(max-width:370px){
+    #menu .product{height:120px;min-height:120px}
+    #menu .product h3{font-size:16px}
+    #menu .price{font-size:16px}
+    #menu .add{height:27px;font-size:10px}
+  }
+
 </style>
 
 </head>
