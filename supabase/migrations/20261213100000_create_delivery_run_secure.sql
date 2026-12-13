@@ -25,7 +25,7 @@ begin
   if p_driver_id is null or p_order_ids is null
      or cardinality(p_order_ids) < 2 or cardinality(p_order_ids) > 15
      or array_position(p_order_ids, null) is not null
-     or (select count(distinct x) from unnest(p_order_ids) x) <> cardinality(p_order_ids) then
+     or (select count(distinct value) from unnest(p_order_ids) as ids(value)) <> cardinality(p_order_ids) then
     raise exception using errcode = '22023', message = 'invalid_delivery_run';
   end if;
 
