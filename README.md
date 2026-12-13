@@ -26,7 +26,7 @@ Proyecto independiente. Frontend estático en HTML, CSS y JavaScript embebidos; 
 - Supabase Storage bucket público `product-images`: el panel permite subir fotos JPG/PNG/WebP/AVIF hasta 5 MB; la lectura de imágenes es pública y las cargas requieren una sesión de administrador activo.
 - `database/bootstrap.sql`: snapshot SQL para reconstruir el esquema en un proyecto Supabase NUEVO.
 - `database/link-owner.sql`: vinculación idempotente de la cuenta propietaria.
-- `scripts/check-syntax.mjs`: validación de sintaxis JavaScript de las cuatro páginas HTML.
+- `scripts/check-syntax.mjs`: validación de sintaxis JavaScript de las siete páginas HTML y las cuatro Edge Functions.
 
 Los estilos y scripts de las páginas permanecen embebidos en sus HTML.
 
