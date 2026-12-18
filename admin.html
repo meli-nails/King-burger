@@ -766,7 +766,7 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
     <section class="page" id="page-orders">
       <div class="page-head orders-heading">
         <div class="heading-copy"><div class="eyebrow attention-image"><img src="assets/atenciondiaria.png" alt="Atención diaria"></div></div>
-        <div class="form-actions heading-actions"><select id="orderFilter" aria-label="Filtrar pedidos"><option value="">Ver todos</option><option value="pending">Nuevos por confirmar</option><option value="confirmed">Confirmados</option><option value="preparing">En preparación</option><option value="ready">Listos para entregar</option><option value="on_the_way">En camino</option><option value="delivered">Entregados</option><option value="cancelled">Cancelados</option></select><button class="hero-view-all" type="button" data-show-orders aria-label="Ver todos los pedidos"><img src="assets/vertodososcuro.png" alt="Ver todos"></button><button class="btn" id="refreshOrders" aria-label="Actualizar pedidos">↻</button></div>
+        <div class="form-actions heading-actions"><select id="orderFilter" aria-label="Filtrar pedidos"><option value="">Ver todos</option><option value="pending">Nuevos por confirmar</option><option value="confirmed">Confirmados</option><option value="ready">Listos para entregar</option><option value="on_the_way">En camino</option><option value="delivered">Entregados</option><option value="cancelled">Cancelados</option></select><button class="hero-view-all" type="button" data-show-orders aria-label="Ver todos los pedidos"><img src="assets/vertodososcuro.png" alt="Ver todos"></button><button class="btn" id="refreshOrders" aria-label="Actualizar pedidos">↻</button></div>
       </div>
 
       <div class="stats order-stats dashboard-stats">
@@ -845,7 +845,7 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
   const money=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(Number(n||0));
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const labels={pending:"Nuevo",confirmed:"Confirmado",preparing:"En preparación",ready:"Listo para entregar",on_the_way:"En camino",delivered:"Entregado",cancelled:"Cancelado"};
-  const adminTransitions={pending:["confirmed","cancelled"],confirmed:["preparing","cancelled"],preparing:["ready","cancelled"],ready:["cancelled"],on_the_way:["cancelled"],delivered:[],cancelled:[]};
+  const adminTransitions={pending:["confirmed","cancelled"],confirmed:["ready","cancelled"],preparing:["ready","cancelled"],ready:["cancelled"],on_the_way:["cancelled"],delivered:[],cancelled:[]};
   const workflowHints={pending:"Revisá los productos, la dirección y el pago. Después confirmá el pedido.",confirmed:"Cuando cocina comience a prepararlo, tocá Enviar a cocina.",preparing:"Cuando la hamburguesa esté preparada y lista para salir, tocá Marcar como listo.",ready:"Elegí un repartidor para que retire el pedido y lo lleve al cliente.",on_the_way:"El repartidor ya inició la entrega. Su ubicación puede verse desde el seguimiento del pedido.",delivered:"Entrega completada. Este pedido ya está finalizado.",cancelled:"Este pedido fue cancelado."};
   const state={session:null,admin:null,products:[],categories:[],addons:[],options:[],settings:null,previewUrl:null,drivers:[],seenDeliveryIncidents:new Set(),incidentWatchInitialized:false};
   function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3300);}
@@ -872,8 +872,8 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
   function orderCard(o){
     const products=(o.order_items||[]).map(i=>`<div>${i.quantity} × ${esc(i.product_name)}${(i.order_item_addons||[]).length? ` <span class="muted">(+ ${i.order_item_addons.map(a=>esc(a.addon_name)).join(", ")})</span>`:""}</div>`).join("");
     const current=o.order_status;
-    const nextStatus={pending:"confirmed",confirmed:"preparing",preparing:"ready"}[current]||"";
-    const nextLabel={pending:"Confirmar pedido",confirmed:"Enviar a cocina",preparing:"Marcar como listo"}[current]||"";
+    const nextStatus={pending:"confirmed",confirmed:"ready",preparing:"ready"}[current]||"";
+    const nextLabel={pending:"Confirmar pedido",confirmed:"Marcar como listo",preparing:"Marcar como listo"}[current]||"";
     const statusClass=current==="pending"?"new":(["delivered"].includes(current)?"done":(["cancelled"].includes(current)?"cancel":""));
     const canAssign=current==="ready"&&!o.assigned_driver_id;
     const canCancel=(adminTransitions[current]||[]).includes("cancelled");
