@@ -768,11 +768,11 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 </style>
 
 <style id="kb-universal-loading">
-.kb-img-pending{background:linear-gradient(105deg,#111812 15%,#33452a 38%,#111812 62%);background-size:220% 100%;animation:kbImgShimmer 1.05s ease-in-out infinite;opacity:.38;filter:blur(2px);transition:opacity .55s ease,filter .55s ease}
-.kb-img-ready{opacity:1;filter:blur(0);animation:kbImageReveal .62s cubic-bezier(.2,.75,.25,1) both}
-.kb-img-failed{opacity:1;filter:none;background:none;animation:none}
+.kb-img-pending{background:linear-gradient(105deg,#111812 15%,#33452a 38%,#111812 62%);background-size:220% 100%;animation:kbImgShimmer 1.05s ease-in-out infinite;opacity:.35;transition:opacity .55s ease}
+.kb-img-ready{opacity:1;animation:kbImageReveal .62s cubic-bezier(.2,.75,.25,1) both}
+.kb-img-failed{opacity:1;background:none;animation:none}
 @keyframes kbImgShimmer{to{background-position:-220% 0}}
-@keyframes kbImageReveal{from{opacity:.35;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
+@keyframes kbImageReveal{from{opacity:.35}to{opacity:1}}
 .kb-scroll-reveal{opacity:0!important;filter:blur(7px)!important;transform:none!important;transition:opacity .72s cubic-bezier(.2,.7,.2,1),filter .72s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--kb-reveal-delay,0ms)!important;will-change:opacity,filter}
 .kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:blur(0)!important;transform:none!important;will-change:auto}
 #kb-legal-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#050805;color:#fff;transition:opacity .45s ease,visibility .45s ease}
@@ -782,7 +782,7 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 #kb-legal-loader strong{display:block;color:#a6ff00;font-family:Anton,Impact,sans-serif;font-size:25px;letter-spacing:2px;text-transform:uppercase}
 #kb-legal-loader small{display:block;margin-top:7px;color:#c4cbbf;letter-spacing:1px}
 @keyframes kbLegalSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;filter:none;opacity:.7;transition:none}.kb-img-ready{animation:none;filter:none}.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}#kb-legal-loader .kb-legal-spinner{animation:none}}
+@media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;opacity:.7;transition:none}.kb-img-ready{animation:none}.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}#kb-legal-loader .kb-legal-spinner{animation:none}}
 </style>
 </head>
 <body>
@@ -1138,17 +1138,16 @@ if(document.readyState==="complete")begin();else window.addEventListener("load",
 </script>
 <script id="kb-universal-image-loader">
 (()=> {
- const sourceOf=img=>img.currentSrc||img.src||img.getAttribute("src")||"";
+ const sourceOf=img=>(img.getAttribute("src")||"")+"|"+(img.getAttribute("srcset")||"");
  const finish=(img,ok)=>{img.classList.remove("kb-img-pending");img.classList.add(ok?"kb-img-ready":"kb-img-failed");img.dataset.kbImageState=ok?"ready":"failed";};
  const prepare=img=>{
   if(!(img instanceof HTMLImageElement))return;
   const source=sourceOf(img);
-  if(!source)return;
+  if(source==="|")return;
   if(img.dataset.kbImageSource===source&&(img.dataset.kbImageState==="pending"||img.dataset.kbImageState==="ready"))return;
   img.dataset.kbImageSource=source;img.dataset.kbImageState="pending";
   img.classList.remove("kb-img-ready","kb-img-failed");img.classList.add("kb-img-pending");
-  if(img.complete&&img.naturalWidth>0){finish(img,true);return;}
-  if(img.complete&&img.loading!=="lazy"&&img.currentSrc){finish(img,false);return;}
+  if(img.complete){finish(img,img.naturalWidth>0);return;}
   if(!img.dataset.kbImageListeners){
    img.dataset.kbImageListeners="1";
    img.addEventListener("load",()=>{if(sourceOf(img)===img.dataset.kbImageSource)finish(img,true);});
