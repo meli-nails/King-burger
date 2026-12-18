@@ -971,7 +971,7 @@
 #categoryChips{display:none!important}.add{width:auto;min-width:112px;height:36px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}.add-cart-icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.home-menu-more{display:flex;justify-content:center;margin:20px 0 0}.home-menu-more a{display:inline-flex;align-items:center;gap:10px;padding:11px 24px;border-radius:999px;background:var(--green);color:#11170b;font-weight:900;text-decoration:none}@media(max-width:560px){#productGrid .product{height:132px!important;min-height:132px!important;max-height:132px!important}#productGrid .product-art{overflow:visible!important}#productGrid .product-art img{width:116%!important;height:116%!important;max-width:none!important;object-fit:contain!important}#productGrid .product-body{padding:7px 6px!important;justify-content:flex-start!important;gap:8px!important}#productGrid .product h3{font-family:'Bangers',cursive!important;font-size:clamp(16px,4.6vw,20px)!important;font-weight:400!important;line-height:1.02!important;letter-spacing:.25px!important;text-transform:uppercase;-webkit-line-clamp:2!important;line-clamp:2!important}#productGrid .product-foot{margin-top:auto!important;gap:7px!important}#productGrid .price{font-family:'Bangers',cursive!important;font-size:clamp(17px,4.8vw,21px)!important;line-height:1!important}#productGrid .add{width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;padding:0 5px!important;font-size:12px!important;gap:5px!important}#productGrid .add-cart-icon{width:17px!important;height:17px!important}}@media(max-width:370px){#productGrid .product{height:124px!important;min-height:124px!important;max-height:124px!important}#productGrid .product h3{font-size:15px!important}#productGrid .product-body{padding:6px 4px!important}}
 
 /* Página independiente con el catálogo completo */
-.menu-page .hero,.menu-page .trust-image-section,.menu-page .order-cta,.menu-page #como-pedir,.menu-page .home-menu-more{display:none!important}.menu-page #menu{padding-top:26px;min-height:75vh}.menu-page .section-head{margin-bottom:18px}.menu-page .mobile-bottom-nav{z-index:1000}
+.menu-page .hero,.menu-page .trust-image-section,.menu-page .order-cta,.menu-page #como-pedir,.menu-page .home-menu-more{display:none!important}.menu-page #menu{padding-top:26px;min-height:75vh}.menu-page .section-head{margin-bottom:18px}.menu-page .mobile-bottom-nav{z-index:70}
 @media(max-width:560px){.menu-page #menu{padding-top:18px}.menu-page #productGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}}
 
 /* Ajuste fino individual de tamaño de imágenes */
@@ -1042,8 +1042,15 @@
 </style>
 
 <style id="kb-product-modal-mobile-fix">
-  /* El modal de personalización debe quedar por encima de la navegación fija. */
-  #productModal { z-index: 1101; }
+  /* Mantener la misma jerarquía de capas que index.html:
+     navegación 70, modales 80, carrito 85 y avisos 100+. */
+  .mobile-bottom-nav { z-index: 70; }
+  .modal { z-index: 80; }
+  .cart-drawer { z-index: 85; }
+  .kb-cookie-notice { z-index: 120; }
+  #cartToast { z-index: 100 !important; }
+
+  /* La personalización conserva scroll interno y su botón accesible. */
   #productModal .modal-card {
     max-height: min(90vh, 760px);
     max-height: min(90dvh, 760px);
@@ -1060,49 +1067,7 @@
     padding-bottom: 15px;
     box-shadow: 0 -10px 18px #0b100b;
   }
-  /* El aviso de producto agregado debe quedar por encima de la navegación móvil. */
-  #cartToast { z-index: 1200 !important; }
   @media (max-width: 560px) {
-    /* Jerarquía global: cualquier capa flotante debe mostrarse sobre la navegación inferior. */
-    .mobile-bottom-nav { z-index: 1000 !important; }
-    .modal { z-index: 1100 !important; }
-    .cart-drawer { z-index: 1102 !important; }
-    .kb-cookie-notice { z-index: 1103 !important; }
-    #productModal, #checkoutModal { z-index: 1101 !important; }
-    #cartToast { z-index: 1200 !important; }
-
-    /* Checkout: permitir recorrer todo el formulario en pantallas móviles. */
-    #checkoutModal {
-      align-items: flex-start;
-      justify-content: center;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      padding: 12px 8px calc(104px + env(safe-area-inset-bottom));
-      z-index: 1101;
-    }
-    #checkoutModal .modal-card {
-      width: 100%;
-      max-height: none;
-      height: auto;
-      overflow: visible;
-      flex: 0 0 auto;
-      margin: 0 auto;
-    }
-    /* Al registrar el pedido, centrar la confirmación en pantalla; el formulario conserva su scroll. */
-    #checkoutModal:has(#checkoutResult.show) {
-      align-items: center;
-      justify-content: center;
-      padding-top: 12px;
-      padding-bottom: calc(82px + env(safe-area-inset-bottom));
-    }
-    #checkoutModal:has(#checkoutResult.show) .modal-card {
-      max-height: calc(100dvh - 106px - env(safe-area-inset-bottom));
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    body:has(#checkoutModal.open) { overflow: hidden; }
     #cartToast { bottom: calc(70px + env(safe-area-inset-bottom) + 14px) !important; }
     body:has(#productModal.open) { overflow: hidden; }
     #productModal {
