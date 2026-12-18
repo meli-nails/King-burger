@@ -1961,5 +1961,18 @@
  observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset"]});
 })();
 </script>
+
+<style id="kb-ajuste-telefono-fondo-final">
+  /* Teléfono 2 px más a la derecha y fondo izquierdo ligeramente más angosto */
+  .hero-delivery .hero-phone-image{transform:translate(2px,3px)!important}
+  @media(max-width:560px){
+    .hero-delivery .hero-phone-image{transform:translate(36px,2px)!important}
+    .hero-copy::before{right:52%!important}
+  }
+  @media(min-width:561px){
+    .hero-copy::before{right:16%!important}
+  }
+</style>
+
 </body>
 </html>
