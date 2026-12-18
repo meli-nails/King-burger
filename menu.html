@@ -1063,6 +1063,14 @@
   /* El aviso de producto agregado debe quedar por encima de la navegación móvil. */
   #cartToast { z-index: 1200 !important; }
   @media (max-width: 560px) {
+    /* Jerarquía global: cualquier capa flotante debe mostrarse sobre la navegación inferior. */
+    .mobile-bottom-nav { z-index: 1000 !important; }
+    .modal { z-index: 1100 !important; }
+    .cart-drawer { z-index: 1102 !important; }
+    .kb-cookie-notice { z-index: 1103 !important; }
+    #productModal, #checkoutModal { z-index: 1101 !important; }
+    #cartToast { z-index: 1200 !important; }
+
     /* Checkout: permitir recorrer todo el formulario en pantallas móviles. */
     #checkoutModal {
       align-items: flex-start;
