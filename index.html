@@ -1272,35 +1272,15 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     .hero-copy::before{inset:-24px -12px -28px -24px}
   }
 
-
-  /* Fondo izquierdo del hero: panel opaco, nítido y ligeramente más alto */
-  .hero-copy{
-    position:relative!important;
-    isolation:isolate!important;
-    background:#071006!important;
-    border:2px solid #a6ff00!important;
-    box-shadow:8px 8px 0 #020402, 0 0 24px #a6ff0030!important;
-    padding:32px 24px!important;
-  }
+  /* Restaurar el arte original del fondo del hero, nítido y un poco más alto */
   .hero-copy::before{
-    content:"";
-    position:absolute;
-    z-index:-1;
-    pointer-events:none;
-    inset:0!important;
-    background:#071006!important;
-    opacity:1!important;
-    filter:none!important;
-    backdrop-filter:none!important;
+    inset:-30px -18px -38px -34px;
+    opacity:1;
+    filter:none;
+    backdrop-filter:none;
   }
   @media(max-width:560px){
-    .hero-copy{
-      width:73%;
-      max-width:73%;
-      padding:18px 10px!important;
-      border-width:1px;
-      box-shadow:5px 5px 0 #020402, 0 0 16px #a6ff0025!important;
-    }
+    .hero-copy::before{inset:-26px -12px -32px -24px}
   }
 
 </style>
