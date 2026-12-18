@@ -20,8 +20,7 @@ form{display:grid;gap:12px;margin-top:15px}.field{display:grid;gap:6px}.field la
 .kb-img-failed{opacity:1;background:none;animation:none}
 @keyframes kbImgShimmer{to{background-position:-220% 0}}
 @keyframes kbImageReveal{from{opacity:.35}to{opacity:1}}
-.kb-scroll-reveal{opacity:0!important;filter:blur(7px)!important;transform:none!important;transition:opacity .72s cubic-bezier(.2,.7,.2,1),filter .72s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--kb-reveal-delay,0ms)!important;will-change:opacity,filter}
-.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:blur(0)!important;transform:none!important;will-change:auto}
+
 #kb-legal-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#050805;color:#fff;transition:opacity .45s ease,visibility .45s ease}
 #kb-legal-loader.kb-loader-done{opacity:0;visibility:hidden;pointer-events:none}
 #kb-legal-loader .kb-legal-loader-inner{text-align:center;font-family:Oswald,Arial,sans-serif}
@@ -30,6 +29,10 @@ form{display:grid;gap:12px;margin-top:15px}.field{display:grid;gap:6px}.field la
 #kb-legal-loader small{display:block;margin-top:7px;color:#c4cbbf;letter-spacing:1px}
 @keyframes kbLegalSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;opacity:.7;transition:none}.kb-img-ready{animation:none}.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}#kb-legal-loader .kb-legal-spinner{animation:none}}
+
+.kb-scroll-reveal{opacity:0!important;filter:blur(1.5px)!important;transform:translate3d(0,16px,0)!important;transition:opacity 1.15s cubic-bezier(.16,1,.3,1),filter 1.15s cubic-bezier(.16,1,.3,1),transform 1.15s cubic-bezier(.16,1,.3,1)!important;transition-delay:var(--kb-reveal-delay,0ms)!important;will-change:opacity,transform,filter}
+.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:blur(0)!important;transform:translate3d(0,0,0)!important;will-change:auto}
+@media(prefers-reduced-motion:reduce){.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}}
 </style>
 </head>
 <body>
@@ -153,14 +156,13 @@ form{display:grid;gap:12px;margin-top:15px}.field{display:grid;gap:6px}.field la
 (()=> {
  const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
  const selector="main section,main article,main .panel,main .card,main .product,main .step,main .section-head,main .hero-copy > *,main .hero-art,main .trust-image-section,main .order-cta-single,.page-head,.driver-heading,.driver-section,.order,.map-panel,.tracking-hero,.status-track,.map-card,.courier-card,.order-card,.order-layout,.delivery-panel,.history-wrap,.status-step,.phone-order-choice,.stats > *,.order-stats > *,.dashboard-stats > *,.workflow-panel,.orders-panel,.dashboard-order-row,.grid-2 > *";
- const observed=new WeakSet();
- let observer=null;
+ const observed=new WeakSet();let observer=null;
  const eligible=el=>el&&!el.classList.contains("hidden")&&!el.closest("[hidden],.hidden,[aria-hidden='true']");
  const reveal=el=>{
   if(!el||observed.has(el)||el.classList.contains("kb-scroll-reveal")||!eligible(el))return;
   observed.add(el);el.classList.add("kb-scroll-reveal");
   const siblings=[...el.parentElement.children].filter(n=>n.matches?.(selector));
-  el.style.setProperty("--kb-reveal-delay",Math.min(Math.max(0,siblings.indexOf(el))%5,4)*65+"ms");
+  el.style.setProperty("--kb-reveal-delay",Math.min(Math.max(0,siblings.indexOf(el)),3)*35+"ms");
   if(reduce||!observer)el.classList.add("kb-scroll-visible");else observer.observe(el);
  };
  const scan=root=>{
@@ -170,7 +172,7 @@ form{display:grid;gap:12px;margin-top:15px}.field{display:grid;gap:6px}.field la
  const start=()=>{
   if(!reduce&&"IntersectionObserver"in window)observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
    if(entry.isIntersecting){entry.target.classList.add("kb-scroll-visible");observer.unobserve(entry.target);}
-  }),{threshold:.08,rootMargin:"0px 0px -32px 0px"});
+  }),{threshold:0.02,rootMargin:"0px 0px 12% 0px"});
   scan(document);
   new MutationObserver(records=>records.forEach(record=>{
    if(record.type==="childList")record.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node);});
