@@ -431,44 +431,13 @@ setInterval(()=>{if(state.session)loadOrders();},30000);
 </script>
 
 
-<script>
-(()=>{
- const selectors=".driver-heading, .driver-section, .order, .map-panel, .login";
- const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const seen=new WeakSet();
- let observer=null;
- const eligible=el=>el&&!el.classList.contains('hidden')&&!el.closest('[hidden],.hidden,[aria-hidden="true"]');
- const scan=root=>{
-  if(reduce){root.querySelectorAll?.(selectors).forEach(el=>el.classList.add('kb-scroll-visible'));return;}
-  root.querySelectorAll?.(selectors).forEach(el=>{
-   if(seen.has(el)||!eligible(el))return;
-   seen.add(el);el.classList.add('kb-scroll-reveal');
-   const siblings=[...el.parentElement.children].filter(node=>node.matches?.(selectors));
-   const index=Math.max(0,siblings.indexOf(el));
-   el.style.setProperty('--kb-reveal-delay',Math.min(index%5,4)*85+'ms');
-   if(observer)observer.observe(el);else el.classList.add('kb-scroll-visible');
-  });
- };
- const start=()=>{
-  if(!('IntersectionObserver' in window)||reduce){scan(document);return;}
-  observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('kb-scroll-visible');observer.unobserve(entry.target);}
-  }),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
-  scan(document);
-  new MutationObserver(records=>records.forEach(record=>{
-   if(record.type==='childList')record.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node)});
-   else if(record.type==='attributes')scan(document);
-  })).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();
-</script>
+
 <script id="kb-universal-scroll-reveal">
 (()=> {
  const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
  const selector="main section,main article,main .panel,main .card,main .product,main .step,main .section-head,main .hero-copy > *,main .hero-art,main .trust-image-section,main .order-cta-single,.page-head,.driver-heading,.driver-section,.order,.map-panel,.tracking-hero,.status-track,.map-card,.courier-card,.order-card,.order-layout,.delivery-panel,.history-wrap,.status-step,.phone-order-choice,.stats > *,.order-stats > *,.dashboard-stats > *,.workflow-panel,.orders-panel,.dashboard-order-row,.grid-2 > *";
  const observed=new WeakSet();let observer=null;
- const eligible=el=>el&&!el.classList.contains("hidden")&&!el.closest("[hidden],.hidden,[aria-hidden='true']");
+ const eligible=el=>el&&!el.classList.contains("hidden")&&!el.closest("[hidden],.hidden,[aria-hidden='true']",#assignedOrders");
  const reveal=el=>{
   if(!el||observed.has(el)||el.classList.contains("kb-scroll-reveal")||!eligible(el))return;
   observed.add(el);el.classList.add("kb-scroll-reveal");
