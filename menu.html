@@ -1517,47 +1517,7 @@
   </script>
 
 
-<script>
-(() => {
-  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const selectors = ".hero-copy > *, .hero-art, .section-head, .product, .step, .trust-image-section, .order-cta-single";
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
 
-  const observed = new WeakSet();
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("kb-is-visible");
-      currentObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-
-  const reveal = (element, index = 0) => {
-    if (observed.has(element)) return;
-    observed.add(element);
-    element.classList.add("kb-scroll-reveal");
-    element.style.setProperty("--kb-reveal-delay", Math.min(index % 4, 3) * 85 + "ms");
-    observer.observe(element);
-  };
-
-  const scan = (root) => {
-    if (root.nodeType !== 1 && root !== document) return;
-    if (root.matches && root.matches(selectors)) reveal(root, root.parentElement ? [...root.parentElement.children].indexOf(root) : 0);
-    if (root.querySelectorAll) root.querySelectorAll(selectors).forEach((element) => {
-      reveal(element, element.parentElement ? [...element.parentElement.children].indexOf(element) : 0);
-    });
-  };
-
-  scan(document);
-  const main = document.querySelector("main");
-  if (main) {
-    const mutations = new MutationObserver((records) => {
-      records.forEach((record) => record.addedNodes.forEach((node) => scan(node)));
-    });
-    mutations.observe(main, { childList: true, subtree: true });
-  }
-})();
-</script>
 
 
 <script>
