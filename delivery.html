@@ -391,7 +391,7 @@ async function act(action,id){
  }catch(e){notice(e.message,true);}
 }
 function whatsappNumber(value){
- const digits=String(value||"").replace(/\\D/g,"");
+ const digits=String(value||"").replace(/\D/g,"");
  if(!digits)return "";
  if(digits.startsWith("00"))return digits.slice(2);
  if(digits.startsWith("549"))return digits;
