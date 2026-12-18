@@ -1323,6 +1323,19 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     }
   }
 
+  /* Fondo del hero móvil: bastante más angosto, manteniendo la altura */
+  @media(max-width:560px){
+    .hero-copy::before{
+      top:-28px !important;
+      left:-16px !important;
+      right:34% !important;
+      bottom:-48px !important;
+      width:auto !important;
+      height:auto !important;
+      background-size:100% 100% !important;
+    }
+  }
+
 </style>
 
 </head>
