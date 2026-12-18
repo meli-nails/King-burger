@@ -1254,7 +1254,7 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
   }
 
 
-  /* Fondo decorativo izquierdo del hero: título, pedido y WhatsApp */
+  /* Fondo izquierdo del hero: contraste firme y sin efecto lavado */
   .hero-copy{isolation:isolate}
   .hero-copy::before{
     content:"";
@@ -1262,11 +1262,14 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     z-index:-1;
     pointer-events:none;
     inset:-28px -18px -34px -34px;
+    background-color:#071006;
     background-image:url("assets/Polish_20261208_200047628.png");
     background-repeat:no-repeat;
     background-position:left center;
     background-size:100% 100%;
-    opacity:.96;
+    background-blend-mode:normal;
+    opacity:1;
+    filter:none;
   }
   @media(max-width:560px){
     .hero-copy::before{inset:-24px -12px -28px -24px}
