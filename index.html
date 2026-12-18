@@ -1758,7 +1758,7 @@
           state.catalog = catalog; state.settings = catalog.settings || {};
           const supportPhone=String(state.settings.whatsapp_phone||"").replace(/\D/g,"");
           const supportLink=$("#footerSupportWhatsapp");
-          if(supportPhone){supportLink.href="https://wa.me/"+supportPhone;supportLink.target="_blank";supportLink.rel="noopener";}
+          if(supportPhone){const message="¡Hola, King Burger! 🍔 Quería hacer una consulta sobre sus hamburguesas y pedidos. ¿Me podrían brindar información? ¡Gracias!";supportLink.href="https://wa.me/"+supportPhone+"?text="+encodeURIComponent(message);supportLink.target="_blank";supportLink.rel="noopener";}
           $("#footerSupportHours").textContent=state.settings.customer_service_hours||"Horario de atención pendiente de informar";
           reconcileCart();
           renderMenu();
@@ -1773,7 +1773,7 @@
       $("#mobileOpenCart").addEventListener("click",()=>$("#cartDrawer").classList.add("open"));
       $("#mobileMenuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("mobile-open");$("#mobileMenuToggle").setAttribute("aria-expanded",String(open));$("#mobileMenuToggle").setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");});
       $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("mobile-open");$("#mobileMenuToggle").setAttribute("aria-expanded","false");}});
-      $("#mobileContact").addEventListener("click",e=>{const phone=String(state.settings?.whatsapp_phone||"").replace(/\D/g,"");if(phone){e.preventDefault();window.open("https://wa.me/"+phone,"_blank","noopener");}});
+      $("#mobileContact").addEventListener("click",e=>{const phone=String(state.settings?.whatsapp_phone||"").replace(/\D/g,"");if(phone){e.preventDefault();const message="¡Hola, King Burger! 🍔 Quería hacer una consulta sobre sus hamburguesas y pedidos. ¿Me podrían brindar información? ¡Gracias!";window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");}});
       document.querySelectorAll(".mobile-nav-link[href^=\"#\"]").forEach(link=>link.addEventListener("click",()=>{document.querySelectorAll(".mobile-nav-link").forEach(x=>x.classList.remove("active"));link.classList.add("active");}));
       $("#closeCart").addEventListener("click", () => $("#cartDrawer").classList.remove("open"));
       $("#cartDrawer").addEventListener("click", (e) => { if (e.target === $("#cartDrawer")) $("#cartDrawer").classList.remove("open"); });
