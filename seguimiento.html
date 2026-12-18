@@ -133,10 +133,13 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
 <style id="kb-universal-loading">
-.kb-img-pending{background:linear-gradient(105deg,#111812 15%,#33452a 38%,#111812 62%);background-size:220% 100%;animation:kbImgShimmer 1.05s ease-in-out infinite;opacity:.72;transition:opacity .5s ease,filter .5s ease;}
-.kb-img-ready{opacity:1;filter:none;animation:kbImageReveal .65s cubic-bezier(.2,.75,.25,1) both}
-.kb-img-failed{opacity:.18;animation:none}
-@keyframes kbImgShimmer{to{background-position:-220% 0}}\n@keyframes kbImageReveal{from{opacity:.45;transform:translateY(10px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.kb-img-pending{background:linear-gradient(105deg,#111812 15%,#33452a 38%,#111812 62%);background-size:220% 100%;animation:kbImgShimmer 1.05s ease-in-out infinite;opacity:.38;filter:blur(2px);transition:opacity .55s ease,filter .55s ease}
+.kb-img-ready{opacity:1;filter:blur(0);animation:kbImageReveal .62s cubic-bezier(.2,.75,.25,1) both}
+.kb-img-failed{opacity:1;filter:none;background:none;animation:none}
+@keyframes kbImgShimmer{to{background-position:-220% 0}}
+@keyframes kbImageReveal{from{opacity:.35;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
+.kb-scroll-reveal{opacity:0!important;filter:blur(7px)!important;transform:none!important;transition:opacity .72s cubic-bezier(.2,.7,.2,1),filter .72s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--kb-reveal-delay,0ms)!important;will-change:opacity,filter}
+.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:blur(0)!important;transform:none!important;will-change:auto}
 #kb-legal-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#050805;color:#fff;transition:opacity .45s ease,visibility .45s ease}
 #kb-legal-loader.kb-loader-done{opacity:0;visibility:hidden;pointer-events:none}
 #kb-legal-loader .kb-legal-loader-inner{text-align:center;font-family:Oswald,Arial,sans-serif}
@@ -144,7 +147,7 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
 #kb-legal-loader strong{display:block;color:#a6ff00;font-family:Anton,Impact,sans-serif;font-size:25px;letter-spacing:2px;text-transform:uppercase}
 #kb-legal-loader small{display:block;margin-top:7px;color:#c4cbbf;letter-spacing:1px}
 @keyframes kbLegalSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;transition:none}#kb-legal-loader .kb-legal-spinner{animation:none}#kb-legal-loader{transition:none}}
+@media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;filter:none;opacity:.7;transition:none}.kb-img-ready{animation:none;filter:none}.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}#kb-legal-loader .kb-legal-spinner{animation:none}}
 </style>
 </head>
 <body>
@@ -372,15 +375,66 @@ if(document.readyState==="complete")begin();else window.addEventListener("load",
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
+<script id="kb-universal-scroll-reveal">
+(()=> {
+ const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+ const selector="main section,main article,main .panel,main .card,main .product,main .step,main .section-head,main .hero-copy > *,main .hero-art,main .trust-image-section,main .order-cta-single,.page-head,.driver-heading,.driver-section,.order,.map-panel,.tracking-hero,.status-track,.map-card,.courier-card,.order-card,.order-layout,.delivery-panel,.history-wrap,.status-step,.phone-order-choice,.stats > *,.order-stats > *,.dashboard-stats > *,.workflow-panel,.orders-panel,.dashboard-order-row,.grid-2 > *";
+ const observed=new WeakSet();
+ let observer=null;
+ const eligible=el=>el&&!el.classList.contains("hidden")&&!el.closest("[hidden],.hidden,[aria-hidden='true']");
+ const reveal=el=>{
+  if(!el||observed.has(el)||el.classList.contains("kb-scroll-reveal")||!eligible(el))return;
+  observed.add(el);el.classList.add("kb-scroll-reveal");
+  const siblings=[...el.parentElement.children].filter(n=>n.matches?.(selector));
+  el.style.setProperty("--kb-reveal-delay",Math.min(Math.max(0,siblings.indexOf(el))%5,4)*65+"ms");
+  if(reduce||!observer)el.classList.add("kb-scroll-visible");else observer.observe(el);
+ };
+ const scan=root=>{
+  if(root.nodeType===1&&root.matches?.(selector))reveal(root);
+  root.querySelectorAll?.(selector).forEach(reveal);
+ };
+ const start=()=>{
+  if(!reduce&&"IntersectionObserver"in window)observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add("kb-scroll-visible");observer.unobserve(entry.target);}
+  }),{threshold:.08,rootMargin:"0px 0px -32px 0px"});
+  scan(document);
+  new MutationObserver(records=>records.forEach(record=>{
+   if(record.type==="childList")record.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node);});
+   else if(record.type==="attributes")scan(record.target);
+  })).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden","aria-hidden"]});
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
 <script id="kb-universal-image-loader">
-(()=>{const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-const prepare=img=>{if(!(img instanceof HTMLImageElement)||img.dataset.kbImageState)return;img.dataset.kbImageState="1";img.classList.add("kb-img-pending");
-const done=ok=>{img.classList.remove("kb-img-pending");img.classList.add(ok?"kb-img-ready":"kb-img-failed")};
-if(img.complete){done(img.naturalWidth>0);return}
-img.addEventListener("load",()=>done(true),{once:true});img.addEventListener("error",()=>done(false),{once:true});
-};
-document.querySelectorAll("img").forEach(prepare);
-new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.("img"))prepare(node);node.querySelectorAll?.("img").forEach(prepare)}))).observe(document.documentElement,{childList:true,subtree:true});
+(()=> {
+ const sourceOf=img=>img.currentSrc||img.src||img.getAttribute("src")||"";
+ const finish=(img,ok)=>{img.classList.remove("kb-img-pending");img.classList.add(ok?"kb-img-ready":"kb-img-failed");img.dataset.kbImageState=ok?"ready":"failed";};
+ const prepare=img=>{
+  if(!(img instanceof HTMLImageElement))return;
+  const source=sourceOf(img);
+  if(!source)return;
+  if(img.dataset.kbImageSource===source&&(img.dataset.kbImageState==="pending"||img.dataset.kbImageState==="ready"))return;
+  img.dataset.kbImageSource=source;img.dataset.kbImageState="pending";
+  img.classList.remove("kb-img-ready","kb-img-failed");img.classList.add("kb-img-pending");
+  if(img.complete&&img.naturalWidth>0){finish(img,true);return;}
+  if(img.complete&&img.loading!=="lazy"&&img.currentSrc){finish(img,false);return;}
+  if(!img.dataset.kbImageListeners){
+   img.dataset.kbImageListeners="1";
+   img.addEventListener("load",()=>{if(sourceOf(img)===img.dataset.kbImageSource)finish(img,true);});
+   img.addEventListener("error",()=>{if(sourceOf(img)===img.dataset.kbImageSource)finish(img,false);});
+  }
+ };
+ document.querySelectorAll("img").forEach(prepare);
+ const observer=new MutationObserver(records=>records.forEach(record=>{
+  if(record.type==="childList")record.addedNodes.forEach(node=>{
+   if(node.nodeType!==1)return;
+   if(node.matches?.("img"))prepare(node);
+   node.querySelectorAll?.("img").forEach(prepare);
+  });
+  else if(record.type==="attributes"&&record.target instanceof HTMLImageElement)prepare(record.target);
+ }));
+ observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset"]});
 })();
 </script>
 </body></html>
