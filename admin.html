@@ -710,15 +710,7 @@ body:not(.admin-authenticated) #adminOnlineStatus{display:none!important;visibil
 .order-stats .stat-image-card>b{top:77%;font-size:clamp(22px,6vw,32px)}
 }
 
-/* KING BURGER | Panta
-
-    <div class="kb-loader-title">KING <span>BURGER</span></div>
-    <div class="kb-loader-subtitle">Siempre más rico</div>
-    <div class="kb-loader-track"><div class="kb-loader-progress" id="kb-loader-progress"></div></div>
-    <div class="kb-loader-status" id="kb-loader-status">Preparando tu experiencia</div>
-  </div>
-</div>
-lla cinematográfica de entrada */
+/* KING BURGER | Pantalla cinematográfica de entrada */
 html.kb-loading,body.kb-loading{overflow:hidden!important}
 #kb-entry-loader{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1b3214 0%,#0b100b 42%,#050705 100%);opacity:1;visibility:visible;transition:opacity .75s cubic-bezier(.2,.75,.2,1),visibility .75s}
 #kb-entry-loader.kb-exit{opacity:0;visibility:hidden;pointer-events:none}
@@ -786,6 +778,13 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 <div id="kb-entry-loader" role="status" aria-live="polite" aria-label="Cargando King Burger">
   <div class="kb-loader-grid"></div><i class="kb-loader-spark s1"></i><i class="kb-loader-spark s2"></i><i class="kb-loader-spark s3"></i><i class="kb-loader-spark s4"></i>
   <div class="kb-loader-content">
+    <div class="kb-loader-title">KING <span>BURGER</span></div>
+    <div class="kb-loader-subtitle">Siempre más rico</div>
+    <div class="kb-loader-track"><div class="kb-loader-progress" id="kb-loader-progress"></div></div>
+    <div class="kb-loader-status" id="kb-loader-status">Preparando tu experiencia</div>
+  </div>
+</div>
+
     <header class="topbar"><div class="topbar-left"><div class="welcome-copy"><b id="welcomeName">¡Hola!</b><span>Bienvenido al panel de control</span></div></div><div class="topbar-right"><span class="online-pill hidden" id="adminOnlineStatus" aria-label="En línea"><img src="assets/enlinea.png" alt="En línea"></span><button class="logout-button hidden" id="logout" aria-label="Cerrar sesión"><img src="assets/cerrarsesion.png" alt="Cerrar sesión"></button><span class="avatar-mark" id="adminAvatar" aria-label="Administrador">A</span></div></header>
 <main class="shell">
 <section id="loginView" class="login-wrap"><div class="login-card login"><div class="eyebrow">Acceso de administradores</div><h1>INICIAR SESIÓN</h1><p class="muted">Ingresá con la cuenta que tenga permisos activos en King Burger.</p><div class="error" id="loginError"></div><form id="loginForm"><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" id="loginButton" style="width:100%">Entrar al panel</button></form><div class="notice"><b>Acceso al panel de administración</b><br>Ingresá con el correo y la contraseña que te proporcionaron para administrar King Burger.</div></div></section>
