@@ -1349,6 +1349,29 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     }
   }
 
+  /* Hamburguesa principal: extenderla hasta la altura del teléfono en móvil */
+  @media(max-width:560px){
+    .hero-art{
+      top:25px !important;
+      bottom:5px !important;
+      height:auto !important;
+      min-height:0 !important;
+      width:53% !important;
+      right:-27px !important;
+      display:flex !important;
+      align-items:stretch !important;
+    }
+    .hero-art .hero-burger-image{
+      display:block !important;
+      width:100% !important;
+      height:100% !important;
+      max-height:none !important;
+      object-fit:contain !important;
+      object-position:center bottom !important;
+      transform:rotate(-0.3deg) scale(1.16) translate(-32px,0) !important;
+    }
+  }
+
 </style>
 
 </head>
