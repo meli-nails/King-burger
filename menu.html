@@ -1082,6 +1082,18 @@
       flex: 0 0 auto;
       margin: 0 auto;
     }
+    /* Al registrar el pedido, centrar la confirmación en pantalla; el formulario conserva su scroll. */
+    #checkoutModal:has(#checkoutResult.show) {
+      align-items: center;
+      justify-content: center;
+      padding-top: 12px;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+    #checkoutModal:has(#checkoutResult.show) .modal-card {
+      max-height: calc(100dvh - 106px - env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
     body:has(#checkoutModal.open) { overflow: hidden; }
     #cartToast { bottom: calc(70px + env(safe-area-inset-bottom) + 14px) !important; }
     body:has(#productModal.open) { overflow: hidden; }
