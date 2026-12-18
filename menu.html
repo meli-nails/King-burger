@@ -1082,6 +1082,20 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
   .hero-art .hero-burger-image{transform:rotate(2deg) scale(.99)!important}
   @media(min-width:561px){.hero-delivery .hero-phone-image{width:170px!important;max-height:30px!important}}
 </style>
+<style id="kb-universal-loading">
+.kb-img-pending{background:linear-gradient(105deg,#111812 20%,#263522 42%,#111812 64%);background-size:220% 100%;animation:kbImgShimmer 1.2s ease-in-out infinite;opacity:.42;transition:opacity .35s ease,filter .35s ease}
+.kb-img-ready{opacity:1;filter:none}
+.kb-img-failed{opacity:.18;animation:none}
+@keyframes kbImgShimmer{to{background-position:-220% 0}}
+#kb-legal-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#050805;color:#fff;transition:opacity .45s ease,visibility .45s ease}
+#kb-legal-loader.kb-loader-done{opacity:0;visibility:hidden;pointer-events:none}
+#kb-legal-loader .kb-legal-loader-inner{text-align:center;font-family:Oswald,Arial,sans-serif}
+#kb-legal-loader .kb-legal-spinner{width:58px;height:58px;margin:0 auto 18px;border:4px solid #33452a;border-top-color:#a6ff00;border-right-color:#ffdc19;border-radius:50%;animation:kbLegalSpin .85s linear infinite;box-shadow:0 0 24px #a6ff0033}
+#kb-legal-loader strong{display:block;color:#a6ff00;font-family:Anton,Impact,sans-serif;font-size:25px;letter-spacing:2px;text-transform:uppercase}
+#kb-legal-loader small{display:block;margin-top:7px;color:#c4cbbf;letter-spacing:1px}
+@keyframes kbLegalSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;transition:none}#kb-legal-loader .kb-legal-spinner{animation:none}#kb-legal-loader{transition:none}}
+</style>
 </head>
 <body class="menu-page">
   <header class="topbar">
@@ -1562,5 +1576,16 @@ if(document.readyState==="complete")begin();else window.addEventListener("load",
 (()=>{const banner=document.getElementById("kbCookieNotice");const button=document.getElementById("kbCookieAccept");if(!banner||!button)return;let acknowledged=false;try{acknowledged=localStorage.getItem("kb_cookie_notice_v1")==="acknowledged";}catch(e){}if(!acknowledged)banner.hidden=false;button.addEventListener("click",()=>{banner.hidden=true;try{localStorage.setItem("kb_cookie_notice_v1","acknowledged");}catch(e){}});})();
 </script>
 
+<script id="kb-universal-image-loader">
+(()=>{const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const prepare=img=>{if(!(img instanceof HTMLImageElement)||img.dataset.kbImageState)return;img.dataset.kbImageState="1";img.classList.add("kb-img-pending");
+const done=ok=>{img.classList.remove("kb-img-pending");img.classList.add(ok?"kb-img-ready":"kb-img-failed")};
+if(img.complete){done(img.naturalWidth>0);return}
+img.addEventListener("load",()=>done(true),{once:true});img.addEventListener("error",()=>done(false),{once:true});
+};
+document.querySelectorAll("img").forEach(prepare);
+new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.("img"))prepare(node);node.querySelectorAll?.("img").forEach(prepare)}))).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
