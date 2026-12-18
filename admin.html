@@ -1092,4 +1092,14 @@ ${trackingUrl?"📍 *Seguí tu pedido en tiempo real:*\n"+trackingUrl+"\n\nDesde
  observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset"]});
 })();
 </script>
+
+<script id="kb-admin-prevent-native-form-navigation">
+(()=>{
+  // El panel guarda los cambios mediante fetch/API. Nunca debe navegar ni recargar
+  // por el envío nativo de un formulario; los handlers existentes siguen ejecutándose.
+  document.addEventListener("submit",event=>{
+    if(event.target instanceof HTMLFormElement) event.preventDefault();
+  },true);
+})();
+</script>
 </body></html>
