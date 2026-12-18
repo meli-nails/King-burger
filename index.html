@@ -1961,7 +1961,8 @@ if(document.readyState==="complete")begin();else window.addEventListener("load",
   if(img.dataset.kbImageSource===source&&(img.dataset.kbImageState==="pending"||img.dataset.kbImageState==="ready"))return;
   img.dataset.kbImageSource=source;img.dataset.kbImageState="pending";
   img.classList.remove("kb-img-ready","kb-img-failed");img.classList.add("kb-img-pending");
-  if(img.complete){finish(img,img.naturalWidth>0);return;}
+  if(img.complete&&img.naturalWidth>0){finish(img,true);return;}
+  if(img.complete&&img.currentSrc&&img.loading!=="lazy"){finish(img,false);return;}
   if(!img.dataset.kbImageListeners){
    img.dataset.kbImageListeners="1";
    img.addEventListener("load",()=>{if(sourceOf(img)===img.dataset.kbImageSource)finish(img,true);});
