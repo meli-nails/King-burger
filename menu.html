@@ -1040,6 +1040,46 @@
 .kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:blur(0)!important;transform:translate3d(0,0,0)!important;will-change:auto}
 @media(prefers-reduced-motion:reduce){.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}}
 </style>
+
+<style id="kb-product-modal-mobile-fix">
+  /* El modal de personalización debe quedar por encima de la navegación fija. */
+  #productModal { z-index: 1101; }
+  #productModal .modal-card {
+    max-height: min(90vh, 760px);
+    max-height: min(90dvh, 760px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #productModal #confirmAdd {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    margin-top: 12px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    box-shadow: 0 -10px 18px #0b100b;
+  }
+  @media (max-width: 560px) {
+    body:has(#productModal.open) { overflow: hidden; }
+    #productModal {
+      align-items: flex-end;
+      padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    }
+    #productModal .modal-card {
+      width: 100%;
+      max-height: calc(100vh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      padding: 17px 16px calc(14px + env(safe-area-inset-bottom));
+      border-radius: 20px;
+    }
+    #productModal #confirmAdd {
+      min-height: 50px;
+      margin-bottom: 0;
+    }
+  }
+</style>
+
 </head>
 <body class="menu-page">
 
