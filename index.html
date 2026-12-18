@@ -1424,6 +1424,13 @@
 .kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:blur(0)!important;transform:translate3d(0,0,0)!important;will-change:auto}
 @media(prefers-reduced-motion:reduce){.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}}
 </style>
+
+<style id="kb-fondo-izquierdo-inicial">
+  /* Aplicar el ancho definitivo antes del primer render, sin transición de tamaño */
+  .hero-copy::before{transition:none!important;animation:none!important}
+  @media(max-width:560px){.hero-copy::before{right:62%!important}}
+  @media(min-width:561px){.hero-copy::before{right:35%!important}}
+</style>
 </head>
 <body>
 
