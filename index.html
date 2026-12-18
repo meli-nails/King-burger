@@ -1254,25 +1254,33 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
   }
 
 
-  /* Fondo izquierdo del hero: contraste firme y sin efecto lavado */
-  .hero-copy{isolation:isolate}
+  /* Fondo izquierdo del hero: panel opaco y nítido, sin transparencias ni desenfoque */
+  .hero-copy{
+    position:relative;
+    isolation:isolate;
+    background:#071006;
+    border:2px solid #a6ff00;
+    box-shadow:8px 8px 0 #020402, 0 0 24px #a6ff0030;
+    padding:22px 24px;
+  }
   .hero-copy::before{
     content:"";
     position:absolute;
     z-index:-1;
     pointer-events:none;
-    inset:-28px -18px -34px -34px;
-    background-color:#071006;
-    background-image:url("assets/Polish_20261208_200047628.png");
-    background-repeat:no-repeat;
-    background-position:left center;
-    background-size:100% 100%;
-    background-blend-mode:normal;
+    inset:0;
+    background:#071006;
     opacity:1;
     filter:none;
   }
   @media(max-width:560px){
-    .hero-copy::before{inset:-24px -12px -28px -24px}
+    .hero-copy{
+      width:73%;
+      max-width:73%;
+      padding:12px 10px;
+      border-width:1px;
+      box-shadow:5px 5px 0 #020402, 0 0 16px #a6ff0025;
+    }
   }
 
 </style>
