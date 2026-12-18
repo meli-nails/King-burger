@@ -20,14 +20,7 @@ main{padding:42px 0 70px}.eyebrow{color:var(--green);font-size:10px;font-weight:
 @keyframes kbImgShimmer{to{background-position:-220% 0}}
 @keyframes kbImageReveal{from{opacity:.35}to{opacity:1}}
 
-#kb-legal-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#050805;color:#fff;transition:opacity .45s ease,visibility .45s ease}
-#kb-legal-loader.kb-loader-done{opacity:0;visibility:hidden;pointer-events:none}
-#kb-legal-loader .kb-legal-loader-inner{text-align:center;font-family:Oswald,Arial,sans-serif}
-#kb-legal-loader .kb-legal-spinner{width:58px;height:58px;margin:0 auto 18px;border:4px solid #33452a;border-top-color:#a6ff00;border-right-color:#ffdc19;border-radius:50%;animation:kbLegalSpin .85s linear infinite;box-shadow:0 0 24px #a6ff0033}
-#kb-legal-loader strong{display:block;color:#a6ff00;font-family:Anton,Impact,sans-serif;font-size:25px;letter-spacing:2px;text-transform:uppercase}
-#kb-legal-loader small{display:block;margin-top:7px;color:#c4cbbf;letter-spacing:1px}
-@keyframes kbLegalSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;opacity:.7;transition:none}.kb-img-ready{animation:none}.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}#kb-legal-loader .kb-legal-spinner{animation:none}}
+@media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;opacity:.7;transition:none}.kb-img-ready{animation:none}.kb-scroll-reveal,.kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}}
 
 .kb-scroll-reveal{opacity:0!important;filter:blur(1.5px)!important;transform:translate3d(0,16px,0)!important;transition:opacity 1.15s cubic-bezier(.16,1,.3,1),filter 1.15s cubic-bezier(.16,1,.3,1),transform 1.15s cubic-bezier(.16,1,.3,1)!important;transition-delay:var(--kb-reveal-delay,0ms)!important;will-change:opacity,transform,filter}
 .kb-scroll-reveal.kb-is-visible,.kb-scroll-reveal.kb-scroll-visible{opacity:1!important;filter:blur(0)!important;transform:translate3d(0,0,0)!important;will-change:auto}
@@ -35,10 +28,6 @@ main{padding:42px 0 70px}.eyebrow{color:var(--green);font-size:10px;font-weight:
 </style>
 </head>
 <body>
-<div id="kb-legal-loader" role="status" aria-live="polite" aria-label="Cargando King Burger"><div class="kb-legal-loader-inner"><div class="kb-legal-spinner" aria-hidden="true"></div><strong>King Burger</strong><small>Preparando la página…</small></div></div>
-<script>
-(()=>{const loader=document.getElementById("kb-legal-loader");if(!loader)return;const start=performance.now();const finish=()=>{const delay=Math.max(0,650-(performance.now()-start));setTimeout(()=>loader.classList.add("kb-loader-done"),delay)};const imgs=[...document.images].filter(img=>img.loading!=="lazy");const waits=imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener("load",resolve,{once:true});img.addEventListener("error",resolve,{once:true})}));Promise.race([Promise.all(waits),new Promise(resolve=>setTimeout(resolve,5500))]).then(finish);if(document.readyState==="complete")finish();else window.addEventListener("load",finish,{once:true});})();
-</script>
 <header class="top"><div class="shell" style="display:flex;align-items:center;justify-content:space-between;gap:15px"><a class="brand" href="index.html">KING <span>BURGER</span></a><a class="back" href="index.html">← Volver a la tienda</a></div></header>
 <main class="shell">
 <div class="eyebrow">Compra online y delivery</div>
