@@ -1400,6 +1400,11 @@ place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%
     }
   }
 
+  /* Fondo izquierdo más angosto únicamente en vista de computadora */
+  @media(min-width:851px){
+    .hero-copy::before{right:30% !important}
+  }
+
   /* Hero escritorio: la hamburguesa llega a la altura del teléfono y sin círculos decorativos */
   @media(min-width:851px){
     .hero{align-items:stretch !important}
