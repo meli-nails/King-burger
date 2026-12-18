@@ -390,7 +390,39 @@ async function act(action,id){
  else if(action==="finish_delivery"){stopGps();state.selected=null;$("#externalNavigation").classList.add("hidden");$("#mapTitle").textContent="Entrega finalizada";$("#mapSubtitle").textContent="El pedido fue marcado como entregado.";}
  }catch(e){notice(e.message,true);}
 }
-async function markArrival(id){try{await api("arrive_delivery",{order_id:id});notice("Llegada registrada. Debés esperar 5 minutos antes de declarar un intento fallido.");await loadOrders();}catch(e){notice(e.message,true);}}
+function whatsappNumber(value){
+ const digits=String(value||"").replace(/\\D/g,"");
+ if(!digits)return "";
+ if(digits.startsWith("00"))return digits.slice(2);
+ if(digits.startsWith("549"))return digits;
+ if(digits.startsWith("54"))return "549"+digits.slice(2).replace(/^0/,"");
+ return "549"+digits.replace(/^0/,"");
+}
+async function markArrival(id){
+ const all=[...state.mine,...state.runs.flatMap(r=>(r.delivery_run_orders||[]).map(stop=>stop.orders).filter(Boolean))];
+ const order=all.find(item=>item.id===id);
+ const phone=whatsappNumber(order?.customer_phone);
+ const whatsappWindow=phone?window.open("about:blank","_blank"):null;
+ try{
+  await api("arrive_delivery",{order_id:id});
+  notice("Llegada registrada. Debés esperar 5 minutos antes de declarar un intento fallido.");
+  if(phone){
+   const customer=String(order?.customer_name||"").trim();
+   const greeting=customer?"Hola "+customer+"!":"Hola!";
+   const message=greeting+" Soy el repartidor de King Burger. Ya llegué a la ubicación indicada para entregarte tu pedido #"+String(order?.order_number||"")+". Estoy en el domicilio. ¡Avisame por acá!";
+   const url="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
+   if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.location.href=url;
+   else notice("Llegada registrada, pero el navegador bloqueó la apertura de WhatsApp. Volvé a tocar el botón para abrir el chat.",true);
+  }else{
+   if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.close();
+   notice("Llegada registrada, pero el pedido no tiene un teléfono de cliente válido para abrir WhatsApp.",true);
+  }
+  await loadOrders();
+ }catch(e){
+  if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.close();
+  notice(e.message,true);
+ }
+}
 async function registerFailure(id,runId=null){
  const choices=["Cliente ausente o no responde","Dirección incorrecta","Cliente rechazó el pedido","Problema con la moto","Otro motivo"];
  const answer=prompt("Motivo del intento fallido:\n"+choices.map((v,i)=>(i+1)+". "+v).join("\n"));
