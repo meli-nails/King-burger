@@ -1974,5 +1974,29 @@
   }
 </style>
 
+
+<style id="kb-ajuste-fondo-telefono-v2">
+  /* Mantener el desplazamiento del teléfono incluso cuando actúa la animación de aparición */
+  .hero-delivery .hero-phone-image,
+  .hero-delivery .hero-phone-image.kb-scroll-reveal,
+  .hero-delivery .hero-phone-image.kb-scroll-reveal.kb-is-visible,
+  .hero-delivery .hero-phone-image.kb-scroll-reveal.kb-scroll-visible{
+    transform:translate(2px,3px)!important;
+  }
+  /* Fondo izquierdo notablemente más angosto, sin alterar su altura */
+  @media(max-width:560px){
+    .hero-delivery .hero-phone-image,
+    .hero-delivery .hero-phone-image.kb-scroll-reveal,
+    .hero-delivery .hero-phone-image.kb-scroll-reveal.kb-is-visible,
+    .hero-delivery .hero-phone-image.kb-scroll-reveal.kb-scroll-visible{
+      transform:translate(38px,2px)!important;
+    }
+    .hero-copy::before{right:62%!important}
+  }
+  @media(min-width:561px){
+    .hero-copy::before{right:35%!important}
+  }
+</style>
+
 </body>
 </html>
