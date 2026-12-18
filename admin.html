@@ -775,7 +775,7 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 .kb-img-pending{background:linear-gradient(105deg,#111812 15%,#33452a 38%,#111812 62%);background-size:220% 100%;animation:kbImgShimmer 1.05s ease-in-out infinite;opacity:.72;transition:opacity .5s ease,filter .5s ease;}
 .kb-img-ready{opacity:1;filter:none;animation:kbImageReveal .65s cubic-bezier(.2,.75,.25,1) both}
 .kb-img-failed{opacity:.18;animation:none}
-@keyframes kbImgShimmer{to{background-position:-220% 0}}\n@keyframes kbImageReveal{from{opacity:.45;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
+@keyframes kbImgShimmer{to{background-position:-220% 0}}\n@keyframes kbImageReveal{from{opacity:.45;transform:translateY(10px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 #kb-legal-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#050805;color:#fff;transition:opacity .45s ease,visibility .45s ease}
 #kb-legal-loader.kb-loader-done{opacity:0;visibility:hidden;pointer-events:none}
 #kb-legal-loader .kb-legal-loader-inner{text-align:center;font-family:Oswald,Arial,sans-serif}
@@ -783,7 +783,7 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 #kb-legal-loader strong{display:block;color:#a6ff00;font-family:Anton,Impact,sans-serif;font-size:25px;letter-spacing:2px;text-transform:uppercase}
 #kb-legal-loader small{display:block;margin-top:7px;color:#c4cbbf;letter-spacing:1px}
 @keyframes kbLegalSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.kb-img-pending,.kb-img-ready{animation:none!important;transition:none!important}#kb-legal-loader .kb-legal-spinner{animation:none}#kb-legal-loader{transition:none}}
+@media(prefers-reduced-motion:reduce){.kb-img-pending{animation:none;transition:none}#kb-legal-loader .kb-legal-spinner{animation:none}#kb-legal-loader{transition:none}}
 </style>
 </head>
 <body>
