@@ -224,11 +224,7 @@ html,body{background-color:#030503;background-image:radial-gradient(ellipse at 7
 .driver-heading{gap:0!important}.driver-heading-art{margin-left:0!important}
 
 /* KING BURGER | Panta
-<script>document.documentElement.classList.add("kb-loading");</script>
-<div id="kb-entry-loader" role="status" aria-live="polite" aria-label="Cargando King Burger">
-  <div class="kb-loader-grid"></div><i class="kb-loader-spark s1"></i><i class="kb-loader-spark s2"></i><i class="kb-loader-spark s3"></i><i class="kb-loader-spark s4"></i>
-  <div class="kb-loader-content">
-    <div class="kb-loader-emblem"><svg class="kb-burger-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M9 26C9 15.5 19.3 8 32 8s23 7.5 23 18H9Z" fill="#A7F432" stroke="#D4FF8A" stroke-width="2"/><path d="M12 31h40l-3 5H15l-3-5Z" fill="#F6C44A"/><path d="M13 39h38c-1.5 8-9 14-19 14S14.5 47 13 39Z" fill="#C9782C" stroke="#F0A64B" stroke-width="2"/><path d="M17 36h30" stroke="#F7F5D8" stroke-width="3" stroke-linecap="round"/><path d="m22 17 1 1m9-4v2m9 2 1-1" stroke="#fff4c7" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
     <div class="kb-loader-title">KING <span>BURGER</span></div>
     <div class="kb-loader-subtitle">Siempre más rico</div>
     <div class="kb-loader-track"><div class="kb-loader-progress" id="kb-loader-progress"></div></div>
@@ -274,10 +270,10 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){.kb-scroll-reveal{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}}
 </style>
 <style id="kb-universal-loading">
-.kb-img-pending{background:linear-gradient(105deg,#111812 20%,#263522 42%,#111812 64%);background-size:220% 100%;animation:kbImgShimmer 1.2s ease-in-out infinite;opacity:.42;transition:opacity .35s ease,filter .35s ease}
-.kb-img-ready{opacity:1;filter:none}
+.kb-img-pending{background:linear-gradient(105deg,#111812 15%,#33452a 38%,#111812 62%);background-size:220% 100%;animation:kbImgShimmer 1.05s ease-in-out infinite;opacity:.72;transition:opacity .5s ease,filter .5s ease;}
+.kb-img-ready{opacity:1;filter:none;animation:kbImageReveal .65s cubic-bezier(.2,.75,.25,1) both}
 .kb-img-failed{opacity:.18;animation:none}
-@keyframes kbImgShimmer{to{background-position:-220% 0}}
+@keyframes kbImgShimmer{to{background-position:-220% 0}}\n@keyframes kbImageReveal{from{opacity:.45;transform:translateY(10px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 #kb-legal-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#050805;color:#fff;transition:opacity .45s ease,visibility .45s ease}
 #kb-legal-loader.kb-loader-done{opacity:0;visibility:hidden;pointer-events:none}
 #kb-legal-loader .kb-legal-loader-inner{text-align:center;font-family:Oswald,Arial,sans-serif}
@@ -289,6 +285,12 @@ html.kb-loading,body.kb-loading{overflow:hidden!important}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("kb-loading");</script>
+<div id="kb-entry-loader" role="status" aria-live="polite" aria-label="Cargando King Burger">
+  <div class="kb-loader-grid"></div><i class="kb-loader-spark s1"></i><i class="kb-loader-spark s2"></i><i class="kb-loader-spark s3"></i><i class="kb-loader-spark s4"></i>
+  <div class="kb-loader-content">
+    <div class="kb-loader-emblem"><svg class="kb-burger-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M9 26C9 15.5 19.3 8 32 8s23 7.5 23 18H9Z" fill="#A7F432" stroke="#D4FF8A" stroke-width="2"/><path d="M12 31h40l-3 5H15l-3-5Z" fill="#F6C44A"/><path d="M13 39h38c-1.5 8-9 14-19 14S14.5 47 13 39Z" fill="#C9782C" stroke="#F0A64B" stroke-width="2"/><path d="M17 36h30" stroke="#F7F5D8" stroke-width="3" stroke-linecap="round"/><path d="m22 17 1 1m9-4v2m9 2 1-1" stroke="#fff4c7" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
 <header class="shell top driver-top"><a class="brand" href="index.html"><img src="assets/logo-king-burger.png" alt="King Burger" class="top-logo"><span class="brand-copy">KING BURGER <small>REPARTO</small></span></a><div class="top-user"><span id="driverIdentity" class="muted"></span><button class="btn secondary hidden" id="logoutButton">Salir</button></div></header>
 <main class="shell">
 <section class="panel login" id="loginPanel"><div class="eyebrow">Acceso de repartidores</div><h1>INICIAR SESIÓN</h1><p class="muted">Ingresá con la cuenta que te dio King Burger.</p><form id="loginForm"><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">Contraseña</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn" id="loginButton">Entrar al reparto</button></form><div id="loginNotice" class="notice hidden"></div></section>
