@@ -1125,10 +1125,21 @@
     #menu .section-head h2{font-size:clamp(35px,9.5vw,43px)!important}
   }
 
-  /* Móvil: desplazar el botón de pedido y el teléfono hacia la derecha */
+  /* Móvil: desplazar el botón de pedido y el teléfono un poco más a la derecha */
   @media(max-width:560px){
-    .hero-actions .hero-order-image-link{transform:translateX(18px)!important}
-    .hero-delivery .hero-phone-image{transform:translate(24px,2px)!important}
+    .hero-actions .hero-order-image-link{transform:translateX(28px)!important}
+    .hero-delivery .hero-phone-image{transform:translate(34px,2px)!important}
+  }
+</style>
+
+<style id="kb-fix-hero-brand-reveal">
+  /* La aparición vertical no debe anular la posición horizontal original del título */
+  .hero-brand-art.kb-scroll-reveal{
+    transform:translate3d(-24px,16px,0)!important;
+  }
+  .hero-brand-art.kb-scroll-reveal.kb-is-visible,
+  .hero-brand-art.kb-scroll-reveal.kb-scroll-visible{
+    transform:translate3d(-24px,0,0)!important;
   }
 </style>
 
